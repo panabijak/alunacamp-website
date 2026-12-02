@@ -20,7 +20,7 @@ import { StaySection } from "@/components/sections/stay-section";
 export default function HomePage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader variant="overlay" />
       <main id="main">
         <Hero />
         <LocationSection />

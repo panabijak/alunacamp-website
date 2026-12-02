@@ -69,7 +69,7 @@ src/
 ├── app/                    routes, root layout, 404, sitemap, robots, icons, OG image
 ├── components/
 │   ├── layout/             site header & footer, Section, SectionHeading
-│   ├── navigation/         desktop nav, mobile menu (<dialog>)
+│   ├── navigation/         desktop nav, mobile menu (<dialog>), header scroll state
 │   ├── booking/            book button (one wording), phone booking bar
 │   ├── sections/           homepage sections (hero, visit, stay, statement, …)
 │   ├── cards/              accommodation cards
@@ -108,8 +108,9 @@ Defined as Tailwind v4 tokens in `src/app/globals.css`:
   ground, a **cream-100** surface for the stay band and the visit panel,
   **forest** green for the main button and the one dark band (first-timer
   checklist), **charcoal** ink, and **ember** only for small labels such as
-  "Promo price". Flat colour only: no gradients, grain or glass. All text pairs
-  meet WCAG AA contrast.
+  "Promo price". Flat colour only: no gradients, grain or glass, except the
+  homepage header, which sits transparent over the hero photo and turns
+  frosted cream once the page scrolls. All text pairs meet WCAG AA contrast.
 - **Type.** **DM Sans** for body and UI (400 and 500), matching Aluna's social
   graphics. **Fraunces** 400 for headings, carried by size and tight tracking,
   never bold or two-tone (the hero headline keeps its italic). Scale:

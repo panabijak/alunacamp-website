@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { NavItem } from "@/config/navigation";
 
-/** Desktop navigation (lg and up): bare words that draw a 1px line on hover. */
+/** Desktop navigation (lg and up): bare words in the header's colour that draw a 1px line on hover. */
 export function MainNav({ items }: { items: NavItem[] }) {
   return (
     <nav aria-label="Main" className="hidden lg:block">
@@ -10,7 +10,7 @@ export function MainNav({ items }: { items: NavItem[] }) {
           <li key={item.href}>
             <Link
               href={item.href}
-              className="link-quiet py-2 text-[0.9375rem] text-charcoal-700 transition-colors hover:text-charcoal-900"
+              className="link-quiet py-2 text-[0.9375rem] opacity-85 transition-opacity hover:opacity-100"
             >
               {item.label}
             </Link>

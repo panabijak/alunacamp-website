@@ -14,7 +14,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[max(36rem,calc(100svh-var(--header-height)))] items-end overflow-hidden bg-forest-900 text-cream-50"
+      className="relative isolate flex min-h-[max(36rem,100svh)] items-end overflow-hidden bg-forest-900 text-cream-50"
     >
       <Image
         src={heroImage.src}
@@ -34,7 +34,7 @@ export function Hero() {
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(22_33_26/0.82)_0%,rgb(22_33_26/0.35)_38%,transparent_62%),linear-gradient(to_right,rgb(22_33_26/0.35),transparent_55%)]"
       />
 
-      <div className="container-page pt-24 pb-12 md:pb-20">
+      <div className="container-page pt-32 pb-12 md:pb-20">
         <div className="max-w-3xl">
           <h1 id="hero-title">
             <span className="block animate-rise eyebrow text-cream-50/85 [animation-delay:150ms]">

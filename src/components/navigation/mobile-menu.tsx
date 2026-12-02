@@ -38,7 +38,7 @@ export function MobileMenu({
         onClick={open}
         aria-haspopup="dialog"
         aria-label="Open menu"
-        className="-mr-2 inline-flex size-11 items-center justify-center transition-colors hover:bg-charcoal-900/5 lg:hidden"
+        className="-mr-2 inline-flex size-11 items-center justify-center transition-colors hover:bg-current/10 lg:hidden"
       >
         <MenuIcon className="size-6" />
       </button>
