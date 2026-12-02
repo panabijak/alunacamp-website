@@ -1,27 +1,27 @@
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+/** Aluna's official logo (ALUNA over CAMPSITE), vectorised from the owner's Canva export. */
+const LOGO_SRC = "/assets/aluna/brand/aluna-logo.svg";
+
+const mask = `url(${LOGO_SRC}) center / contain no-repeat`;
+
 /**
- * Text wordmark echoing Aluna's existing identity: widely tracked capitals
- * in a light serif. Replace with an SVG logo when the official file is supplied.
+ * The official logo, painted in the current text colour so the same file works
+ * on the hero photo, cream surfaces and the forest footer. The SVG is used as a
+ * CSS mask (one cached file instead of ~25 KB of inline paths per use).
+ * Size it with a height class; the width follows the logo's proportions.
  */
-export function Wordmark({
-  className,
-  showDescriptor = true,
-}: {
-  className?: string;
-  showDescriptor?: boolean;
-}) {
+export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex flex-col leading-none", className)}>
-      <span className="font-serif text-[1.375rem] font-light tracking-[0.42em] uppercase [font-variation-settings:'opsz'_144]">
-        Aluna
-      </span>
-      {showDescriptor && (
-        <span className="mt-1.5 text-[0.5625rem] font-semibold tracking-[0.5em] uppercase opacity-80">
-          {" "}
-          Campsite
-        </span>
+    <span
+      role="img"
+      aria-label={siteConfig.name}
+      style={{ mask, WebkitMask: mask }}
+      className={cn(
+        "block aspect-[497.5/242.5] h-10 bg-current forced-colors:bg-[CanvasText]",
+        className,
       )}
-    </span>
+    />
   );
 }

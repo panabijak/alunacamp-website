@@ -55,7 +55,7 @@ export function MobileMenu({
         <div className="container-page flex h-full flex-col">
           <div className="flex h-(--header-height) shrink-0 items-center justify-between border-b border-(--border)">
             <Link href="/">
-              <Wordmark />
+              <Wordmark className="sm:h-11" />
             </Link>
             <button
               type="button"
