@@ -95,48 +95,55 @@ docs/                       content checklist, asset sources
 
 ## Design system
 
-The look follows two Claude Code design skills enabled for this project (see
-"Design skills" below): **Taste Skill**'s rules for a _place_ page (a site
-people visit, like a guesthouse) and **UI UX Pro Max**'s accessibility and
-interaction checks. In short: photographs, type and flat colour carry the
-page; the interface around them is one ground, one ink, hairlines and one
-button style.
+The look follows the owner's chosen reference, the "Seasons" glamping website
+on Behance (used as inspiration only, never copied): soft, organic and
+premium, with olive and butter colour fields, very large italic serif titles
+with one script flourish word, rounded photographs and framed cards. It also
+follows two Claude Code design skills enabled for this project (see "Design
+skills" below), **Taste Skill** and **UI UX Pro Max**, for accessibility,
+copy and interaction checks.
 
 Defined as Tailwind v4 tokens in `src/app/globals.css`:
 
-- **Colour.** The palette comes from Aluna's own social graphics: **cream**
-  ground, a **cream-100** surface for the stay band and the visit panel,
-  **forest** green for the main button and the one dark band (first-timer
-  checklist), **charcoal** ink, and **ember** only for small labels such as
-  "Promo price". Flat colour only: no gradients, grain or glass, except the
-  homepage header, which sits transparent over the hero photo and turns
-  frosted cream once the page scrolls. All text pairs meet WCAG AA contrast.
-- **Type.** **DM Sans** for body and UI (400 and 500), matching Aluna's social
-  graphics. **Fraunces** 400 for headings, carried by size and tight tracking,
-  never bold or two-tone (the hero headline keeps its italic). Scale:
-  `text-hero` (the hero headline), `text-display` (the address moment),
-  `text-h1`, `text-statement`, `text-h2`, `text-h3`, `text-lead`, plus a 13px
-  sentence-case `label` utility. Headings name things ("Tents and prices",
-  "Getting here"); the only all-caps `eyebrow` is the name above the hero
-  headline.
-- **Layout.** `container-page` gives a 16px gutter on phones and a 1200px
-  column on desktop; every block starts on that left line or a 12-column grid
-  line. `section-y` handles vertical rhythm. Each section opens with
-  `SectionHeading`: the h2 on the left, one supporting line on the right.
-  Photographs are **square-cornered**. Only the hero sets words on a photo,
-  over a soft shade at the bottom left.
-- **Components.** `ButtonLink`/`Button`: a filled main action (`primary`, or
-  `light` on the photo and the dark band), an outlined secondary on the hero
-  photo (`outline-light`), and a text link with an arrow (`link`,
-  `link-light`). The main action always reads "Book your stay" (`BOOK_LABEL`)
-  in the header, hero, close and the phone booking bar.
-- **Motion.** Three layers only: the hero enters once on load
-  (`animate-rise` for the words, `animate-fade` for the photo); the statement section
-  inks in word by word as it scrolls past (`statement-word`, a CSS
-  scroll-driven animation); and the hover/press layer (buttons step up 1px and
-  press down, arrows nudge 3px, links draw their underline via `link-draw` /
-  `link-quiet`, linked photos zoom 1.03 inside their frame). Nothing else moves
-  on scroll. Everything rests under `prefers-reduced-motion`.
+- **Colour.** A pale green-grey **mist** ground (the `cream-*` tokens),
+  **olive** for the stay section, the checklist band, the footer and the main
+  button, **butter** and **sage** for card fills and the titles on olive, and
+  **lime** for highlights (the marker behind "Bring your people.", the promo
+  pill, checked boxes). Ink is charcoal tinted towards olive. Flat colour only,
+  except the hero's shade and the homepage header, which sits transparent over
+  the hero photo and turns frosted mist once the page scrolls. All text pairs
+  meet WCAG AA contrast.
+- **Type.** **Instrument Serif** (400 and italic) for headings, figures and
+  list names; section titles are very large italics (`text-h2`).
+  **Italianno** sets one flourish word per heading (`script` utility, e.g.
+  "_Tents_ and prices"), a free stand-in for the reference's calligraphic
+  script. The hero mixes the script with tall serif capitals (`caps`). **DM
+  Sans** for body and UI (400 and 500), matching Aluna's social graphics.
+  Labels are 13px sentence case. `cn()` knows the custom sizes (see
+  `src/lib/utils`), so `text-h2` survives a colour class after it.
+- **Layout.** `container-page` gives a 20px gutter on phones and 56px on wide
+  screens (1328px of content at 1440). Section heads are centred
+  (`SectionHeading`: the title, then one line under it); About opens with a
+  small outlined pill (`SectionLabel`). Content sits in **framed cards**
+  (`card-outer` + `card-inner`: a tinted card with an inner hairline frame
+  and a small dot), alternating butter and sage. Photographs have **rounded
+  corners** (`rounded-photo`, 16px on phones, 24px from tablets). Only the hero
+  sets words on a photo.
+- **Components.** `ButtonLink`/`Button`: a rounded pill for the main action
+  (`primary` olive, `light` butter on the photo, `lime` on olive), an outlined
+  pill on the hero photo (`outline-light`), and a text link with an arrow
+  (`link`, `link-light`). The close uses the main action as a round button.
+  Features and statuses are outlined `pill`s. The main action always reads
+  "Book your stay" (`BOOK_LABEL`) in the header, hero, close and the phone
+  booking bar.
+- **Motion.** The hero enters once on load (`animate-rise`, `animate-fade`).
+  Two scroll moments, pure CSS scroll-driven animations: the opening statement
+  inks in word by word (`statement-word`), and the **photo band** between the
+  prices and things to do opens from a rounded frame in the page column to
+  full-bleed (`band-reveal`). Then the hover/press layer (buttons step up 1px
+  and press down, arrows nudge 3px, links draw their underline, linked photos
+  zoom 1.03 inside their frame). Everything rests under
+  `prefers-reduced-motion`.
 
 ### Design skills
 

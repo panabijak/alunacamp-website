@@ -1,18 +1,43 @@
 import { cn } from "@/lib/utils";
 
-type SectionHeadingProps = {
-  id?: string;
-  title: React.ReactNode;
-  /** One short line (and optionally a link) set on the right, on the heading's baseline. */
-  aside?: React.ReactNode;
-  tone?: "light" | "dark";
-  className?: string;
-};
+type Tone = "light" | "dark";
 
 /**
- * The head row every section opens with: a plain, noun-led h2 on the left
- * line and, at its right, one supporting line. Pass `id` and reference it
- * with aria-labelledby on the parent <section>.
+ * A small outlined pill naming a section, centred above its content. Render
+ * it as the h2 when the section has no large heading (About).
+ */
+export function SectionLabel({
+  children,
+  as: Tag = "p",
+  id,
+  tone = "light",
+  className,
+}: {
+  children: React.ReactNode;
+  as?: "p" | "h2";
+  id?: string;
+  tone?: Tone;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex justify-center", className)}>
+      <Tag
+        id={id}
+        className={cn(
+          "pill font-sans text-[0.875rem] font-medium",
+          tone === "light" ? "text-olive-800" : "text-butter-100",
+        )}
+      >
+        {children}
+      </Tag>
+    </div>
+  );
+}
+
+/**
+ * The centred section head: a very large italic h2 (one word may be set in
+ * the script with <span className="script">), then one supporting line under
+ * it. Pass `id` and reference it with aria-labelledby on the parent <section>.
  */
 export function SectionHeading({
   id,
@@ -20,17 +45,26 @@ export function SectionHeading({
   aside,
   tone = "light",
   className,
-}: SectionHeadingProps) {
+}: {
+  id?: string;
+  title: React.ReactNode;
+  aside?: React.ReactNode;
+  tone?: Tone;
+  className?: string;
+}) {
   return (
-    <div className={cn("grid gap-x-6 gap-y-4 md:grid-cols-12 md:items-end", className)}>
-      <h2 id={id} className="text-h2 md:col-span-6">
+    <div className={cn("mx-auto flex max-w-5xl flex-col items-center text-center", className)}>
+      <h2
+        id={id}
+        className={cn("text-h2 italic", tone === "light" ? "text-olive-800" : "text-butter-100")}
+      >
         {title}
       </h2>
       {aside && (
         <div
           className={cn(
-            "max-w-xl md:col-span-6 md:pb-1",
-            tone === "light" ? "text-charcoal-600" : "text-cream-50/75",
+            "mt-10 max-w-lg text-lead md:mt-12",
+            tone === "light" ? "text-charcoal-600" : "text-butter-100/80",
           )}
         >
           {aside}

@@ -4,28 +4,40 @@
    Aluna design tokens
    Palette drawn from Aluna's own social identity (cream, forest green and a
    warm ember accent) plus earthy neutrals from the campsite photography.
-   Green is an accent — most surfaces stay cream / sand.
+   Green is an accent — most surfaces stay cream / sand. The type and grid are
+   editorial: a large display serif, tracked capitals for labels, hairlines and
+   a wide 12-column page split at its middle.
    ========================================================================== */
 
 @theme {
   /* --- Colour: brand scales ------------------------------------------------ */
-  --color-cream-50: #fbf8f2;
-  --color-cream-100: #f5efe4;
-  --color-cream-200: #ece3d2;
+  /* Page grounds: a pale, green-grey mist (the names stay "cream"). */
+  --color-cream-50: #f4f5ea;
+  --color-cream-100: #eceedf;
+  --color-cream-200: #e1e4cf;
+
+  /* Butter and lime: card fills, the large titles on olive, highlights. */
+  --color-butter-50: #fcfcec;
+  --color-butter-100: #f7f8cf;
+  --color-butter-200: #eef0b2;
+  --color-lime-300: #ecf2a0;
+  --color-lime-400: #e3ec7a;
+  --color-lime-500: #d2dd55;
 
   --color-sand-300: #ddcbaa;
   --color-sand-400: #cbb089;
   --color-sand-500: #b8976a;
 
-  --color-forest-500: #557a5c;
-  --color-forest-600: #3e5f46;
-  --color-forest-700: #2f4a36;
-  --color-forest-800: #253a2c;
-  --color-forest-900: #1d2c22;
-  --color-forest-950: #16211a;
+  /* Olive / moss: the dark grounds and the main button. */
+  --color-olive-500: #6e784a;
+  --color-olive-600: #5a633b;
+  --color-olive-700: #4a5333;
+  --color-olive-800: #3b4328;
+  --color-olive-900: #2d371c;
+  --color-olive-950: #222a15;
 
-  --color-sage-100: #e7ebe0;
-  --color-sage-200: #d3dbc8;
+  --color-sage-100: #e9ecc9;
+  --color-sage-200: #dce1b0;
   --color-sage-300: #b9c5ac;
   --color-sage-500: #8a9a7d;
   --color-sage-700: #5b6b50;
@@ -40,43 +52,60 @@
   --color-ember-600: #b85f1e;
   --color-ember-700: #964c18;
 
-  --color-charcoal-400: #9a958c;
-  --color-charcoal-500: #74706a;
-  --color-charcoal-600: #57544d;
-  --color-charcoal-700: #3d3b36;
-  --color-charcoal-800: #2b2a26;
-  --color-charcoal-900: #1e1d1a;
+  /* Ink, tinted towards olive. */
+  --color-charcoal-400: #989d8f;
+  --color-charcoal-500: #6c7263;
+  --color-charcoal-600: #52584a;
+  --color-charcoal-700: #3a4031;
+  --color-charcoal-800: #2a2f22;
+  --color-charcoal-900: #1d2116;
 
   /* --- Typography ---------------------------------------------------------- */
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  /* One flourish word per heading, never a whole line. */
+  --font-script: var(--font-italianno), cursive;
 
-  /* Type scale (390 → 1440). Each level is at least 1.3x the next.
-     Headings are Fraunces 400: size and tight tracking carry them, never bold. */
+  /* Editorial scale (390 → 1440). Instrument Serif is narrow with a small
+     x-height, so display sizes run large; each level is at least 1.3x the next.
+     Headings are 400 only: size and tight tracking carry them, never bold. */
   /* Hero headline set on the photograph. */
-  --text-hero: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
-  --text-hero--line-height: 1;
-  --text-hero--letter-spacing: -0.025em;
-  --text-display: clamp(2.75rem, 1.5rem + 5.4vw, 5.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.03em;
-  --text-h1: clamp(2.125rem, 1.45rem + 2.6vw, 3.625rem);
-  --text-h1--line-height: 1.06;
-  --text-h1--letter-spacing: -0.022em;
-  --text-statement: clamp(1.75rem, 1.15rem + 2.5vw, 3.25rem);
-  --text-statement--line-height: 1.16;
-  --text-statement--letter-spacing: -0.018em;
-  --text-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem);
-  --text-h2--line-height: 1.12;
-  --text-h2--letter-spacing: -0.016em;
-  --text-h3: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
-  --text-h3--line-height: 1.25;
+  --text-hero: clamp(3rem, 1.2rem + 7.2vw, 8.25rem);
+  --text-hero--line-height: 0.94;
+  --text-hero--letter-spacing: -0.02em;
+  /* The address moment in "Getting here". */
+  --text-display: clamp(3rem, 1.3rem + 6.4vw, 7.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.02em;
+  /* The close's headline. */
+  --text-h1: clamp(2.75rem, 1.5rem + 4.4vw, 6rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.018em;
+  --text-h2: clamp(3rem, 1.4rem + 6vw, 7.5rem);
+  --text-h2--line-height: 0.95;
+  --text-h2--letter-spacing: -0.02em;
+  --text-statement: clamp(1.875rem, 1.25rem + 2.45vw, 3.5rem);
+  --text-statement--line-height: 1.12;
+  --text-statement--letter-spacing: -0.01em;
+  /* Large figures (travel time, price from, check-in). */
+  --text-figure: clamp(2.5rem, 1.9rem + 1.9vw, 3.5rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.015em;
+  --text-h3: clamp(1.75rem, 1.5rem + 0.75vw, 2.25rem);
+  --text-h3--line-height: 1.08;
   --text-h3--letter-spacing: -0.01em;
-  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  /* List names (activities, add-ons) in the display face. */
+  --text-h4: clamp(1.375rem, 1.3rem + 0.3vw, 1.625rem);
+  --text-h4--line-height: 1.15;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.3125rem);
   --text-lead--line-height: 1.5;
-  /* Small group label: 13px, weight 500, sentence case — never all-caps. */
+  /* Small labels, pills and nav words: 13px, sentence case. */
   --text-label: 0.8125rem;
-  --text-label--line-height: 1.25;
+  --text-label--line-height: 1.3;
+
+  /* Rounded, soft corners: photographs and framed cards. */
+  --radius-photo: 1rem;
+  --radius-card: 1.5rem;
 
   /* --- Shadow ------------------------------------------------------------
      Square corners throughout (photographs, panels, buttons). The only shadow
@@ -84,9 +113,9 @@
   --shadow-hover: 0 12px 24px -12px rgb(30 29 26 / 0.1);
 
   /* --- Motion -------------------------------------------------------------
-     Three layers only: the hero enters once, one scroll moment in its own
-     section (the statement), and the hover/press layer. Nothing else moves
-     because the page scrolled. */
+     The hero enters once, two scroll moments (the statement inks in, the
+     photo band opens to full width), and the hover/press layer. Nothing else
+     moves because the page scrolled. */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-rise: rise 0.9s var(--ease-out-soft) both;
   --animate-fade: fade 1.2s var(--ease-out-soft) both;
@@ -133,16 +162,30 @@
   --foreground: var(--color-charcoal-900);
   --muted: var(--color-cream-100);
   --muted-foreground: var(--color-charcoal-600);
-  --primary: var(--color-forest-800);
+  --primary: var(--color-olive-800);
+  @media (width >= 48rem) {
+    --radius-photo: 1.5rem;
+    --radius-card: 2rem;
+  }
   --primary-foreground: var(--color-cream-50);
   --accent: var(--color-ember-500);
   --accent-foreground: var(--color-charcoal-900);
-  --border: #e2d8c5;
-  --ring: var(--color-forest-600);
+  --border: #d6dac2;
+  --ring: var(--color-olive-600);
 
   --header-height: 4rem;
   @media (width >= 64rem) {
-    --header-height: 4.5rem;
+    --header-height: 5rem;
+  }
+
+  /* The page column: container-page and the full-bleed band share these. */
+  --page-max: 90rem;
+  --page-pad: 1.25rem;
+  @media (width >= 48rem) {
+    --page-pad: 2rem;
+  }
+  @media (width >= 80rem) {
+    --page-pad: 3.5rem;
   }
   color-scheme: light;
 }
@@ -206,45 +249,102 @@
    Utilities
    ========================================================================== */
 
+/* One column for every block: a 20px gutter on phones, 56px on wide screens,
+   1328px of content at 1440. Full-bleed photographs open to the same lines
+   (see band-reveal). */
 @utility container-page {
   width: 100%;
-  max-width: 80rem;
+  max-width: var(--page-max);
   margin-inline: auto;
-  padding-inline: 1rem;
-  @media (width >= 48rem) {
-    padding-inline: 2rem;
-  }
-  @media (width >= 80rem) {
-    padding-inline: 2.5rem;
-  }
+  padding-inline: var(--page-pad);
 }
 
+/* Generous, even air between sections; sections are told apart by space,
+   a ground change or the hairline of their label row. */
 @utility section-y {
-  padding-block: 4.5rem;
+  padding-block: 5.5rem;
   @media (width >= 48rem) {
-    padding-block: 6rem;
+    padding-block: 7.5rem;
   }
   @media (width >= 80rem) {
-    padding-block: 7rem;
+    padding-block: 10rem;
   }
 }
 
-/* Small, wide-tracked label above the hero headline. */
+/* The one wide-tracked line above the hero headline: the name. */
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
-  letter-spacing: 0.18em;
-  font-weight: 600;
+  letter-spacing: 0.24em;
+  font-weight: 500;
   text-transform: uppercase;
 }
 
-/* 13px group label, sentence case. */
+/* 13px label, sentence case: field names, list indexes. */
 @utility label {
   font-family: var(--font-sans);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   font-weight: 500;
+}
+
+/* The flourish word inside a heading, set larger so it matches the serif. */
+@utility script {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.32em;
+  line-height: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Tall serif capitals for the hero headline. */
+@utility caps {
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+/* A highlighter stroke behind a few words. */
+@utility mark-lime {
+  background-color: var(--color-lime-400);
+  color: var(--color-olive-950);
+  padding-inline: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Small outlined pill: features, statuses, tags. */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+@utility rounded-photo {
+  border-radius: var(--radius-photo);
+}
+
+/* Framed card: a tinted outer card with an inner hairline frame, as in
+   "a card inside a card". Put the content in .card-inner. */
+@utility card-outer {
+  border-radius: var(--radius-card);
+  padding: 0.5rem;
+}
+@utility card-inner {
+  position: relative;
+  height: 100%;
+  border-radius: calc(var(--radius-card) - 0.5rem);
+  border: 1px solid color-mix(in oklab, currentColor 28%, transparent);
+  padding: 1.25rem;
+  @media (width >= 48rem) {
+    padding: 2rem;
+  }
 }
 
 /* Lock page scroll while a modal dialog (menu, lightbox) is open. */
@@ -312,7 +412,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   The one scroll moment: the statement lights up word by word as its section
+   The statement moment: the opening statement lights up word by word as it
    crosses the screen, scrubbed to the scrollbar. Unlit words still pass 4.5:1,
    so the text reads at every step; without support or under reduced motion
    it simply rests fully inked.
@@ -322,8 +422,8 @@
     @supports (animation-timeline: view()) {
       animation: word-light linear both;
       animation-timeline: --statement;
-      animation-range: cover calc(18% + var(--i) * var(--step)) cover
-        calc(24% + var(--i) * var(--step));
+      animation-range: cover calc(22% + var(--i) * var(--step)) cover
+        calc(28% + var(--i) * var(--step));
     }
   }
 }
@@ -334,6 +434,47 @@
   }
   to {
     color: var(--color-charcoal-900);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The section transition: a photograph between two sections opens from the
+   page column to the full width of the screen as it scrolls into view, the
+   picture settling from a slight zoom at the same time. Scrubbed to the
+   scrollbar, CSS only. Without support or under reduced motion it simply
+   rests full-bleed.
+   -------------------------------------------------------------------------- */
+@utility band-reveal {
+  --band-inset: max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: band-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+      & img {
+        animation: band-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 55%;
+      }
+    }
+  }
+}
+
+@keyframes band-open {
+  from {
+    clip-path: inset(0 var(--band-inset) round var(--radius-photo));
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+
+@keyframes band-settle {
+  from {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
   }
 }
 

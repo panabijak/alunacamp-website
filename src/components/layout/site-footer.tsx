@@ -13,11 +13,13 @@ async function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-const linkClass = "link-quiet text-charcoal-700 transition-colors hover:text-charcoal-900";
+const linkClass = "link-quiet text-butter-100/80 transition-colors hover:text-butter-100";
+const headClass = "label text-butter-100/60";
 
 /**
- * Footer on the page ground: the address set large and linked to the map,
- * the pages and contacts, then Aluna's logo set large across the column.
+ * Footer on the page ground: the address set large and linked to the map on
+ * the left half, the pages and contacts from the split line, then Aluna's logo
+ * set large and the legal row.
  */
 export function SiteFooter() {
   const { location, contact, social, travel } = siteConfig;
@@ -30,15 +32,16 @@ export function SiteFooter() {
   ].filter((s): s is { label: string; href: string } => Boolean(s.href));
 
   return (
-    <footer className="border-t border-(--border) bg-cream-50 text-charcoal-900">
+    <footer className="bg-olive-900 text-butter-100">
       <div className="container-page pt-16 pb-28 sm:pb-10 md:pt-24">
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-12">
-          <div className="md:col-span-7">
+          <div className="md:col-span-6">
+            <h2 className={headClass}>Find us</h2>
             <a
               href={getDirectionsHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-draw font-serif text-[1.625rem] leading-tight md:text-[2rem]"
+              className="mt-5 inline-block link-draw font-serif text-[1.875rem] leading-[1.1] italic md:text-[2.5rem]"
             >
               <address className="inline not-italic">
                 {location.streetAddress}, {location.postalCode} {location.locality},{" "}
@@ -46,15 +49,15 @@ export function SiteFooter() {
               </address>
               <span className="sr-only"> (open in Google Maps, new tab)</span>
             </a>
-            <p className="mt-4 text-charcoal-600">
+            <p className="mt-5 max-w-lg text-butter-100/70">
               {travel.fromKualaLumpur.replace(/^a/, "A")} by car from Kuala Lumpur. Check-in from{" "}
               {siteConfig.stay.checkIn}, check-out by {siteConfig.stay.checkOut}.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:col-span-4 md:col-start-9">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:col-span-6">
             <nav aria-label="Footer">
-              <h2 className="label text-charcoal-600">Pages</h2>
+              <h2 className={headClass}>Pages</h2>
               <ul className="mt-4 space-y-1">
                 {mainNav.map((item) => (
                   <li key={item.href}>
@@ -67,7 +70,7 @@ export function SiteFooter() {
             </nav>
 
             <div>
-              <h2 className="label text-charcoal-600">Contact</h2>
+              <h2 className={headClass}>Contact</h2>
               <ul className="mt-4 space-y-1">
                 {whatsappHref && (
                   <li>
@@ -112,18 +115,18 @@ export function SiteFooter() {
                 ))}
               </ul>
               {!whatsappHref && !contact.phone && !contact.email && (
-                <ContentNeeded>WhatsApp, phone, email & social links</ContentNeeded>
+                <ContentNeeded tone="dark">WhatsApp, phone, email & social links</ContentNeeded>
               )}
             </div>
           </div>
         </div>
 
         {/* Decorative: the name is already in the copyright line below. */}
-        <div aria-hidden="true" className="mt-16 md:mt-24">
-          <Wordmark className="h-[min(28vw,14rem)]" />
+        <div aria-hidden="true" className="mt-14 flex justify-center md:mt-20">
+          <Wordmark className="h-auto w-full max-w-[11rem] md:max-w-[15rem]" />
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-(--border) pt-6 text-sm text-charcoal-600 sm:flex-row sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-butter-100/20 pt-6 text-sm text-butter-100/60 sm:flex-row sm:justify-between">
           <p>
             © <CurrentYear /> {siteConfig.name}, {location.short}, {location.country}
           </p>

@@ -36,7 +36,7 @@ export function HeaderFrame({
         variant === "overlay" ? "fixed" : "sticky",
         solid
           ? "bg-cream-50/90 text-charcoal-900 shadow-[0_1px_0_var(--border)] backdrop-blur-md"
-          : "bg-gradient-to-b from-charcoal-900/45 to-transparent text-cream-50",
+          : "bg-gradient-to-b from-olive-950/45 to-transparent text-butter-100",
       )}
     >
       {children}
