@@ -9,13 +9,26 @@
  * (or hides the element when placeholders are switched off).
  */
 
+/**
+ * Public site URL for canonical links, sitemap, Open Graph and structured data.
+ * 1. NEXT_PUBLIC_SITE_URL — set this once Aluna has its own domain.
+ * 2. On Vercel, the project's production domain (set automatically by Vercel).
+ * 3. Local development.
+ */
+function siteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = explicit || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  return url.replace(/\/$/, "");
+}
+
 export const siteConfig = {
   name: "Aluna Campsite",
   shortName: "Aluna",
   tagline: "Your little escape into nature.",
   description:
     "Aluna Campsite is a nature campsite in Lenggeng, Negeri Sembilan, about 1 hr 10 min from Kuala Lumpur. Camp beneath coconut palms with your tent provided, plus campfires, movie nights and room for the whole family.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: siteUrl(),
   locale: "en_MY",
 
   /**

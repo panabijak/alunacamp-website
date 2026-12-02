@@ -49,14 +49,14 @@ npm run dev                  # http://localhost:3000
 
 See `.env.example`. **None are required for local development.**
 
-| Variable                                | Required      | Purpose                                                                                                    |
-| --------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                  | In production | Canonical URLs, sitemap, Open Graph, structured data. E.g. `https://alunacampsite.com`                     |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID`         | No            | Turns on Sanity. Leave blank to use the local content in `src/content`                                     |
-| `NEXT_PUBLIC_SANITY_DATASET`            | No            | Default `production`                                                                                       |
-| `NEXT_PUBLIC_SANITY_API_VERSION`        | No            | Default `2026-12-01`                                                                                       |
-| `SANITY_API_READ_TOKEN`                 | No            | Reserved for draft previews later (server-only)                                                            |
-| `NEXT_PUBLIC_SHOW_CONTENT_PLACEHOLDERS` | No            | `true` (default) shows `[CONTENT NEEDED]` markers; `false` hides them and any section with no real content |
+| Variable                                | Required                      | Purpose                                                                                                                                          |
+| --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL`                  | Once there is a custom domain | Canonical URLs, sitemap, Open Graph, structured data. On Vercel it defaults to the project's production domain. E.g. `https://alunacampsite.com` |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID`         | No                            | Turns on Sanity. Leave blank to use the local content in `src/content`                                                                           |
+| `NEXT_PUBLIC_SANITY_DATASET`            | No                            | Default `production`                                                                                                                             |
+| `NEXT_PUBLIC_SANITY_API_VERSION`        | No                            | Default `2026-12-01`                                                                                                                             |
+| `SANITY_API_READ_TOKEN`                 | No                            | Reserved for draft previews later (server-only)                                                                                                  |
+| `NEXT_PUBLIC_SHOW_CONTENT_PLACEHOLDERS` | No                            | `true` (default) shows `[CONTENT NEEDED]` markers; `false` hides them and any section with no real content                                       |
 
 Business details (WhatsApp, booking link, socials, address) are **not**
 environment variables. They live in `src/config/site.ts`, and later in Sanity's
@@ -187,13 +187,17 @@ and add a webhook route that calls `revalidateTag("sanity")` on publish.
 
 ## Deployment (Vercel)
 
-1. Import the GitHub repo into Vercel. It auto-detects Next.js, so no extra
-   config is needed.
-2. Set `NEXT_PUBLIC_SITE_URL` (and the Sanity variables when ready) for
-   **Production**.
-3. Add the custom domain in Vercel → Domains. HTTPS is automatic.
-4. Optional: enable Vercel Analytics / Speed Insights.
-5. Submit `https://<domain>/sitemap.xml` in Google Search Console, and make
+1. Make sure the site is on the `main` branch: Vercel deploys `main` to
+   production, and every other branch gets its own preview URL.
+2. Import the GitHub repo into Vercel. It auto-detects Next.js, so no extra
+   config is needed and no environment variables are required. The site uses
+   the Vercel production domain automatically.
+3. Plan: Vercel's Terms limit the free Hobby plan to personal or
+   non-commercial use, so a business site needs **Pro** (14-day free trial).
+4. Add the custom domain in Vercel → Domains (HTTPS is automatic), then set
+   `NEXT_PUBLIC_SITE_URL` to it, plus the Sanity variables when ready.
+5. Optional: enable Vercel Analytics / Speed Insights.
+6. Submit `https://<domain>/sitemap.xml` in Google Search Console, and make
    sure the Google Business Profile links to the site.
 
 Deploy the Studio separately with `cd studio && npm run deploy`.
