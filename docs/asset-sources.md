@@ -9,32 +9,32 @@ resized (hero 2560px, others 2048px on the long edge), saved as JPEG q78 and
 **stripped of all metadata, including GPS location**. Next.js then serves
 responsive AVIF/WebP versions automatically.
 
-| Web file                                                     | Size      | Original in Drive                             | Used in                                   |
-| ------------------------------------------------------------ | --------- | --------------------------------------------- | ----------------------------------------- |
-| `public/assets/aluna/hero/mountain-path-morning.jpg`         | 2560×1920 | `/PHOTOS/IMG_20261118_111553.jpg`             | Homepage hero, Open Graph share image     |
-| `public/assets/aluna/hero/sunset-over-the-hills.jpg`         | 2560×1920 | `/Fifth post/Copy of IMG_20261124_183648.jpg` | Book (closing section)                    |
-| `public/assets/aluna/campsite/bell-tent-coconut-grove.jpg`   | 2048×1365 | `/PHOTOS/DSCF2667.JPG`                        | Stay → Luxe Camp card                     |
-| `public/assets/aluna/campsite/path-to-the-bell-tent.jpg`     | 2048×1365 | `/PHOTOS/DSCF2666.JPG`                        | Getting here                              |
-| `public/assets/aluna/campsite/tent-pitches-under-palms.jpg`  | 2048×1365 | `/PHOTOS/DSCF2668.JPG`                        | Stay → Basic Camp card                    |
-| `public/assets/aluna/campsite/palms-and-mountain-view.jpg`   | 2048×1365 | `/PHOTOS/DSCF2654.JPG`                        | Not used yet (available)                  |
-| `public/assets/aluna/gallery/orchard-and-hills.jpg`          | 2048×1365 | `/PHOTOS/DSCF2655.JPG`                        | Gallery                                   |
-| `public/assets/aluna/gallery/shaded-walkways.jpg`            | 2048×1365 | `/PHOTOS/DSCF2669.JPG`                        | Gallery                                   |
-| `public/assets/aluna/gallery/open-garden-lawn.jpg`           | 2048×1365 | `/PHOTOS/DSCF2670.JPG`                        | Not used yet (available)                  |
-| `public/assets/aluna/gallery/sandy-path-coconut-palms.jpg`   | 2048×1365 | `/PHOTOS/DSCF2672.JPG`                        | Gallery (lead), 404 page                  |
-| `public/assets/aluna/gallery/wide-lawn-and-sky.jpg`          | 2048×1365 | `/PHOTOS/DSCF2676.JPG`                        | Gallery                                   |
-| `public/assets/aluna/gallery/afternoon-shade.jpg`            | 2048×1365 | `/PHOTOS/DSCF2677.JPG`                        | Not used yet (available)                  |
-| `public/assets/aluna/gallery/wildflowers.jpg`                | 1536×2048 | `/PHOTOS/IMG_20261118_115337.jpg`             | Gallery                                   |
-| `public/assets/aluna/gallery/valley-view.jpg`                | 1536×2048 | `/PHOTOS/IMG_20261123_160418.jpg`             | Gallery (lightbox)                        |
-| `public/assets/aluna/gallery/valley-and-mountains.jpg`       | 1536×2048 | `/PHOTOS/IMG_20261123_160505.jpg`             | Gallery                                   |
-| `public/assets/aluna/gallery/palm-fronds-and-hills.jpg`      | 1536×2048 | `/PHOTOS/IMG_20261123_160643.jpg`             | About (tall photo)                        |
-| `public/assets/aluna/gallery/hillside-seat-view.jpg`         | 2048×1536 | `/Fifth post/Copy of IMG_20261124_174820.jpg` | Gallery (lightbox)                        |
-| `public/assets/aluna/gallery/friends-taking-in-the-view.jpg` | 1536×2048 | `/Fifth post/Copy of IMG_20261123_160828.jpg` | Things to do                              |
-| `public/assets/aluna/gallery/dusk-over-the-hills.jpg`        | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2713.JPG`        | Photo band (section transition), lightbox |
-| `public/assets/aluna/gallery/evening-grounds.jpg`            | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2716.JPG`        | Gallery (lightbox)                        |
-| `public/assets/aluna/gallery/evening-grill-overlook.jpg`     | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2707.JPG`        | Gallery                                   |
-| `public/assets/aluna/gallery/night-grill.jpg`                | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2732.JPG`        | Not used yet (available)                  |
-| `public/assets/aluna/gallery/night-grounds.jpg`              | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2726.JPG`        | Not used yet (available)                  |
-| `public/assets/aluna/gallery/coconuts.jpg`                   | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2699.JPG`        | About (small photo), lightbox             |
+| Web file                                                     | Size      | Original in Drive                             | Used in                                           |
+| ------------------------------------------------------------ | --------- | --------------------------------------------- | ------------------------------------------------- |
+| `public/assets/aluna/hero/mountain-path-morning.jpg`         | 2560×1920 | `/PHOTOS/IMG_20261118_111553.jpg`             | Homepage hero, Open Graph share image             |
+| `public/assets/aluna/hero/sunset-over-the-hills.jpg`         | 2560×1920 | `/Fifth post/Copy of IMG_20261124_183648.jpg` | Book (closing section)                            |
+| `public/assets/aluna/campsite/bell-tent-coconut-grove.jpg`   | 2048×1365 | `/PHOTOS/DSCF2667.JPG`                        | Stay → Luxe Camp card                             |
+| `public/assets/aluna/campsite/path-to-the-bell-tent.jpg`     | 2048×1365 | `/PHOTOS/DSCF2666.JPG`                        | Getting here                                      |
+| `public/assets/aluna/campsite/tent-pitches-under-palms.jpg`  | 2048×1365 | `/PHOTOS/DSCF2668.JPG`                        | Not used yet (available; was the Basic Camp card) |
+| `public/assets/aluna/campsite/palms-and-mountain-view.jpg`   | 2048×1365 | `/PHOTOS/DSCF2654.JPG`                        | Not used yet (available)                          |
+| `public/assets/aluna/gallery/orchard-and-hills.jpg`          | 2048×1365 | `/PHOTOS/DSCF2655.JPG`                        | Gallery                                           |
+| `public/assets/aluna/gallery/shaded-walkways.jpg`            | 2048×1365 | `/PHOTOS/DSCF2669.JPG`                        | Gallery (lead)                                    |
+| `public/assets/aluna/gallery/open-garden-lawn.jpg`           | 2048×1365 | `/PHOTOS/DSCF2670.JPG`                        | Not used yet (available)                          |
+| `public/assets/aluna/gallery/sandy-path-coconut-palms.jpg`   | 2048×1365 | `/PHOTOS/DSCF2672.JPG`                        | Stay → Basic Camp card, 404 page, lightbox        |
+| `public/assets/aluna/gallery/wide-lawn-and-sky.jpg`          | 2048×1365 | `/PHOTOS/DSCF2676.JPG`                        | Gallery                                           |
+| `public/assets/aluna/gallery/afternoon-shade.jpg`            | 2048×1365 | `/PHOTOS/DSCF2677.JPG`                        | Not used yet (available)                          |
+| `public/assets/aluna/gallery/wildflowers.jpg`                | 1536×2048 | `/PHOTOS/IMG_20261118_115337.jpg`             | Gallery                                           |
+| `public/assets/aluna/gallery/valley-view.jpg`                | 1536×2048 | `/PHOTOS/IMG_20261123_160418.jpg`             | Gallery (lightbox)                                |
+| `public/assets/aluna/gallery/valley-and-mountains.jpg`       | 1536×2048 | `/PHOTOS/IMG_20261123_160505.jpg`             | Gallery                                           |
+| `public/assets/aluna/gallery/palm-fronds-and-hills.jpg`      | 1536×2048 | `/PHOTOS/IMG_20261123_160643.jpg`             | About (tall photo)                                |
+| `public/assets/aluna/gallery/hillside-seat-view.jpg`         | 2048×1536 | `/Fifth post/Copy of IMG_20261124_174820.jpg` | Gallery (lightbox)                                |
+| `public/assets/aluna/gallery/friends-taking-in-the-view.jpg` | 1536×2048 | `/Fifth post/Copy of IMG_20261123_160828.jpg` | Things to do                                      |
+| `public/assets/aluna/gallery/dusk-over-the-hills.jpg`        | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2713.JPG`        | Photo band (section transition), lightbox         |
+| `public/assets/aluna/gallery/evening-grounds.jpg`            | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2716.JPG`        | Gallery (lightbox)                                |
+| `public/assets/aluna/gallery/evening-grill-overlook.jpg`     | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2707.JPG`        | Gallery                                           |
+| `public/assets/aluna/gallery/night-grill.jpg`                | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2732.JPG`        | Not used yet (available)                          |
+| `public/assets/aluna/gallery/night-grounds.jpg`              | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2726.JPG`        | Not used yet (available)                          |
+| `public/assets/aluna/gallery/coconuts.jpg`                   | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2699.JPG`        | About (small photo), lightbox                     |
 
 ## Not used (yet)
 

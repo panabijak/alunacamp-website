@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentNeeded } from "@/components/ui/content-needed";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
+import { ChecklistMemory } from "@/components/sections/checklist-memory";
 
 /** Real checkboxes, so visitors can tick items off while packing — no JavaScript needed. */
 function ChecklistGroupBlock({ group }: { group: ChecklistGroup }) {
@@ -70,8 +71,9 @@ export function FirstTimerSection() {
           }
           aside={
             <p>
-              Aluna&apos;s own <span lang="ms">Panduan Newbie</span>. Tick things off as you pack.
-              Booking a camp package? Skip the tent, mattress and pillow: they&apos;re provided.
+              Aluna&apos;s own <span lang="ms">Panduan Newbie</span>. Tick things off as you pack;
+              your ticks stay on this device. Booking a camp package? Skip the tent, mattress and
+              pillow: they&apos;re provided.
             </p>
           }
         />
@@ -103,6 +105,10 @@ export function FirstTimerSection() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-10 flex justify-center md:mt-12">
+          <ChecklistMemory scopeId="first-time" />
         </div>
       </div>
     </Section>

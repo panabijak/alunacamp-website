@@ -6,9 +6,15 @@ import { LightboxTrigger } from "@/components/gallery/lightbox";
 import { ExpandIcon } from "@/components/ui/icons";
 import { introImages } from "@/components/sections/intro-section";
 import { bandImage } from "@/components/sections/photo-band";
+import { basicCampCover } from "@/content/accommodations";
 
 /** Photographs already shown in other sections stay off the grid (but in the lightbox). */
-const shownElsewhere = [introImages.tall.src, introImages.small.src, bandImage.src];
+const shownElsewhere = [
+  introImages.tall.src,
+  introImages.small.src,
+  bandImage.src,
+  basicCampCover.src,
+];
 
 export async function GallerySection() {
   const images = await getGalleryImages();
@@ -35,7 +41,7 @@ export async function GallerySection() {
                 <p>The palms, the paths, the hills and the evenings.</p>
                 <LightboxTrigger
                   index={0}
-                  className="relative pill gap-2 px-5! py-2.5! text-[0.9375rem] font-medium text-olive-900 transition-colors pointer-fine:hover:bg-olive-900/5"
+                  className="relative pill gap-2 px-5! py-3! text-[0.9375rem] font-medium text-olive-900 transition-colors pointer-fine:hover:bg-olive-900/5"
                 >
                   See all {images.length} photos <ExpandIcon className="size-4" />
                 </LightboxTrigger>

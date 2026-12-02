@@ -180,7 +180,7 @@ export function UpcomingAccommodationRow({ item }: { item: Accommodation }) {
             href={ask}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-draw text-butter-100"
+            className="relative link-draw text-butter-100 after:absolute after:inset-x-0 after:-inset-y-2.5"
           >
             Ask about {item.name}
             <span className="sr-only"> (opens WhatsApp in a new tab)</span>

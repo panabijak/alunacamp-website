@@ -38,7 +38,7 @@ export function MobileMenu({
         onClick={open}
         aria-haspopup="dialog"
         aria-label="Open menu"
-        className="-mr-2 inline-flex size-11 items-center justify-center transition-colors hover:bg-current/10 lg:hidden"
+        className="-mr-2 inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-current/10 lg:hidden"
       >
         <MenuIcon className="size-6" />
       </button>
@@ -62,7 +62,7 @@ export function MobileMenu({
               autoFocus
               onClick={close}
               aria-label="Close menu"
-              className="-mr-2 inline-flex size-11 items-center justify-center hover:bg-charcoal-900/5"
+              className="-mr-1 inline-flex size-11 items-center justify-center rounded-full border border-charcoal-900/20 transition-colors hover:bg-charcoal-900/5"
             >
               <CloseIcon className="size-6" />
             </button>
@@ -74,7 +74,7 @@ export function MobileMenu({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="flex items-center justify-between py-4 font-serif text-[2.25rem] leading-tight"
+                    className="flex items-center justify-between py-4 font-serif text-[2.25rem] leading-tight text-olive-800 italic"
                   >
                     {item.label}
                     <ArrowUpRightIcon className="size-5 text-charcoal-500" />

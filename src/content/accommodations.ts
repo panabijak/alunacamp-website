@@ -2,6 +2,15 @@ import { localImage } from "@/lib/images";
 import type { Accommodation } from "@/types/content";
 
 /**
+ * Basic Camp's card photo, chosen by the site owner: the sandy path between
+ * the coconut palms. The gallery grid skips it so it never shows twice.
+ */
+export const basicCampCover = localImage(
+  "/assets/aluna/gallery/sandy-path-coconut-palms.jpg",
+  "A sandy path lined with coconut palms and flowering shrubs at Aluna Campsite",
+);
+
+/**
  * Fallback accommodation content (used until Sanity is connected), with
  * details confirmed by Aluna. Promo prices are shown with the usual price
  * crossed out; remove `originalPrice` when a promo ends.
@@ -15,6 +24,7 @@ export const accommodations: Accommodation[] = [
     slug: "basic-camp",
     summary: "Camping the simple way, beneath the coconut palms.",
     status: "open",
+    coverImage: basicCampCover,
     pricing: [{ price: 69, originalPrice: 80 }],
     priceUnit: "per tent",
     features: [
