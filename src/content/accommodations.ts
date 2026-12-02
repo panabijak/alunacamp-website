@@ -5,7 +5,7 @@ import type { Accommodation } from "@/types/content";
  * prices confirmed by Aluna. Promo prices are shown with the usual price
  * crossed out; remove `originalPrice` when a promo ends.
  *
- * `features` stays empty until Aluna confirms what each option includes.
+ * `features` lists only what Aluna has confirmed; add more as details come in.
  */
 export const accommodations: Accommodation[] = [
   {
@@ -15,7 +15,7 @@ export const accommodations: Accommodation[] = [
     summary: "Camping the simple way, beneath the coconut palms.",
     status: "open",
     pricing: [{ price: 69, originalPrice: 80 }],
-    features: [],
+    features: ["Shared toilets"],
     displayOrder: 1,
   },
   {
@@ -30,7 +30,7 @@ export const accommodations: Accommodation[] = [
       { label: "6 pax", price: 249, originalPrice: 299 },
     ],
     priceNote: "Breakfast: RM10 per person",
-    features: [],
+    features: ["Private toilet"],
     displayOrder: 2,
   },
   {

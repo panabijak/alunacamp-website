@@ -12,8 +12,8 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 ### Stay
 
 - [ ] **What each option includes.** This is shown as "What's included" on each card:
-  - Basic Camp: e.g. pitch only? Bring your own tent? How many people?
-  - Luxe Camp: e.g. is a tent provided and set up? Which tent (is it the bell tent in the photos)? Bedding?
+  - Basic Camp (shared toilets confirmed): pitch only? Bring your own tent? How many people?
+  - Luxe Camp (private toilet confirmed): is a tent provided and set up? Which tent (is it the bell tent in the photos)? Bedding?
   - Clubhouse: room size and beds, and what makes the end room different
 - [ ] **What each price covers.** Per night? Per tent or per room? Basic Camp currently shows
       "RM69" with no unit.
@@ -59,6 +59,7 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   - Birthday setup RM100
 - **Activities:** campfire, movie night (projector), ping pong, frisbee, darts, bowling kampung,
   mini football, bubbles for kids, healing chairs
+- **Toilets:** Basic Camp uses shared toilets; Luxe Camp has a private toilet
 - **Check-in 3:00 pm, check-out 12:00 pm**
 - **Driving time from Kuala Lumpur:** about 1 hr 10 min (measured by Aluna at midday)
 - **Social:** [Instagram](https://www.instagram.com/alunacampsite/),
