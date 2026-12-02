@@ -70,7 +70,8 @@ src/
 ├── components/
 │   ├── layout/             site header & footer, Section, SectionHeading
 │   ├── navigation/         desktop nav, mobile menu (<dialog>), header scroll state
-│   ├── sections/           homepage sections (hero, intro, stay, gallery, …)
+│   ├── booking/            book button (one wording), phone booking bar
+│   ├── sections/           homepage sections (hero, visit, stay, statement, …)
 │   ├── cards/              accommodation cards
 │   ├── gallery/            mosaic + lightbox
 │   ├── booking/            (reserved for booking UI)
@@ -94,26 +95,60 @@ docs/                       content checklist, asset sources
 
 ## Design system
 
+The look follows two Claude Code design skills enabled for this project (see
+"Design skills" below): **Taste Skill**'s rules for a _place_ page (a site
+people visit, like a guesthouse) and **UI UX Pro Max**'s accessibility and
+interaction checks. In short: photographs, type and flat colour carry the
+page; the interface around them is one ground, one ink, hairlines and one
+button style.
+
 Defined as Tailwind v4 tokens in `src/app/globals.css`:
 
 - **Colour.** The palette comes from Aluna's own social graphics: **cream**
-  surfaces, **forest** green, **sage**, **sand**, **earth** brown, **charcoal**
-  text, and an **ember** accent used sparingly for labels. Green is an accent,
-  not a background. The one dark section (first-timer checklist) echoes
-  Aluna's checklist carousel. All text pairs meet WCAG AA contrast.
-- **Type.** **DM Sans** for body and UI, matching Aluna's social graphics.
-  **Fraunces** for editorial headings, with _italic_ emphasis echoing Aluna's
-  taglines. A fluid scale is provided as `text-display`, `text-h1`, `text-h2`,
-  `text-h3`, `text-lead`, plus an `eyebrow` utility.
-- **Layout.** The `container-page` utility gives a 16px gutter on phones and
-  max width 80rem. `section-y` handles vertical rhythm. `<Section tone>`
-  offers `cream`, `sand` or `forest`.
-- **Components.** `ButtonLink`/`Button` come in five variants and three sizes,
-  with external links opening in a new tab. Also `SectionHeading`, `Wordmark`
-  and `ContentNeeded`.
-- **Motion.** `reveal` and `reveal-image` are CSS scroll-driven animations.
-  Hero entrance uses `animate-rise`. All motion is disabled under
-  `prefers-reduced-motion`.
+  ground, a **cream-100** surface for the stay band and the visit panel,
+  **forest** green for the main button and the one dark band (first-timer
+  checklist), **charcoal** ink, and **ember** only for small labels such as
+  "Promo price". Flat colour only: no gradients, grain or glass, except the
+  homepage header, which sits transparent over the hero photo and turns
+  frosted cream once the page scrolls. All text pairs meet WCAG AA contrast.
+- **Type.** **DM Sans** for body and UI (400 and 500), matching Aluna's social
+  graphics. **Fraunces** 400 for headings, carried by size and tight tracking,
+  never bold or two-tone (the hero headline keeps its italic). Scale:
+  `text-hero` (the hero headline), `text-display` (the address moment),
+  `text-h1`, `text-statement`, `text-h2`, `text-h3`, `text-lead`, plus a 13px
+  sentence-case `label` utility. Headings name things ("Tents and prices",
+  "Getting here"); the only all-caps `eyebrow` is the name above the hero
+  headline.
+- **Layout.** `container-page` gives a 16px gutter on phones and a 1200px
+  column on desktop; every block starts on that left line or a 12-column grid
+  line. `section-y` handles vertical rhythm. Each section opens with
+  `SectionHeading`: the h2 on the left, one supporting line on the right.
+  Photographs are **square-cornered**. Only the hero sets words on a photo,
+  over a soft shade at the bottom left.
+- **Components.** `ButtonLink`/`Button`: a filled main action (`primary`, or
+  `light` on the photo and the dark band), an outlined secondary on the hero
+  photo (`outline-light`), and a text link with an arrow (`link`,
+  `link-light`). The main action always reads "Book your stay" (`BOOK_LABEL`)
+  in the header, hero, close and the phone booking bar.
+- **Motion.** Three layers only: the hero enters once on load
+  (`animate-rise` for the words, `animate-fade` for the photo); the statement section
+  inks in word by word as it scrolls past (`statement-word`, a CSS
+  scroll-driven animation); and the hover/press layer (buttons step up 1px and
+  press down, arrows nudge 3px, links draw their underline via `link-draw` /
+  `link-quiet`, linked photos zoom 1.03 inside their frame). Nothing else moves
+  on scroll. Everything rests under `prefers-reduced-motion`.
+
+### Design skills
+
+`.claude/settings.json` enables these Claude Code plugins for anyone working
+on the project, alongside Google Chrome's Modern Web Guidance:
+
+- **UI UX Pro Max** (`nextlevelbuilder/ui-ux-pro-max-skill`): searchable UI/UX
+  guidance: styles, palettes, type pairings, UX and accessibility rules.
+- **Taste Skill** (`Leonxlnx/taste-skill`): rules for company websites that
+  don't look templated, plus browser-based checks. Its demo-only rules (such
+  as hiding phone numbers and using `.example` contacts) don't apply here,
+  because Aluna's contact details are real and confirmed.
 
 ## Content accuracy
 
@@ -204,15 +239,17 @@ Deploy the Studio separately with `cd studio && npm run deploy`.
 
 ## Decisions
 
-- **No Framer Motion yet.** Every current animation (reveals, hero entrance,
-  dialog fades) is pure CSS, which keeps the homepage JS small. Add `motion`
-  when an interaction genuinely needs it.
+- **No Framer Motion yet.** Every current animation (hero entrance, the
+  statement's word-by-word scroll moment, hover/press, dialog fades) is pure
+  CSS, which keeps the homepage JS small. Add `motion` when an interaction
+  genuinely needs it.
 - **Standalone Studio** instead of embedding it at `/studio`. This keeps the
   website's dependencies and build lean, and Sanity hosts the Studio for free.
 - **Native `<dialog>`** for the mobile menu and lightbox. It gives focus
   trapping, Escape-to-close and focus return without a UI library.
-- **Keyless Google Maps embed**, lazy-loaded, with a fallback link underneath.
-  Switch to the Maps Embed API with a key if usage grows.
+- **No map embed.** The visit section links the address to Aluna's Google Maps
+  place instead of embedding a map: it loads no third-party frame, and on a
+  phone the link opens the Maps app, which is what visitors use to drive there.
 - **Navigation uses homepage anchors** until the secondary pages exist (Phase 6).
   Change the `href`s in `src/config/navigation.ts` when they do.
 

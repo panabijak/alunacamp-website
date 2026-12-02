@@ -49,13 +49,6 @@ export const siteConfig = {
   maps: {
     /** Official Google Maps location supplied by Aluna (tracking params removed). */
     url: "https://maps.app.goo.gl/65fop6kV58h9Usgt5",
-    /** Keyless embed of the same place, used in the location section. */
-    embedUrl:
-      "https://www.google.com/maps?q=" +
-      encodeURIComponent(
-        "Aluna Campsite, Lot 1100A, Kg Ulu Jelatok, 71750 Lenggeng, Negeri Sembilan",
-      ) +
-      "&output=embed",
   },
 
   contact: {

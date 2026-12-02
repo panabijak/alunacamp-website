@@ -12,23 +12,19 @@ const image = localImage(
 export default function NotFound() {
   return (
     <>
-      <SiteHeader variant="solid" />
-      <main id="main" className="bg-cream-50 pt-(--header-height)">
-        <div className="container-page grid items-center gap-12 py-20 md:grid-cols-2 md:py-28">
-          <div>
-            <p className="eyebrow text-ember-700">Page not found</p>
-            <h1 className="mt-4 text-h1">
-              This path doesn&apos;t <em className="font-light">lead anywhere.</em>
-            </h1>
+      <SiteHeader />
+      <main id="main" className="bg-cream-50">
+        <div className="container-page grid items-center gap-x-6 gap-y-12 section-y md:grid-cols-12">
+          <div className="md:col-span-6">
+            <h1 className="text-h1">Page not found</h1>
             <p className="mt-5 max-w-md text-lead text-charcoal-600">
-              The page you&apos;re looking for may have moved. Let&apos;s get you back to the
-              campsite.
+              The page you&apos;re looking for may have moved. The campsite is still where it was.
             </p>
             <ButtonLink href="/" size="lg" className="mt-8">
-              Back to Aluna
+              Go to the homepage
             </ButtonLink>
           </div>
-          <div className="relative aspect-4/3 overflow-hidden rounded-2xl">
+          <div className="relative aspect-4/3 overflow-hidden bg-cream-200 md:col-span-6">
             <Image
               src={image.src}
               alt={image.alt}

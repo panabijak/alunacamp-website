@@ -1,127 +1,106 @@
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { getDirectionsHref, getWhatsAppHref } from "@/lib/cta";
+import { localImage } from "@/lib/images";
 import { Section } from "@/components/layout/section";
-import { SectionHeading } from "@/components/layout/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentNeeded } from "@/components/ui/content-needed";
-import { ArrowUpRightIcon, ChatIcon, MapPinIcon } from "@/components/ui/icons";
+import { ArrowUpRightIcon } from "@/components/ui/icons";
 
+const image = localImage(
+  "/assets/aluna/campsite/path-to-the-bell-tent.jpg",
+  "A paved path through shady trees leading to a white bell tent on the lawn",
+);
+
+/**
+ * Screen two: where Aluna is and how to get there. The village and town are
+ * set large as the page's one type moment, linked to the map.
+ */
 export function LocationSection() {
-  const { location, contact, maps } = siteConfig;
+  const { location, contact, stay, travel } = siteConfig;
   const whatsappHref = getWhatsAppHref();
-
-  const details: { term: string; value: React.ReactNode }[] = [
-    {
-      term: "Address",
-      value: (
-        <address className="not-italic">
-          {location.streetAddress}, {location.postalCode} {location.locality}, {location.region},{" "}
-          {location.country}
-        </address>
-      ),
-    },
-    {
-      term: "Getting here",
-      value: (
-        <span>
-          {siteConfig.travel.fromKualaLumpur.replace(/^a/, "A")} by car from Kuala Lumpur, depending
-          on traffic.
-        </span>
-      ),
-    },
-    {
-      term: "Check-in & check-out",
-      value: (
-        <span>
-          <span className="whitespace-nowrap">Check-in {siteConfig.stay.checkIn}</span> ·{" "}
-          <span className="whitespace-nowrap">Check-out {siteConfig.stay.checkOut}</span>
-        </span>
-      ),
-    },
-    {
-      term: "Contact",
-      value: whatsappHref ? (
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-charcoal-900/25 underline-offset-4 hover:decoration-charcoal-900"
-        >
-          WhatsApp {contact.whatsappDisplay}
-        </a>
-      ) : contact.phone ? (
-        <span>{contact.phone}</span>
-      ) : (
-        <ContentNeeded>WhatsApp number</ContentNeeded>
-      ),
-    },
-  ];
+  const directionsHref = getDirectionsHref();
+  const village = location.streetAddress.split(",").at(-1)?.trim();
 
   return (
     <Section id="visit" tone="cream" aria-labelledby="visit-title">
-      <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <SectionHeading
-            id="visit-title"
-            eyebrow="Visit"
-            title={
-              <>
-                Find your way <em className="font-light">to Aluna.</em>
-              </>
-            }
-            intro={
-              <p className="flex items-start gap-2">
-                <MapPinIcon className="mt-1 size-5 shrink-0 text-ember-600" />
-                {siteConfig.name}, {location.locality}, {location.region}, {location.country}
-              </p>
-            }
-          />
+      <div className="container-page">
+        <h2 id="visit-title" className="text-h2">
+          Getting here
+        </h2>
+        <p className="mt-3 font-serif text-display md:mt-4">
+          <a
+            href={directionsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-quiet [--line:2px]"
+          >
+            {village ? `${village}, ` : ""}
+            {location.locality}
+            <span className="sr-only"> (open in Google Maps, new tab)</span>
+          </a>
+        </p>
 
-          <dl className="mt-10 reveal divide-y divide-(--border) border-y border-(--border)">
-            {details.map((d) => (
-              <div
-                key={d.term}
-                className="grid gap-1 py-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4"
-              >
-                <dt className="text-sm font-medium text-charcoal-500">{d.term}</dt>
-                <dd className="text-charcoal-800">{d.value}</dd>
+        <div className="mt-10 grid gap-6 md:mt-14 lg:grid-cols-12">
+          <div className="bg-cream-100 p-6 sm:p-10 lg:col-span-6 lg:p-12">
+            <dl className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
+              <div>
+                <dt className="label text-charcoal-600">Address</dt>
+                <dd className="mt-2 text-lg leading-snug">
+                  <address className="not-italic">
+                    {location.streetAddress}, {location.postalCode} {location.locality},{" "}
+                    {location.region}
+                  </address>
+                </dd>
               </div>
-            ))}
-          </dl>
+              <div>
+                <dt className="label text-charcoal-600">From Kuala Lumpur</dt>
+                <dd className="mt-2 text-lg leading-snug">
+                  {travel.fromKualaLumpur.replace(/^a/, "A")} by car, depending on traffic
+                </dd>
+              </div>
+              <div>
+                <dt className="label text-charcoal-600">Check-in and check-out</dt>
+                <dd className="mt-2 text-lg leading-snug">
+                  In from <time dateTime={stay.checkInTime}>{stay.checkIn}</time>, out by{" "}
+                  <time dateTime={stay.checkOutTime}>{stay.checkOut}</time>
+                </dd>
+              </div>
+              <div>
+                <dt className="label text-charcoal-600">Questions</dt>
+                <dd className="mt-2 text-lg leading-snug">
+                  {whatsappHref ? (
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-draw"
+                    >
+                      WhatsApp {contact.whatsappDisplay}
+                    </a>
+                  ) : contact.phone ? (
+                    <span>{contact.phone}</span>
+                  ) : (
+                    <ContentNeeded>WhatsApp number</ContentNeeded>
+                  )}
+                </dd>
+              </div>
+            </dl>
 
-          <div className="mt-8 flex reveal flex-wrap gap-3">
-            <ButtonLink href={getDirectionsHref()} size="lg">
-              Get Directions <ArrowUpRightIcon />
+            <ButtonLink href={directionsHref} variant="link" className="mt-9">
+              Get directions <ArrowUpRightIcon />
             </ButtonLink>
-            {whatsappHref && (
-              <ButtonLink href={whatsappHref} variant="outline" size="lg">
-                <ChatIcon /> WhatsApp Aluna
-              </ButtonLink>
-            )}
           </div>
-        </div>
 
-        <div className="reveal lg:col-span-7">
-          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-cream-200 shadow-soft ring-1 ring-(--border) lg:aspect-auto lg:h-full lg:min-h-[32rem]">
-            {/* Shown if the embedded map can't load (offline, blocked, or before it arrives). */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-              <MapPinIcon className="size-8 text-ember-600" />
-              <p className="font-serif text-xl">{siteConfig.name}</p>
-              <a
-                href={getDirectionsHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-forest-700 underline underline-offset-4"
-              >
-                Open in Google Maps
-              </a>
-            </div>
-            <iframe
-              title={`Map showing the location of ${siteConfig.name}`}
-              src={maps.embedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 size-full border-0 grayscale-[35%] sepia-[15%]"
+          <div className="relative aspect-4/3 overflow-hidden bg-cream-200 lg:col-span-6">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              placeholder="blur"
+              blurDataURL={image.blurDataURL}
+              sizes="(min-width: 1024px) 600px, 100vw"
+              className="object-cover object-[40%_60%]"
             />
           </div>
         </div>

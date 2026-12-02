@@ -4,26 +4,53 @@ import type { ComponentProps, ReactNode } from "react";
 import { isExternalHref } from "@/lib/cta";
 import { cn } from "@/lib/utils";
 
+/**
+ * One button system: a square, filled main action and a text-link secondary
+ * with an arrow. On a fine pointer the fill steps toward the ink and the box
+ * steps up 1px; a press sinks it below rest. Arrows nudge 3px.
+ */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-out-soft select-none focus-visible:outline-2 focus-visible:outline-offset-3 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  [
+    "group/btn inline-flex shrink-0 items-center justify-center gap-2.5 font-medium whitespace-nowrap select-none",
+    "transition-[background-color,color,border-color,transform] duration-[120ms] ease-out-soft",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-150",
+    "pointer-fine:hover:[&_svg]:translate-x-[3px]",
+  ],
   {
     variants: {
       variant: {
-        /** Main action on light surfaces. */
-        primary:
-          "bg-forest-800 text-cream-50 shadow-soft hover:bg-forest-700 focus-visible:outline-forest-600",
-        /** Main action on photos and dark surfaces. */
-        light:
-          "bg-cream-50 text-charcoal-900 shadow-soft hover:bg-white focus-visible:outline-cream-50",
-        /** Secondary action on light surfaces. */
-        outline:
-          "border border-charcoal-900/20 text-charcoal-900 hover:border-charcoal-900/40 hover:bg-charcoal-900/[0.04] focus-visible:outline-forest-600",
-        /** Secondary action on photos and dark surfaces. */
-        "outline-light":
-          "border border-cream-50/50 text-cream-50 backdrop-blur-[2px] hover:border-cream-50 hover:bg-cream-50/10 focus-visible:outline-cream-50",
-        /** Warm accent for the single most important action in a dark section. */
-        ember:
-          "bg-ember-500 text-charcoal-900 shadow-soft hover:bg-ember-400 focus-visible:outline-ember-400",
+        /** The main action on light grounds. */
+        primary: [
+          "bg-forest-800 text-cream-50 focus-visible:outline-forest-600",
+          "pointer-fine:hover:-translate-y-px pointer-fine:hover:bg-forest-900 pointer-fine:hover:duration-150",
+          "active:translate-y-px active:scale-[0.985] active:duration-[90ms]",
+        ],
+        /** The main action on the dark brand band. */
+        light: [
+          "bg-cream-50 text-charcoal-900 focus-visible:outline-cream-50",
+          "pointer-fine:hover:-translate-y-px pointer-fine:hover:bg-cream-200 pointer-fine:hover:duration-150",
+          "active:translate-y-px active:scale-[0.985] active:duration-[90ms]",
+        ],
+        /** Secondary action on the hero photograph. */
+        "outline-light": [
+          "border border-cream-50/60 text-cream-50 focus-visible:outline-cream-50",
+          "pointer-fine:hover:-translate-y-px pointer-fine:hover:border-cream-50 pointer-fine:hover:bg-cream-50/10 pointer-fine:hover:duration-150",
+          "active:translate-y-px active:scale-[0.985] active:duration-[90ms]",
+        ],
+        /** Secondary action: a text link with an arrow, on light grounds. */
+        link: [
+          "relative h-auto! link-draw px-0! text-charcoal-900 focus-visible:outline-forest-600",
+          // A 44px tap area around the text without moving the underline.
+          "after:absolute after:inset-x-0 after:-inset-y-2.5",
+          "active:scale-[0.985] active:duration-[90ms]",
+        ],
+        /** Secondary action on the dark brand band. */
+        "link-light": [
+          "relative h-auto! link-draw px-0! text-cream-50 focus-visible:outline-cream-50",
+          "after:absolute after:inset-x-0 after:-inset-y-2.5",
+          "active:scale-[0.985] active:duration-[90ms]",
+        ],
       },
       size: {
         sm: "h-10 px-4 text-sm",

@@ -1,50 +1,43 @@
 import Image from "next/image";
-import { getDirectionsHref } from "@/lib/cta";
+import { siteConfig } from "@/config/site";
 import { localImage } from "@/lib/images";
 import { BookStayButton } from "@/components/booking/book-stay-button";
-import { ButtonLink } from "@/components/ui/button";
-import { ArrowUpRightIcon } from "@/components/ui/icons";
+import { Section } from "@/components/layout/section";
 
 const image = localImage(
   "/assets/aluna/hero/sunset-over-the-hills.jpg",
   "Golden sunset breaking through clouds over the hills and valley around Aluna",
 );
 
+/** The close: the main action once more, beside a square photograph with nothing on it. */
 export function FinalCta() {
-  return (
-    <section
-      aria-labelledby="final-cta-title"
-      className="relative isolate overflow-hidden bg-forest-950 text-cream-50"
-    >
-      <Image
-        src={image.src}
-        alt=""
-        fill
-        placeholder="blur"
-        blurDataURL={image.blurDataURL}
-        sizes="100vw"
-        className="-z-20 object-cover object-[60%_45%]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-forest-950/70 via-forest-950/35 to-forest-950/80"
-      />
+  const viaWhatsApp = !siteConfig.booking.url && Boolean(siteConfig.contact.whatsappNumber);
 
-      <div className="container-page flex min-h-[34rem] flex-col items-center justify-center py-28 text-center md:min-h-[40rem]">
-        <p className="reveal eyebrow text-cream-50/80">Aluna Campsite</p>
-        <h2 id="final-cta-title" className="mt-5 max-w-3xl reveal text-h1">
-          Ready to <em className="font-light">slow down?</em>
-        </h2>
-        <p className="mt-6 max-w-xl reveal text-lead text-cream-50/85">
-          Pack the tent, gather your people and spend a quiet night beneath the Lenggeng sky.
-        </p>
-        <div className="mt-10 flex reveal flex-wrap justify-center gap-3">
-          <BookStayButton variant="light" size="lg" />
-          <ButtonLink href={getDirectionsHref()} variant="outline-light" size="lg">
-            Get Directions <ArrowUpRightIcon />
-          </ButtonLink>
+  return (
+    <Section tone="cream" aria-labelledby="final-cta-title">
+      <div className="container-page grid items-center gap-x-6 gap-y-10 md:grid-cols-12">
+        <div className="md:col-span-6 lg:col-span-5">
+          <h2 id="final-cta-title" className="text-h1">
+            Book your tent at Aluna
+          </h2>
+          <p className="mt-5 max-w-md text-lead text-charcoal-600">
+            Check-in from {siteConfig.stay.checkIn}, check-out by {siteConfig.stay.checkOut}.
+            {viaWhatsApp && " Send us your date and group size on WhatsApp."}
+          </p>
+          <BookStayButton data-main-action size="lg" className="mt-8 w-full sm:w-auto" />
+        </div>
+        <div className="relative aspect-square overflow-hidden bg-cream-200 md:col-span-6 md:col-start-7">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            placeholder="blur"
+            blurDataURL={image.blurDataURL}
+            sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+            className="object-cover object-[60%_50%]"
+          />
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

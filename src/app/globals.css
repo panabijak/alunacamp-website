@@ -51,36 +51,42 @@
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  /* Fluid editorial scale (mobile → desktop) */
-  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.025em;
-  --text-h1: clamp(2.25rem, 1.5rem + 3.4vw, 4.5rem);
-  --text-h1--line-height: 1.04;
-  --text-h1--letter-spacing: -0.02em;
-  --text-h2: clamp(1.875rem, 1.35rem + 2.3vw, 3.5rem);
-  --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.018em;
-  --text-h3: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
-  --text-h3--line-height: 1.2;
+  /* Type scale (390 → 1440). Each level is at least 1.3x the next.
+     Headings are Fraunces 400: size and tight tracking carry them, never bold. */
+  /* Hero headline set on the photograph. */
+  --text-hero: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.025em;
+  --text-display: clamp(2.75rem, 1.5rem + 5.4vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(2.125rem, 1.45rem + 2.6vw, 3.625rem);
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.022em;
+  --text-statement: clamp(1.75rem, 1.15rem + 2.5vw, 3.25rem);
+  --text-statement--line-height: 1.16;
+  --text-statement--letter-spacing: -0.018em;
+  --text-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.016em;
+  --text-h3: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
+  --text-h3--line-height: 1.25;
   --text-h3--letter-spacing: -0.01em;
-  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
-  --text-lead--line-height: 1.6;
-  --text-eyebrow: 0.75rem;
-  --text-eyebrow--line-height: 1.4;
-  --text-eyebrow--letter-spacing: 0.18em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+  /* Small group label: 13px, weight 500, sentence case — never all-caps. */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.25;
 
-  /* --- Radius & shadow ----------------------------------------------------- */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.75rem;
+  /* --- Shadow ------------------------------------------------------------
+     Square corners throughout (photographs, panels, buttons). The only shadow
+     is the soft lift a linked card gets on hover. */
+  --shadow-hover: 0 12px 24px -12px rgb(30 29 26 / 0.1);
 
-  --shadow-soft: 0 1px 2px rgb(30 29 26 / 0.04), 0 8px 24px -12px rgb(30 29 26 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(30 29 26 / 0.05), 0 24px 48px -24px rgb(30 29 26 / 0.32);
-
-  /* --- Motion -------------------------------------------------------------- */
+  /* --- Motion -------------------------------------------------------------
+     Three layers only: the hero enters once, one scroll moment in its own
+     section (the statement), and the hover/press layer. Nothing else moves
+     because the page scrolled. */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-rise: rise 0.9s var(--ease-out-soft) both;
   --animate-fade: fade 1.2s var(--ease-out-soft) both;
@@ -134,7 +140,10 @@
   --border: #e2d8c5;
   --ring: var(--color-forest-600);
 
-  --header-height: 4.5rem;
+  --header-height: 4rem;
+  @media (width >= 64rem) {
+    --header-height: 4.5rem;
+  }
   color-scheme: light;
 }
 
@@ -172,6 +181,12 @@
     text-wrap: balance;
   }
 
+  /* Prices and times line up in columns. */
+  data,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -183,8 +198,7 @@
 
   :focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline-offset: 2px;
   }
 }
 
@@ -206,23 +220,31 @@
 }
 
 @utility section-y {
-  padding-block: 5rem;
+  padding-block: 4.5rem;
   @media (width >= 48rem) {
-    padding-block: 7rem;
+    padding-block: 6rem;
   }
   @media (width >= 80rem) {
-    padding-block: 8.5rem;
+    padding-block: 7rem;
   }
 }
 
-/* Small, wide-tracked label used above headings. */
+/* Small, wide-tracked label above the hero headline. */
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  line-height: var(--text-eyebrow--line-height);
-  letter-spacing: var(--text-eyebrow--letter-spacing);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
   font-weight: 600;
   text-transform: uppercase;
+}
+
+/* 13px group label, sentence case. */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
 }
 
 /* Lock page scroll while a modal dialog (menu, lightbox) is open. */
@@ -232,55 +254,86 @@
   }
 }
 
-/* Subtle film grain for dark surfaces — adds warmth without an image request. */
-@utility grain {
-  position: relative;
-  isolation: isolate;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.08;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* --------------------------------------------------------------------------
+   Hover layer — fine pointers only; keyboard focus shows the same state.
+   -------------------------------------------------------------------------- */
+
+/* Running-text and footer links: a faint hairline at rest, an ink line that
+   draws left to right on hover. */
+@utility link-draw {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(
+      color-mix(in oklab, currentColor 28%, transparent),
+      color-mix(in oklab, currentColor 28%, transparent)
+    );
+  background-size:
+    0% 1px,
+    100% 1px;
+  background-position:
+    0 100%,
+    0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 120ms var(--ease-out-soft);
+  &:focus-visible {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-size:
+        100% 1px,
+        100% 1px;
+      transition-duration: 150ms;
+    }
+  }
+}
+
+/* Same draw, but resting bare — for nav and footer words. Set --line for a
+   heavier stroke on large type. */
+@utility link-quiet {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% var(--line, 1px);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 120ms var(--ease-out-soft);
+  &:focus-visible {
+    background-size: 100% var(--line, 1px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-size: 100% var(--line, 1px);
+      transition-duration: 150ms;
+    }
   }
 }
 
 /* --------------------------------------------------------------------------
-   Scroll reveal — pure CSS, zero JavaScript.
-   Uses scroll-driven animations where supported; elsewhere content simply
-   renders normally. Disabled for users who prefer reduced motion.
+   The one scroll moment: the statement lights up word by word as its section
+   crosses the screen, scrubbed to the scrollbar. Unlit words still pass 4.5:1,
+   so the text reads at every step; without support or under reduced motion
+   it simply rests fully inked.
    -------------------------------------------------------------------------- */
-@utility reveal {
+@utility statement-word {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+      animation: word-light linear both;
+      animation-timeline: --statement;
+      animation-range: cover calc(18% + var(--i) * var(--step)) cover
+        calc(24% + var(--i) * var(--step));
     }
   }
 }
 
-/* Image that eases in as it enters the viewport. */
-@utility reveal-image {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: image-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 35%;
-    }
-  }
-}
-
-@keyframes image-in {
+@keyframes word-light {
   from {
-    opacity: 0.4;
-    transform: scale(1.06);
+    color: var(--color-charcoal-500);
   }
   to {
-    opacity: 1;
-    transform: scale(1);
+    color: var(--color-charcoal-900);
   }
 }
 

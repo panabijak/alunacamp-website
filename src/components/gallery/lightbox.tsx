@@ -75,7 +75,7 @@ export function LightboxProvider({
                 type="button"
                 onClick={close}
                 aria-label="Close photo viewer"
-                className="inline-flex size-11 items-center justify-center rounded-full hover:bg-cream-50/10"
+                className="inline-flex size-11 items-center justify-center hover:bg-cream-50/10"
               >
                 <CloseIcon className="size-6" />
               </button>
@@ -100,18 +100,16 @@ export function LightboxProvider({
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous photo"
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-cream-50/25 hover:bg-cream-50/10"
+                className="inline-flex size-11 shrink-0 items-center justify-center border border-cream-50/25 hover:bg-cream-50/10"
               >
                 <ChevronLeftIcon className="size-5" />
               </button>
-              <p className="text-center font-serif text-lg italic">
-                {current.caption ?? current.alt}
-              </p>
+              <p className="text-center font-serif text-lg">{current.caption ?? current.alt}</p>
               <button
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next photo"
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-cream-50/25 hover:bg-cream-50/10"
+                className="inline-flex size-11 shrink-0 items-center justify-center border border-cream-50/25 hover:bg-cream-50/10"
               >
                 <ChevronRightIcon className="size-5" />
               </button>
@@ -131,7 +129,8 @@ export function LightboxTrigger({
   children,
 }: {
   index: number;
-  label: string;
+  /** Names a thumbnail-only trigger. Omit when the trigger has visible text. */
+  label?: string;
   className?: string;
   children: React.ReactNode;
 }) {
@@ -140,7 +139,7 @@ export function LightboxTrigger({
     <button
       type="button"
       onClick={() => ctx?.open(index)}
-      aria-label={`View larger: ${label}`}
+      aria-label={label ? `View larger: ${label}` : undefined}
       aria-haspopup="dialog"
       className={className}
     >

@@ -24,7 +24,8 @@ export function Hero() {
         placeholder="blur"
         blurDataURL={heroImage.blurDataURL}
         preload
-        sizes="100vw"
+        // The 4:3 photo covers a screen-tall box, so on tall screens it renders wider than the viewport.
+        sizes="(max-aspect-ratio: 4/3) 134vh, 100vw"
         className="absolute inset-0 -z-20 size-full animate-fade object-cover object-[50%_60%]"
       />
       {/* Readability: soft shade at the bottom-left where the text sits; the hills and path stay clear. */}
@@ -39,7 +40,7 @@ export function Hero() {
             <span className="block animate-rise eyebrow text-cream-50/85 [animation-delay:150ms]">
               {siteConfig.name}
             </span>
-            <span className="mt-5 block animate-rise text-display [animation-delay:300ms]">
+            <span className="mt-5 block animate-rise text-hero [animation-delay:300ms]">
               Your little escape <em className="font-light">into nature.</em>
             </span>
           </h1>
@@ -50,11 +51,15 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:600ms]">
-            <ButtonLink href="#intro" variant="light" className="sm:h-14 sm:px-7 sm:text-base">
+            <ButtonLink href="#visit" variant="light" className="sm:h-14 sm:px-7 sm:text-base">
               Explore Aluna
               <ArrowDownIcon />
             </ButtonLink>
-            <BookStayButton variant="outline-light" className="sm:h-14 sm:px-7 sm:text-base" />
+            <BookStayButton
+              data-hero-action
+              variant="outline-light"
+              className="sm:h-14 sm:px-7 sm:text-base"
+            />
           </div>
         </div>
       </div>

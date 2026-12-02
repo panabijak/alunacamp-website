@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Fixed header shell. In the "overlay" variant it starts transparent over the
- * hero photo and turns solid once the page scrolls. The only client-side JS
- * in the header besides the mobile menu.
+ * Header shell. The "overlay" variant is fixed and starts transparent over the
+ * hero photo, turning solid once the page scrolls. The "solid" variant is
+ * sticky and solid from the start. The only client-side JS in the header
+ * besides the mobile menu.
  */
 export function HeaderFrame({
   variant,
@@ -31,7 +32,8 @@ export function HeaderFrame({
     <header
       data-solid={solid}
       className={cn(
-        "group/header fixed inset-x-0 top-0 z-40 h-(--header-height) transition-[background-color,color,box-shadow,backdrop-filter] duration-500 ease-out-soft",
+        "group/header inset-x-0 top-0 z-40 h-(--header-height) transition-[background-color,color,box-shadow,backdrop-filter] duration-500 ease-out-soft",
+        variant === "overlay" ? "fixed" : "sticky",
         solid
           ? "bg-cream-50/90 text-charcoal-900 shadow-[0_1px_0_var(--border)] backdrop-blur-md"
           : "bg-gradient-to-b from-charcoal-900/45 to-transparent text-cream-50",

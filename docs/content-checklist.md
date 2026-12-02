@@ -15,6 +15,8 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
       "Coming soon" with its prices and an "Ask about Clubhouse" button. Switch it to open once guests can book.
 - [ ] Clubhouse: standard room size, beds, and how many guests it fits
 - [ ] Is Luxe Camp's tent the bell tent in the photos? Aluna said to show it for now (unconfirmed).
+- [ ] **Basic Camp photo.** The site shows the tent-pitches-under-palms photo for Basic Camp
+      until Aluna confirms it or sends a photo of a Basic Camp tent.
 - [ ] **Bring-your-own-tent rate.** Not set yet; the site says "just ask us" for now.
 - [ ] When the promo ends, or keep showing the usual prices crossed out?
 - [ ] Cabin and caravan: still "coming soon"? Add names, details and photos when ready to announce.
