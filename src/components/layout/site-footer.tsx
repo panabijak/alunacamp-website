@@ -32,7 +32,7 @@ export function SiteFooter() {
       <div className="container-page pt-16 pb-10 md:pt-24">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Wordmark />
+            <Wordmark className="h-18 md:h-20" />
             <p className="mt-6 max-w-xs font-serif text-2xl leading-snug text-cream-50/90 italic">
               A little closer to nature.
             </p>
