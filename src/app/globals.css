@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Aluna design tokens
+   Palette drawn from Aluna's own social identity (cream, forest green and a
+   warm ember accent) plus earthy neutrals from the campsite photography.
+   Green is an accent — most surfaces stay cream / sand.
+   ========================================================================== */
+
+@theme {
+  /* --- Colour: brand scales ------------------------------------------------ */
+  --color-cream-50: #fbf8f2;
+  --color-cream-100: #f5efe4;
+  --color-cream-200: #ece3d2;
+
+  --color-sand-300: #ddcbaa;
+  --color-sand-400: #cbb089;
+  --color-sand-500: #b8976a;
+
+  --color-forest-500: #557a5c;
+  --color-forest-600: #3e5f46;
+  --color-forest-700: #2f4a36;
+  --color-forest-800: #253a2c;
+  --color-forest-900: #1d2c22;
+  --color-forest-950: #16211a;
+
+  --color-sage-100: #e7ebe0;
+  --color-sage-200: #d3dbc8;
+  --color-sage-300: #b9c5ac;
+  --color-sage-500: #8a9a7d;
+  --color-sage-700: #5b6b50;
+
+  --color-earth-400: #a88462;
+  --color-earth-500: #8c6a4b;
+  --color-earth-600: #735538;
+  --color-earth-700: #5a422c;
+
+  --color-ember-400: #e38b47;
+  --color-ember-500: #d9772f;
+  --color-ember-600: #b85f1e;
+  --color-ember-700: #964c18;
+
+  --color-charcoal-400: #9a958c;
+  --color-charcoal-500: #74706a;
+  --color-charcoal-600: #57544d;
+  --color-charcoal-700: #3d3b36;
+  --color-charcoal-800: #2b2a26;
+  --color-charcoal-900: #1e1d1a;
+
+  /* --- Typography ---------------------------------------------------------- */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Fluid editorial scale (mobile → desktop) */
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.025em;
+  --text-h1: clamp(2.25rem, 1.5rem + 3.4vw, 4.5rem);
+  --text-h1--line-height: 1.04;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(1.875rem, 1.35rem + 2.3vw, 3.5rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.018em;
+  --text-h3: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  /* --- Radius & shadow ----------------------------------------------------- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  --shadow-soft: 0 1px 2px rgb(30 29 26 / 0.04), 0 8px 24px -12px rgb(30 29 26 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(30 29 26 / 0.05), 0 24px 48px -24px rgb(30 29 26 / 0.32);
+
+  /* --- Motion -------------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 0.9s var(--ease-out-soft) both;
+  --animate-fade: fade 1.2s var(--ease-out-soft) both;
+  /* Quick fade for dialogs and image swaps — UI should never feel sluggish. */
+  --animate-fade-quick: fade 0.25s var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Semantic tokens (shadcn/ui-compatible names, mapped to the Aluna palette) so
+   any shadcn component added later is on-brand without restyling. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: var(--color-cream-50);
+  --foreground: var(--color-charcoal-900);
+  --muted: var(--color-cream-100);
+  --muted-foreground: var(--color-charcoal-600);
+  --primary: var(--color-forest-800);
+  --primary-foreground: var(--color-cream-50);
+  --accent: var(--color-ember-500);
+  --accent-foreground: var(--color-charcoal-900);
+  --border: #e2d8c5;
+  --ring: var(--color-forest-600);
+
+  --header-height: 4.5rem;
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: var(--header-height);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-sand-300);
+    color: var(--color-charcoal-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 5rem;
+  @media (width >= 48rem) {
+    padding-block: 7rem;
+  }
+  @media (width >= 80rem) {
+    padding-block: 8.5rem;
+  }
+}
+
+/* Small, wide-tracked label used above headings. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Lock page scroll while a modal dialog (menu, lightbox) is open. */
+@layer base {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/* Subtle film grain for dark surfaces — adds warmth without an image request. */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal — pure CSS, zero JavaScript.
+   Uses scroll-driven animations where supported; elsewhere content simply
+   renders normally. Disabled for users who prefer reduced motion.
+   -------------------------------------------------------------------------- */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Image that eases in as it enters the viewport. */
+@utility reveal-image {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: image-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes image-in {
+  from {
+    opacity: 0.4;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

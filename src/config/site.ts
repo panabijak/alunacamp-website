@@ -1,0 +1,70 @@
+/**
+ * Single source of truth for Aluna's business details and CTA destinations.
+ *
+ * Everything that would otherwise be repeated across components lives here.
+ * When Sanity is connected, the SiteSettings document can override these
+ * values (see src/lib/content.ts → getSiteSettings).
+ *
+ * `null` means "not confirmed yet" — the UI shows a [CONTENT NEEDED] marker
+ * (or hides the element when placeholders are switched off).
+ */
+
+export const siteConfig = {
+  name: "Aluna Campsite",
+  shortName: "Aluna",
+  tagline: "Your little escape into nature.",
+  description:
+    "Aluna Campsite is a nature campsite in Lenggeng, Negeri Sembilan — tent camping beneath coconut palms with forested hills on the horizon. A calm weekend escape for families, friends and first-time campers.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  locale: "en_MY",
+
+  /**
+   * Address as listed on Aluna's official Google Maps place (resolved from the
+   * official share link). Ask the owner to confirm before launch.
+   */
+  location: {
+    streetAddress: "Lot 1100A, Kg Ulu Jelatok",
+    locality: "Lenggeng",
+    postalCode: "71750",
+    region: "Negeri Sembilan",
+    country: "Malaysia",
+    countryCode: "MY",
+    /** Short form for hero / headers. */
+    short: "Lenggeng, Negeri Sembilan",
+  },
+
+  maps: {
+    /** Official Google Maps location supplied by Aluna (tracking params removed). */
+    url: "https://maps.app.goo.gl/65fop6kV58h9Usgt5",
+    /** Keyless embed of the same place, used in the location section. */
+    embedUrl:
+      "https://www.google.com/maps?q=" +
+      encodeURIComponent(
+        "Aluna Campsite, Lot 1100A, Kg Ulu Jelatok, 71750 Lenggeng, Negeri Sembilan",
+      ) +
+      "&output=embed",
+  },
+
+  contact: {
+    /** International format without "+" or spaces, e.g. "60123456789". */
+    whatsappNumber: null as string | null,
+    whatsappMessage: "Hi Aluna! I'd like to ask about camping at Aluna Campsite.",
+    phone: null as string | null,
+    email: null as string | null,
+  },
+
+  booking: {
+    /** External booking system URL, once Aluna has one. Falls back to WhatsApp, then #visit. */
+    url: null as string | null,
+  },
+
+  social: {
+    instagram: null as string | null,
+    tiktok: null as string | null,
+    facebook: null as string | null,
+    /** Aluna's "First-Time Camping Checklist" post, once the URL is available. */
+    firstTimeChecklistPost: null as string | null,
+  },
+} as const;
+
+export type SiteConfig = typeof siteConfig;

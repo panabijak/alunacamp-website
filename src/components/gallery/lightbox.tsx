@@ -1,0 +1,150 @@
+"use client";
+
+import Image from "next/image";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import type { GalleryImage } from "@/types/content";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "@/components/ui/icons";
+
+type LightboxContextValue = { open: (index: number) => void };
+const LightboxContext = createContext<LightboxContextValue | null>(null);
+
+/**
+ * Wraps a server-rendered gallery grid. Thumbnails stay server components;
+ * only this provider and the trigger buttons hydrate.
+ */
+export function LightboxProvider({
+  images,
+  children,
+}: {
+  images: Pick<GalleryImage, "src" | "alt" | "width" | "height" | "caption" | "blurDataURL">[];
+  children: React.ReactNode;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const touchStartX = useRef<number | null>(null);
+  const [index, setIndex] = useState(0);
+
+  const open = useCallback((i: number) => {
+    setIndex(i);
+    dialogRef.current?.showModal();
+  }, []);
+  const close = () => dialogRef.current?.close();
+  const step = useCallback(
+    (delta: number) => setIndex((i) => (i + delta + images.length) % images.length),
+    [images.length],
+  );
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    dialog.addEventListener("keydown", onKey);
+    return () => dialog.removeEventListener("keydown", onKey);
+  }, [step]);
+
+  const current = images[index];
+
+  return (
+    <LightboxContext.Provider value={{ open }}>
+      {children}
+
+      <dialog
+        ref={dialogRef}
+        aria-label="Photo viewer"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-charcoal-900/95 p-0 text-cream-50 backdrop:bg-charcoal-900/70 open:animate-fade-quick"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) close(); // click on the backdrop area
+        }}
+        onTouchStart={(e) => (touchStartX.current = e.touches[0]?.clientX ?? null)}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return;
+          const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+          if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+          touchStartX.current = null;
+        }}
+      >
+        {current && (
+          <div className="flex h-full flex-col">
+            <div className="flex items-center justify-between px-4 py-3 sm:px-6">
+              <p className="text-sm text-cream-50/70" aria-live="polite">
+                {index + 1} / {images.length}
+              </p>
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Close photo viewer"
+                className="inline-flex size-11 items-center justify-center rounded-full hover:bg-cream-50/10"
+              >
+                <CloseIcon className="size-6" />
+              </button>
+            </div>
+
+            <figure className="relative mx-4 flex-1 sm:mx-20">
+              <Image
+                key={current.src}
+                src={current.src}
+                alt={current.alt}
+                fill
+                placeholder={current.blurDataURL ? "blur" : "empty"}
+                blurDataURL={current.blurDataURL}
+                sizes="100vw"
+                quality={85}
+                className="animate-fade-quick object-contain"
+              />
+            </figure>
+
+            <div className="flex min-h-20 items-center justify-between gap-4 px-4 py-4 sm:px-6">
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label="Previous photo"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-cream-50/25 hover:bg-cream-50/10"
+              >
+                <ChevronLeftIcon className="size-5" />
+              </button>
+              <p className="text-center font-serif text-lg italic">
+                {current.caption ?? current.alt}
+              </p>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label="Next photo"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-cream-50/25 hover:bg-cream-50/10"
+              >
+                <ChevronRightIcon className="size-5" />
+              </button>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </LightboxContext.Provider>
+  );
+}
+
+/** Button that opens the lightbox at a given photo. Wraps a server-rendered thumbnail. */
+export function LightboxTrigger({
+  index,
+  label,
+  className,
+  children,
+}: {
+  index: number;
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const ctx = useContext(LightboxContext);
+  return (
+    <button
+      type="button"
+      onClick={() => ctx?.open(index)}
+      aria-label={`View larger: ${label}`}
+      aria-haspopup="dialog"
+      className={className}
+    >
+      {children}
+    </button>
+  );
+}

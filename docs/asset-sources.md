@@ -1,0 +1,51 @@
+# Asset sources
+
+Every photo on the site comes from Aluna's official asset library
+(Google Drive folder **“ALUNA CONTENT”**). This table maps each web-ready file
+back to its original, so it can be re-exported or replaced.
+
+All files were processed the same way: auto-rotated, converted to sRGB,
+resized (hero 2560px, others 2048px on the long edge), saved as JPEG q78 and
+**stripped of all metadata, including GPS location**. Next.js then serves
+responsive AVIF/WebP versions automatically.
+
+| Web file                                                     | Size      | Original in Drive                             | Used in                                |
+| ------------------------------------------------------------ | --------- | --------------------------------------------- | -------------------------------------- |
+| `public/assets/aluna/hero/mountain-path-morning.jpg`         | 2560×1920 | `/PHOTOS/IMG_20261118_111553.jpg`             | Homepage hero, Open Graph share image  |
+| `public/assets/aluna/hero/sunset-over-the-hills.jpg`         | 2560×1920 | `/Fifth post/Copy of IMG_20261124_183648.jpg` | Final CTA background, Experience strip |
+| `public/assets/aluna/campsite/bell-tent-coconut-grove.jpg`   | 2048×1365 | `/PHOTOS/DSCF2667.JPG`                        | Stay → Campsite card                   |
+| `public/assets/aluna/campsite/path-to-the-bell-tent.jpg`     | 2048×1365 | `/PHOTOS/DSCF2666.JPG`                        | Introduction (large image)             |
+| `public/assets/aluna/campsite/tent-pitches-under-palms.jpg`  | 2048×1365 | `/PHOTOS/DSCF2668.JPG`                        | Gallery                                |
+| `public/assets/aluna/campsite/palms-and-mountain-view.jpg`   | 2048×1365 | `/PHOTOS/DSCF2654.JPG`                        | Introduction (small image)             |
+| `public/assets/aluna/gallery/orchard-and-hills.jpg`          | 2048×1365 | `/PHOTOS/DSCF2655.JPG`                        | Gallery                                |
+| `public/assets/aluna/gallery/shaded-walkways.jpg`            | 2048×1365 | `/PHOTOS/DSCF2669.JPG`                        | Gallery                                |
+| `public/assets/aluna/gallery/open-garden-lawn.jpg`           | 2048×1365 | `/PHOTOS/DSCF2670.JPG`                        | Facilities                             |
+| `public/assets/aluna/gallery/sandy-path-coconut-palms.jpg`   | 2048×1365 | `/PHOTOS/DSCF2672.JPG`                        | Gallery (lead), 404 page               |
+| `public/assets/aluna/gallery/wide-lawn-and-sky.jpg`          | 2048×1365 | `/PHOTOS/DSCF2676.JPG`                        | Gallery                                |
+| `public/assets/aluna/gallery/afternoon-shade.jpg`            | 2048×1365 | `/PHOTOS/DSCF2677.JPG`                        | Not used yet (available)               |
+| `public/assets/aluna/gallery/wildflowers.jpg`                | 1536×2048 | `/PHOTOS/IMG_20261118_115337.jpg`             | Gallery                                |
+| `public/assets/aluna/gallery/valley-view.jpg`                | 1536×2048 | `/PHOTOS/IMG_20261123_160418.jpg`             | Gallery                                |
+| `public/assets/aluna/gallery/valley-and-mountains.jpg`       | 1536×2048 | `/PHOTOS/IMG_20261123_160505.jpg`             | Gallery                                |
+| `public/assets/aluna/gallery/palm-fronds-and-hills.jpg`      | 1536×2048 | `/PHOTOS/IMG_20261123_160643.jpg`             | Why Aluna                              |
+| `public/assets/aluna/gallery/hillside-seat-view.jpg`         | 2048×1536 | `/Fifth post/Copy of IMG_20261124_174820.jpg` | Gallery                                |
+| `public/assets/aluna/gallery/friends-taking-in-the-view.jpg` | 1536×2048 | `/Fifth post/Copy of IMG_20261123_160828.jpg` | Experience strip                       |
+| `public/assets/aluna/gallery/dusk-over-the-hills.jpg`        | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2713.JPG`        | Gallery                                |
+| `public/assets/aluna/gallery/evening-grounds.jpg`            | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2716.JPG`        | Not used yet (available)               |
+| `public/assets/aluna/gallery/evening-grill-overlook.jpg`     | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2707.JPG`        | Gallery                                |
+| `public/assets/aluna/gallery/night-grill.jpg`                | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2732.JPG`        | Not used yet (available)               |
+| `public/assets/aluna/gallery/night-grounds.jpg`              | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2726.JPG`        | Experience strip                       |
+| `public/assets/aluna/gallery/coconuts.jpg`                   | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2699.JPG`        | Gallery                                |
+
+## Not used (yet)
+
+- **Videos** (`VIDEOS/`, `PHOTOS/Lenggeng Photos/*.MOV`, post clips): phone clips,
+  mostly portrait. Not used on the site yet. A short, landscape, stabilised clip
+  would make a good optional hero video later (`public/assets/aluna/videos/`).
+- **Interiors and construction photos** (`DSCF2656`–`DSCF2665`, `DSCF2733`–`DSCF2735`,
+  `IMG_9184`–`IMG_9187`): left out on purpose. They show buildings whose
+  purpose hasn't been confirmed, and showing them could imply facilities or
+  cabins that aren't open yet.
+- **Social graphics** (`First post/`, `Third post/`): text is baked into the
+  images. The _First-Time Camping Checklist_ text is rebuilt as accessible
+  HTML in `src/content/first-time-checklist.ts`. Its photos are generic stock
+  images, not Aluna, so they are not used.

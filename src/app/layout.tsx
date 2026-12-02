@@ -1,0 +1,74 @@
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Fraunces } from "next/font/google";
+import { siteConfig } from "@/config/site";
+import { campgroundJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
+import "./globals.css";
+
+/** Body & UI — the same family used in Aluna's social graphics. */
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-dm-sans",
+});
+
+/** Editorial headings — warm serif with optical sizing and italics (used for emphasis, as in Aluna's social posts). */
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-fraunces",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `${siteConfig.name} · Camping in Lenggeng, Negeri Sembilan`,
+    template: `%s · ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [
+    "Aluna Campsite",
+    "campsite Lenggeng",
+    "camping Lenggeng",
+    "campsite Negeri Sembilan",
+    "family camping Negeri Sembilan",
+    "camping near Kuala Lumpur",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false, address: false, email: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fbf8f2",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en-MY" className={`${dmSans.variable} ${fraunces.variable}`}>
+      <body className="min-h-dvh">
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-full bg-forest-800 px-5 py-3 text-cream-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(campgroundJsonLd()) }}
+        />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,22 @@
+{
+  "name": "aluna-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sanity Studio for the Aluna Campsite website",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sanity": "^6.26.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

@@ -11,8 +11,6 @@
     "modern-web-guidance@googlechrome": true
   },
   "permissions": {
-    "allow": [
-      "Bash(npx -y modern-web-guidance@latest:*)"
-    ]
+    "allow": ["Bash(npx -y modern-web-guidance@latest:*)"]
   }
 }

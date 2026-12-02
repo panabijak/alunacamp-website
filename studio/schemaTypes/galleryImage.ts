@@ -1,0 +1,36 @@
+import { defineField, defineType } from "sanity";
+import { displayOrder, imageWithAlt } from "./fields";
+
+export const galleryImage = defineType({
+  name: "galleryImage",
+  title: "Gallery photo",
+  type: "document",
+  fields: [
+    imageWithAlt("image", "Photo", true),
+    defineField({ name: "caption", title: "Caption", type: "string" }),
+    defineField({
+      name: "category",
+      title: "Category",
+      type: "string",
+      options: {
+        list: [
+          { title: "Campsite", value: "campsite" },
+          { title: "Nature", value: "nature" },
+          { title: "Moments", value: "moments" },
+          { title: "Facilities", value: "facilities" },
+          { title: "Activities", value: "activities" },
+        ],
+      },
+      validation: (rule) => rule.required(),
+    }),
+    displayOrder,
+  ],
+  orderings: [
+    {
+      title: "Display order",
+      name: "displayOrder",
+      by: [{ field: "displayOrder", direction: "asc" }],
+    },
+  ],
+  preview: { select: { title: "caption", subtitle: "category", media: "image" } },
+});
