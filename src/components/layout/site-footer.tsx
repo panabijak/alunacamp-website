@@ -122,8 +122,8 @@ export function SiteFooter() {
         </div>
 
         {/* Decorative: the name is already in the copyright line below. */}
-        <div aria-hidden="true" className="mt-20 flex justify-center md:mt-32">
-          <Wordmark className="h-auto w-full max-w-[42rem]" />
+        <div aria-hidden="true" className="mt-14 flex justify-center md:mt-20">
+          <Wordmark className="h-auto w-full max-w-[11rem] md:max-w-[15rem]" />
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-butter-100/20 pt-6 text-sm text-butter-100/60 sm:flex-row sm:justify-between">
