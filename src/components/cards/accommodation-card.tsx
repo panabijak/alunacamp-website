@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getBookingHref } from "@/lib/cta";
+import { getBookingHref, getWhatsAppHref } from "@/lib/cta";
 import { formatRM } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Accommodation, AccommodationStatus, PriceOption } from "@/types/content";
@@ -59,14 +59,24 @@ function Price({ option, size = "md" }: { option: PriceOption; size?: "md" | "lg
   );
 }
 
-/** Card for a bookable accommodation type, with its prices and booking button. */
+/**
+ * Card for an accommodation type with prices. Open types get a booking button;
+ * priced types that aren't open yet show their status and an "Ask about" button.
+ */
 export function AccommodationCard({ item }: { item: Accommodation }) {
   const pricing = item.pricing ?? [];
   const lowest = pricing.length
     ? pricing.reduce((min, p) => (p.price < min.price ? p : min), pricing[0])
     : undefined;
   const onPromo = pricing.some((p) => p.originalPrice !== undefined);
-  const bookingHref = item.bookingCta?.href ?? getBookingHref(item.name);
+  const isOpen = item.status === "open";
+  const ctaHref = isOpen
+    ? (item.bookingCta?.href ?? getBookingHref(item.name))
+    : (getWhatsAppHref(`Hi Aluna! I'd like to know more about the ${item.name}.`) ??
+      getBookingHref(item.name));
+  const ctaLabel = isOpen
+    ? (item.bookingCta?.label ?? `Book ${item.name}`)
+    : `Ask about ${item.name}`;
 
   return (
     <article className="reveal overflow-hidden rounded-2xl bg-cream-50/80 shadow-soft ring-1 ring-(--border)">
@@ -87,23 +97,38 @@ export function AccommodationCard({ item }: { item: Accommodation }) {
       <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
           <div className="min-w-0 flex-1 basis-56">
-            {onPromo && (
-              <span className="mb-3 inline-flex rounded-full bg-ember-500/15 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-ember-700">
-                Promo
-              </span>
+            {(onPromo || !isOpen) && (
+              <div className="mb-3 flex flex-wrap gap-2">
+                {!isOpen && <StatusBadge status={item.status} />}
+                {onPromo && (
+                  <span className="inline-flex items-center rounded-full bg-ember-500/15 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-ember-700">
+                    Promo
+                  </span>
+                )}
+              </div>
             )}
             <h3 className="text-h3">{item.name}</h3>
             <p className="mt-2 text-charcoal-600">{item.summary}</p>
           </div>
 
           {/* Single price: show it big. Several: show "from" the lowest. */}
-          {pricing.length === 1 && lowest && <Price option={lowest} size="lg" />}
+          {pricing.length === 1 && lowest && (
+            <p className="sm:text-right">
+              <Price option={lowest} size="lg" />
+              {item.priceUnit && (
+                <span className="block text-sm text-charcoal-500">{item.priceUnit}</span>
+              )}
+            </p>
+          )}
           {pricing.length > 1 && lowest && (
             <p className="sm:text-right">
               <span className="block text-xs font-medium tracking-wide text-charcoal-500 uppercase">
                 From
               </span>
               <span className="font-serif text-3xl">{formatRM(lowest.price)}</span>
+              {item.priceUnit && (
+                <span className="block text-sm text-charcoal-500">{item.priceUnit}</span>
+              )}
             </p>
           )}
           {pricing.length === 0 && <ContentNeeded>Price</ContentNeeded>}
@@ -128,7 +153,7 @@ export function AccommodationCard({ item }: { item: Accommodation }) {
         <div className="mt-6">
           <h4 className="eyebrow font-sans text-charcoal-500">What&apos;s included</h4>
           {item.features && item.features.length > 0 ? (
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            <ul className="mt-3 grid gap-2">
               {item.features.map((feature) => (
                 <li key={feature} className="flex gap-3">
                   <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-ember-600" />
@@ -141,8 +166,8 @@ export function AccommodationCard({ item }: { item: Accommodation }) {
           )}
         </div>
 
-        <ButtonLink href={bookingHref} className="mt-7">
-          {item.bookingCta?.label ?? `Book ${item.name}`}
+        <ButtonLink href={ctaHref} variant={isOpen ? "primary" : "outline"} className="mt-7">
+          {ctaLabel}
           <ArrowUpRightIcon />
         </ButtonLink>
       </div>

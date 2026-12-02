@@ -1,8 +1,9 @@
+import { localImage } from "@/lib/images";
 import type { Accommodation } from "@/types/content";
 
 /**
  * Fallback accommodation content (used until Sanity is connected), with
- * prices confirmed by Aluna. Promo prices are shown with the usual price
+ * details confirmed by Aluna. Promo prices are shown with the usual price
  * crossed out; remove `originalPrice` when a promo ends.
  *
  * `features` lists only what Aluna has confirmed; add more as details come in.
@@ -15,36 +16,46 @@ export const accommodations: Accommodation[] = [
     summary: "Camping the simple way, beneath the coconut palms.",
     status: "open",
     pricing: [{ price: 69, originalPrice: 80 }],
-    features: ["Tent provided", "Shared toilets"],
+    priceUnit: "per tent",
+    features: [
+      "Tent provided, fits 2 people",
+      "Air mattress & air pillow for each guest",
+      "Shared toilets",
+    ],
     displayOrder: 1,
   },
   {
     id: "luxe-camp",
     name: "Luxe Camp",
     slug: "luxe-camp",
-    summary: "A more comfortable camping stay, for groups of 2, 4 or 6.",
+    summary: "A more comfortable camping stay, with your tent set up and ready when you arrive.",
     status: "open",
+    // Aluna approved pairing Luxe Camp with the bell-tent photo.
+    coverImage: localImage(
+      "/assets/aluna/campsite/bell-tent-coconut-grove.jpg",
+      "A canvas bell tent on a pitch beneath coconut palms at Aluna Campsite",
+    ),
     pricing: [
-      { label: "2 pax", price: 119, originalPrice: 149 },
-      { label: "4 pax", price: 159, originalPrice: 199 },
-      { label: "6 pax", price: 249, originalPrice: 299 },
+      { label: "2 pax tent", price: 119, originalPrice: 149 },
+      { label: "4 pax tent", price: 159, originalPrice: 199 },
+      { label: "6 pax tent", price: 249, originalPrice: 299 },
     ],
-    priceNote: "Breakfast: RM10 per person",
-    features: ["Tent provided", "Private toilet"],
+    priceUnit: "per tent",
+    features: ["Tent set up for you", "Air mattress & air pillow for each guest", "Private toilet"],
     displayOrder: 2,
   },
   {
     id: "clubhouse",
     name: "Clubhouse",
     slug: "clubhouse",
-    summary: "Stay overnight in a clubhouse room, including the end room.",
-    status: "open",
+    summary: "Overnight rooms in the clubhouse, which is still being finished.",
+    status: "coming-soon",
     pricing: [
       { label: "Room", price: 180, originalPrice: 220 },
       { label: "End room", price: 200, originalPrice: 250 },
     ],
-    priceNote: "Prices are per room, per night.",
-    features: [],
+    priceUnit: "per room, per night",
+    features: ["The end room is larger and fits one extra guest"],
     displayOrder: 3,
   },
   {

@@ -12,9 +12,9 @@ const viewImage = localImage(
 );
 
 const atAGlance = [
-  { label: "Camping & clubhouse", value: "Open now" },
+  { label: "Camping", value: "Open now" },
   { label: "From Kuala Lumpur", value: siteConfig.travel.fromKualaLumpur.replace(/^about /, "~") },
-  { label: "Cabins & caravans", value: "Coming soon" },
+  { label: "Clubhouse, cabins & caravans", value: "Coming soon" },
 ];
 
 export function Introduction() {
@@ -34,8 +34,8 @@ export function Introduction() {
             <div className="mt-6 space-y-4 text-lead text-charcoal-600">
               <p>
                 Aluna Campsite is a campsite in Lenggeng, Negeri Sembilan, set among coconut palms
-                and open lawns with forested hills on the horizon. Camp with Basic Camp or Luxe
-                Camp, or stay in the clubhouse.
+                and open lawns with forested hills on the horizon. Choose Basic Camp or Luxe Camp,
+                with your tent provided.
               </p>
               <p>
                 Come for a quiet weekend, your very first night under canvas, or simply a slower

@@ -74,8 +74,8 @@ export function FirstTimerSection() {
               pack.
             </p>
             <p className="mt-4 rounded-xl bg-cream-50/[0.06] px-4 py-3 text-cream-50/85 ring-1 ring-cream-50/10">
-              Booking Basic Camp or Luxe Camp? Your tent is provided, so you can skip that part of
-              the list.
+              Booking Basic Camp or Luxe Camp? Your tent, air mattress and air pillow are provided,
+              so you can skip those.
             </p>
             <div className="mt-8 flex flex-col items-start gap-3">
               {checklistPost ? (

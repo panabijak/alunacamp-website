@@ -37,11 +37,11 @@ export const galleryImages: GalleryImage[] = [
     "Dusk over the hills",
   ),
   photo(
-    "campsite/tent-pitches-under-palms.jpg",
-    "Raised tent pitches edged in stone beneath a grove of coconut palms",
+    "gallery/shaded-walkways.jpg",
+    "Shaded walkways winding between coconut palms",
     "campsite",
     3,
-    "Pitches under the palms",
+    "Shaded walkways",
   ),
   photo(
     "gallery/valley-and-mountains.jpg",
@@ -86,9 +86,9 @@ export const galleryImages: GalleryImage[] = [
     "A seat with a view",
   ),
   photo(
-    "gallery/shaded-walkways.jpg",
-    "Shaded walkways winding between coconut palms",
-    "campsite",
+    "gallery/evening-grounds.jpg",
+    "The grounds at Aluna in soft evening light, with hills behind",
+    "nature",
     10,
   ),
   photo(

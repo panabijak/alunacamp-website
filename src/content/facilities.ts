@@ -9,7 +9,7 @@ export const facilities: Facility[] = [
     id: "clubhouse",
     name: "Clubhouse",
     description:
-      "A shared space every guest can use, whatever your package, where toys and board games are kept. A coffee machine, a freezer and food are planned.",
+      "Coming soon. A shared space every guest will be able to use, whatever your package, with toys and board games. A coffee machine, a freezer and food are planned.",
     displayOrder: 1,
   },
   {

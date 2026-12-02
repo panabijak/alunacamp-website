@@ -14,7 +14,7 @@ export const siteConfig = {
   shortName: "Aluna",
   tagline: "Your little escape into nature.",
   description:
-    "Aluna Campsite is a nature campsite in Lenggeng, Negeri Sembilan, about 1 hr 10 min from Kuala Lumpur. Camp beneath coconut palms or stay in the clubhouse, with campfires, movie nights and room for the whole family.",
+    "Aluna Campsite is a nature campsite in Lenggeng, Negeri Sembilan, about 1 hr 10 min from Kuala Lumpur. Camp beneath coconut palms with your tent provided, plus campfires, movie nights and room for the whole family.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   locale: "en_MY",
 

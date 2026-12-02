@@ -11,21 +11,18 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 
 ### Stay
 
-- [ ] **What each option includes.** This is shown as "What's included" on each card:
-  - Basic Camp (tent provided, shared toilets confirmed): how many people per tent? Bedding?
-  - Luxe Camp (tent provided, private toilet confirmed): which tent (is it the bell tent in the photos)? Set up on arrival? Bedding?
-  - Clubhouse room (per room, per night confirmed): room size and beds, and what makes the end room different
-- [ ] **Camp package prices: per night?** Basic Camp and Luxe Camp currently show no unit.
+- [ ] **Clubhouse:** photos and an opening date (Aluna will update next week). It shows as
+      "Coming soon" with its prices and an "Ask about Clubhouse" button. Switch it to open once guests can book.
+- [ ] Clubhouse: standard room size, beds, and how many guests it fits
+- [ ] Is Luxe Camp's tent the bell tent in the photos? Aluna said to show it for now (unconfirmed).
 - [ ] **Bring-your-own-tent rate.** Not set yet; the site says "just ask us" for now.
-- [ ] Is breakfast (RM10 per person) only for Luxe Camp, or available to everyone? It is currently shown on the Luxe Camp card.
 - [ ] When the promo ends, or keep showing the usual prices crossed out?
-- [ ] Clubhouse photos: which photos in the Drive show the clubhouse?
 - [ ] Cabin and caravan: still "coming soon"? Add names, details and photos when ready to announce.
 
 ### Facilities
 
-- [ ] **Confirmed facilities list** (name + one-line description each), e.g. toilets, showers,
-      parking, electricity, prayer space, Wi-Fi: only what's true.
+- [ ] **Rest of the facilities list** (name + one-line description each), e.g. showers, parking,
+      electricity, prayer space, Wi-Fi: only what's true.
 
 ### Activities
 
@@ -47,10 +44,11 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 - **WhatsApp:** +60 11-3345 8593. Every "Book" button opens WhatsApp with a pre-filled message.
 - **Prices** (promo, with the usual price crossed out):
   - Basic Camp RM69 (usual RM80)
-  - Luxe Camp: 2 pax RM119 (RM149), 4 pax RM159 (RM199), 6 pax RM249 (RM299); breakfast RM10 per person
+  - Luxe Camp: 2 pax RM119 (RM149), 4 pax RM159 (RM199), 6 pax RM249 (RM299)
   - Clubhouse: room RM180 (RM220), end room RM200 (RM250)
 - **Add-ons:**
-  - Single mattress RM20
+  - Breakfast RM10 per person, for all guests
+  - Extra air mattress (single) RM20
   - BBQ pit RM35, with tongs and grill mesh; lost items charged separately
   - Charcoal RM10 per kg
   - Fire starter RM3 per 5 pcs
@@ -58,10 +56,14 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   - Birthday setup RM100
 - **Activities:** campfire, movie night (projector), ping pong, frisbee, darts, bowling kampung,
   mini football, bubbles for kids, healing chairs
-- **Tent provided** with Basic Camp and Luxe Camp (own-tent rate not set yet)
+- **Camp packages are priced per tent, tent provided** (own-tent rate not set yet)
+  - Basic Camp: tent fits 2 people
+  - Luxe Camp: priced by tent size (2, 4 or 6 pax), set up before arrival
+  - Both: air mattress and air pillow for each guest; extra air mattresses are an add-on
 - **Toilets:** Basic Camp uses shared toilets; Luxe Camp has a private toilet
 - **Clubhouse:** a shared space every guest can use, whatever their package, where toys and board
-  games are kept. A coffee machine, freezer and food are planned. Clubhouse room prices are per room, per night.
+  games are kept. A coffee machine, freezer and food are planned. **Not finished yet.** Room prices are per
+  room, per night; the end room is larger and fits one extra guest.
 - **Check-in 3:00 pm, check-out 12:00 pm**
 - **Driving time from Kuala Lumpur:** about 1 hr 10 min (measured by Aluna at midday)
 - **Social:** [Instagram](https://www.instagram.com/alunacampsite/),

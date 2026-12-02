@@ -22,6 +22,7 @@ export const accommodationsQuery = `*[_type == "accommodation" && defined(slug.c
   "gallery": gallery[]${image},
   features,
   pricing[]{ label, price, originalPrice },
+  priceUnit,
   priceNote,
   bookingCta,
   "displayOrder": coalesce(displayOrder, 0)

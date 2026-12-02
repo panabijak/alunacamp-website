@@ -2,7 +2,15 @@ import type { AddOn } from "@/types/content";
 
 /** Add-ons confirmed by Aluna. Fallback until Sanity is connected. */
 export const addOns: AddOn[] = [
-  { id: "mattress", name: "Single mattress", price: 20, displayOrder: 1 },
+  {
+    id: "breakfast",
+    name: "Breakfast",
+    price: 10,
+    unit: "per person",
+    note: "Available to all guests.",
+    displayOrder: 0,
+  },
+  { id: "mattress", name: "Extra air mattress (single)", price: 20, displayOrder: 1 },
   {
     id: "bbq-pit",
     name: "BBQ pit",

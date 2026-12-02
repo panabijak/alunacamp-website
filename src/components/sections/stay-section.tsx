@@ -11,8 +11,8 @@ import {
 import { AddOnsPanel } from "@/components/cards/add-ons-panel";
 
 const image = localImage(
-  "/assets/aluna/campsite/bell-tent-coconut-grove.jpg",
-  "A canvas bell tent on a pitch beneath coconut palms at Aluna Campsite",
+  "/assets/aluna/campsite/tent-pitches-under-palms.jpg",
+  "Raised tent pitches edged in stone beneath a grove of coconut palms",
 );
 
 /**
@@ -23,8 +23,9 @@ export async function StaySection() {
   const [accommodations, addOns] = await Promise.all([getAccommodations(), getAddOns()]);
   if (accommodations.length === 0) return null;
 
-  const open = accommodations.filter((a) => a.status === "open");
-  const upcoming = accommodations.filter((a) => a.status !== "open");
+  // Full cards for anything open or already priced; compact cards for the rest.
+  const priced = accommodations.filter((a) => a.status === "open" || (a.pricing?.length ?? 0) > 0);
+  const upcoming = accommodations.filter((a) => !priced.includes(a));
 
   return (
     <Section id="stay" tone="sand" aria-labelledby="stay-title">
@@ -37,7 +38,7 @@ export async function StaySection() {
               Sleep beneath <em className="font-light">the palms.</em>
             </>
           }
-          intro="Camp the simple way, go Luxe, or stay in the clubhouse. Cabins and caravans are on the way."
+          intro="Camp the simple way or go Luxe. Your tent is provided either way. The clubhouse, cabins and caravans are on the way."
         />
 
         <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-12 lg:gap-12">
@@ -51,7 +52,7 @@ export async function StaySection() {
                   placeholder="blur"
                   blurDataURL={image.blurDataURL}
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover object-[30%_50%]"
+                  className="object-cover"
                 />
               </div>
               <dl className="mt-4 grid reveal grid-cols-2 divide-x divide-(--border) rounded-xl bg-cream-50/80 py-4 ring-1 ring-(--border)">
@@ -68,7 +69,7 @@ export async function StaySection() {
           </div>
 
           <div className="space-y-5 lg:col-span-7">
-            {open.map((item) => (
+            {priced.map((item) => (
               <AccommodationCard key={item.id} item={item} />
             ))}
             <p className="reveal px-1 text-sm text-charcoal-600">
