@@ -5,6 +5,7 @@ import { showContentPlaceholders } from "@/lib/placeholders";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { ContentNeeded } from "@/components/ui/content-needed";
+import { facilitiesListComplete } from "@/content/facilities";
 
 const image = localImage(
   "/assets/aluna/gallery/open-garden-lawn.jpg",
@@ -42,7 +43,7 @@ export async function FacilitiesSection() {
         </div>
 
         <div className="lg:col-span-7 lg:pt-4">
-          {facilities.length > 0 ? (
+          {facilities.length > 0 && (
             <ul className="grid gap-x-10 sm:grid-cols-2">
               {facilities.map((facility) => (
                 <li key={facility.id} className="reveal border-t border-sand-400/50 py-6">
@@ -53,7 +54,15 @@ export async function FacilitiesSection() {
                 </li>
               ))}
             </ul>
-          ) : (
+          )}
+
+          {facilities.length > 0 && !facilitiesListComplete && (
+            <ContentNeeded className="mt-6">
+              Rest of the facilities list (e.g. showers, parking, electricity)
+            </ContentNeeded>
+          )}
+
+          {facilities.length === 0 && (
             <div className="reveal rounded-2xl border border-dashed border-sand-500/60 p-6 sm:p-8">
               <p className="text-lead text-charcoal-600">
                 The full list of on-site facilities will appear here once confirmed.

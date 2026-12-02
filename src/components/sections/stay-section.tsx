@@ -34,7 +34,7 @@ export async function StaySection() {
           eyebrow="Stay at Aluna"
           title={
             <>
-              Pitch up beneath <em className="font-light">the palms.</em>
+              Sleep beneath <em className="font-light">the palms.</em>
             </>
           }
           intro="Camp the simple way, go Luxe, or stay in the clubhouse. Cabins and caravans are on the way."
@@ -72,8 +72,9 @@ export async function StaySection() {
               <AccommodationCard key={item.id} item={item} />
             ))}
             <p className="reveal px-1 text-sm text-charcoal-600">
-              Prices in RM. Promo prices are shown with the usual price crossed out. Please confirm
-              rates and availability with us when you book.
+              Prices in RM. Camp packages include a tent provided by Aluna. Bringing your own tent?
+              Rates for that haven&apos;t been set yet, so just ask us. Promo prices are shown with
+              the usual price crossed out; please confirm rates and availability when you book.
             </p>
           </div>
         </div>

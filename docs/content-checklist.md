@@ -12,12 +12,11 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 ### Stay
 
 - [ ] **What each option includes.** This is shown as "What's included" on each card:
-  - Basic Camp (shared toilets confirmed): pitch only? Bring your own tent? How many people?
-  - Luxe Camp (private toilet confirmed): is a tent provided and set up? Which tent (is it the bell tent in the photos)? Bedding?
-  - Clubhouse: room size and beds, and what makes the end room different
-- [ ] **What each price covers.** Per night? Per tent or per room? Basic Camp currently shows
-      "RM69" with no unit.
-- [ ] **Luxe Camp 2 pax: what does "(Head)" mean?** It is currently shown as RM119 (usual RM149), the same way as the 4 and 6 pax prices.
+  - Basic Camp (tent provided, shared toilets confirmed): how many people per tent? Bedding?
+  - Luxe Camp (tent provided, private toilet confirmed): which tent (is it the bell tent in the photos)? Set up on arrival? Bedding?
+  - Clubhouse room (per room, per night confirmed): room size and beds, and what makes the end room different
+- [ ] **Camp package prices: per night?** Basic Camp and Luxe Camp currently show no unit.
+- [ ] **Bring-your-own-tent rate.** Not set yet; the site says "just ask us" for now.
 - [ ] Is breakfast (RM10 per person) only for Luxe Camp, or available to everyone? It is currently shown on the Luxe Camp card.
 - [ ] When the promo ends, or keep showing the usual prices crossed out?
 - [ ] Clubhouse photos: which photos in the Drive show the clubhouse?
@@ -59,7 +58,10 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   - Birthday setup RM100
 - **Activities:** campfire, movie night (projector), ping pong, frisbee, darts, bowling kampung,
   mini football, bubbles for kids, healing chairs
+- **Tent provided** with Basic Camp and Luxe Camp (own-tent rate not set yet)
 - **Toilets:** Basic Camp uses shared toilets; Luxe Camp has a private toilet
+- **Clubhouse:** a shared space every guest can use, whatever their package, where toys and board
+  games are kept. A coffee machine, freezer and food are planned. Clubhouse room prices are per room, per night.
 - **Check-in 3:00 pm, check-out 12:00 pm**
 - **Driving time from Kuala Lumpur:** about 1 hr 10 min (measured by Aluna at midday)
 - **Social:** [Instagram](https://www.instagram.com/alunacampsite/),

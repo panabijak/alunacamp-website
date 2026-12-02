@@ -24,7 +24,7 @@ export const valueProps: ValueProp[] = [
   },
   {
     title: "Friendly for first-timers",
-    body: "New to camping? Our first-time checklist helps you pack with confidence, even if you've never pitched a tent.",
+    body: "New to camping? Basic Camp and Luxe Camp come with a tent provided, and our first-time checklist helps you pack the rest.",
     link: { label: "See the checklist", href: "#first-time" },
   },
   {
