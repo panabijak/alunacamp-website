@@ -97,7 +97,7 @@ export function LocationSection() {
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link-draw"
+                      className="relative link-draw after:absolute after:inset-x-0 after:-inset-y-2.5"
                     >
                       WhatsApp {contact.whatsappDisplay}
                     </a>

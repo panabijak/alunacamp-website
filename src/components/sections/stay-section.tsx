@@ -7,10 +7,7 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { AccommodationCard, UpcomingAccommodationRow } from "@/components/cards/accommodation-card";
 import { AddOnsList } from "@/components/cards/add-ons-panel";
 
-/**
- * Pitch photo shown for an open package that has no cover photo of its own
- * (currently Basic Camp). Ask Aluna to confirm or supply a Basic Camp photo.
- */
+/** Pitch photo shown for an open package that has no cover photo of its own yet. */
 const pitchImage = localImage(
   "/assets/aluna/campsite/tent-pitches-under-palms.jpg",
   "Raised tent pitches edged in stone beneath a grove of coconut palms",

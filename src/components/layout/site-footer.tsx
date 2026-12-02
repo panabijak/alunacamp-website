@@ -58,10 +58,13 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:col-span-6">
             <nav aria-label="Footer">
               <h2 className={headClass}>Pages</h2>
-              <ul className="mt-4 space-y-1">
+              <ul className="mt-4 space-y-2">
                 {mainNav.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className={`${linkClass} inline-block py-1.5`}>
+                    <Link
+                      href={item.href}
+                      className={`${linkClass} relative inline-block py-1.5 after:absolute after:inset-x-0 after:-inset-y-1`}
+                    >
                       {item.label}
                     </Link>
                   </li>
@@ -71,14 +74,14 @@ export function SiteFooter() {
 
             <div>
               <h2 className={headClass}>Contact</h2>
-              <ul className="mt-4 space-y-1">
+              <ul className="mt-4 space-y-2">
                 {whatsappHref && (
                   <li>
                     <a
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`${linkClass} inline-block py-1.5`}
+                      className={`${linkClass} relative inline-block py-1.5 after:absolute after:inset-x-0 after:-inset-y-1`}
                     >
                       WhatsApp
                     </a>
@@ -86,7 +89,10 @@ export function SiteFooter() {
                 )}
                 {contact.phone && (
                   <li>
-                    <a href={`tel:${contact.phone}`} className={`${linkClass} inline-block py-1.5`}>
+                    <a
+                      href={`tel:${contact.phone}`}
+                      className={`${linkClass} relative inline-block py-1.5 after:absolute after:inset-x-0 after:-inset-y-1`}
+                    >
                       {contact.phone}
                     </a>
                   </li>
@@ -95,7 +101,7 @@ export function SiteFooter() {
                   <li>
                     <a
                       href={`mailto:${contact.email}`}
-                      className={`${linkClass} inline-block py-1.5`}
+                      className={`${linkClass} relative inline-block py-1.5 after:absolute after:inset-x-0 after:-inset-y-1`}
                     >
                       {contact.email}
                     </a>
@@ -107,7 +113,7 @@ export function SiteFooter() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`${linkClass} inline-block py-1.5`}
+                      className={`${linkClass} relative inline-block py-1.5 after:absolute after:inset-x-0 after:-inset-y-1`}
                     >
                       {s.label}
                     </a>

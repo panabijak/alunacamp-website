@@ -23,11 +23,11 @@ const photo = (
 
 export const galleryImages: GalleryImage[] = [
   photo(
-    "gallery/sandy-path-coconut-palms.jpg",
-    "A sandy path lined with coconut palms and flowering shrubs",
+    "gallery/shaded-walkways.jpg",
+    "Shaded walkways winding between coconut palms",
     "campsite",
     1,
-    "Walks between the palms",
+    "Shaded walkways",
   ),
   photo(
     "gallery/valley-and-mountains.jpg",
@@ -51,47 +51,47 @@ export const galleryImages: GalleryImage[] = [
     "Evenings outdoors",
   ),
   photo(
-    "gallery/shaded-walkways.jpg",
-    "Shaded walkways winding between coconut palms",
-    "campsite",
-    5,
-    "Shaded walkways",
-  ),
-  photo(
     "gallery/orchard-and-hills.jpg",
     "Leafy trees and open lawn at Aluna, with green hills under a bright sky",
     "campsite",
-    6,
+    5,
     "Shade and open lawns",
   ),
   photo(
     "gallery/wide-lawn-and-sky.jpg",
     "A wide green lawn under a big sky of white clouds",
     "nature",
-    7,
+    6,
     "Room to breathe",
   ),
   photo(
     "gallery/hillside-seat-view.jpg",
     "A brick seat and table looking out over trees towards forested hills",
     "nature",
-    8,
+    7,
     "A seat with a view",
   ),
   photo(
     "gallery/evening-grounds.jpg",
     "The grounds at Aluna in soft evening light, with hills behind",
     "nature",
-    9,
+    8,
   ),
   photo(
     "gallery/valley-view.jpg",
     "Hills and valley seen over the treetops on a clear afternoon",
     "nature",
-    10,
+    9,
   ),
-  // Shown in other homepage sections (the photo band, About), so they come
-  // last: the grid skips them without shifting the tile shapes above.
+  // Shown in other homepage sections (Basic Camp, the photo band, About), so
+  // they come last: the grid skips them without shifting the tile shapes above.
+  photo(
+    "gallery/sandy-path-coconut-palms.jpg",
+    "A sandy path lined with coconut palms and flowering shrubs",
+    "campsite",
+    10,
+    "Walks between the palms",
+  ),
   photo(
     "gallery/dusk-over-the-hills.jpg",
     "Soft dusk light over forested hills around Aluna",

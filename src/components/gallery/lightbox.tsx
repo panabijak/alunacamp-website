@@ -53,7 +53,7 @@ export function LightboxProvider({
       <dialog
         ref={dialogRef}
         aria-label="Photo viewer"
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-charcoal-900/95 p-0 text-cream-50 backdrop:bg-charcoal-900/70 open:animate-fade-quick"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-olive-950/95 p-0 text-butter-100 backdrop:bg-olive-950/70 open:animate-fade-quick"
         onClick={(e) => {
           if (e.target === e.currentTarget) close(); // click on the backdrop area
         }}
@@ -68,14 +68,14 @@ export function LightboxProvider({
         {current && (
           <div className="flex h-full flex-col">
             <div className="flex items-center justify-between px-4 py-3 sm:px-6">
-              <p className="text-sm text-cream-50/70" aria-live="polite">
+              <p className="text-sm text-butter-100/70" aria-live="polite">
                 {index + 1} / {images.length}
               </p>
               <button
                 type="button"
                 onClick={close}
                 aria-label="Close photo viewer"
-                className="inline-flex size-11 items-center justify-center hover:bg-cream-50/10"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-butter-100/30 transition-colors hover:bg-butter-100/10"
               >
                 <CloseIcon className="size-6" />
               </button>
@@ -100,16 +100,18 @@ export function LightboxProvider({
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous photo"
-                className="inline-flex size-11 shrink-0 items-center justify-center border border-cream-50/25 hover:bg-cream-50/10"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-butter-100/30 transition-colors hover:bg-butter-100/10"
               >
                 <ChevronLeftIcon className="size-5" />
               </button>
-              <p className="text-center font-serif text-lg">{current.caption ?? current.alt}</p>
+              <p className="text-center font-serif text-lg italic">
+                {current.caption ?? current.alt}
+              </p>
               <button
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next photo"
-                className="inline-flex size-11 shrink-0 items-center justify-center border border-cream-50/25 hover:bg-cream-50/10"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-butter-100/30 transition-colors hover:bg-butter-100/10"
               >
                 <ChevronRightIcon className="size-5" />
               </button>

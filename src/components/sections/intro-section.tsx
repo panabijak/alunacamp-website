@@ -13,8 +13,8 @@ export const introImages = {
     "Coconut palm fronds framing a view over the campsite towards green hills",
   ),
   small: localImage(
-    "/assets/aluna/gallery/coconuts.jpg",
-    "Looking up at a cluster of coconuts on a palm",
+    "/assets/aluna/gallery/lizard-on-coconut-palm.jpg",
+    "A small lizard resting on a coconut palm beneath a cluster of green coconuts",
   ),
 };
 
