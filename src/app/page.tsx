@@ -1,38 +1,40 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { BookStayButton } from "@/components/booking/book-stay-button";
+import { PhoneActionBar } from "@/components/booking/phone-action-bar";
 import { ExperienceSection } from "@/components/sections/experience-section";
-import { FacilitiesSection } from "@/components/sections/facilities-section";
 import { FinalCta } from "@/components/sections/final-cta";
 import { FirstTimerSection } from "@/components/sections/first-timer-section";
 import { GallerySection } from "@/components/sections/gallery-section";
 import { Hero } from "@/components/sections/hero";
-import { Introduction } from "@/components/sections/introduction";
 import { LocationSection } from "@/components/sections/location-section";
+import { StatementSection } from "@/components/sections/statement-section";
 import { StaySection } from "@/components/sections/stay-section";
-import { WhyAluna } from "@/components/sections/why-aluna";
 
 /**
- * Homepage — a visual story: arrive (hero) → discover (intro, stay, why,
- * experience, facilities, gallery) → prepare (first-timer checklist) →
- * visit (location) → act (final CTA).
+ * Homepage, planned as screens: what and where (hero) → getting here →
+ * tents and prices → the statement (the page's one scroll moment) → things
+ * to do and what's on site → photos → first-timer checklist (the one dark
+ * band) → book.
  */
 export default function HomePage() {
   return (
     <>
-      <SiteHeader variant="overlay" />
+      <SiteHeader />
       <main id="main">
         <Hero />
-        <Introduction />
+        <LocationSection />
         <StaySection />
-        <WhyAluna />
+        <StatementSection />
         <ExperienceSection />
-        <FacilitiesSection />
         <GallerySection />
         <FirstTimerSection />
-        <LocationSection />
         <FinalCta />
       </main>
       <SiteFooter />
+      <PhoneActionBar>
+        <BookStayButton className="w-full" />
+      </PhoneActionBar>
     </>
   );
 }

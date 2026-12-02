@@ -9,9 +9,8 @@ export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
   { label: "Stay", href: "/#stay" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Facilities", href: "/#facilities" },
-  { label: "Gallery", href: "/#gallery" },
-  { label: "First Trip", href: "/#first-time" },
-  { label: "Contact", href: "/#visit" },
+  { label: "Things to do", href: "/#experience" },
+  { label: "Photos", href: "/#gallery" },
+  { label: "First trip", href: "/#first-time" },
+  { label: "Visit", href: "/#visit" },
 ];

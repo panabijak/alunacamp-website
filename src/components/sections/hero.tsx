@@ -1,61 +1,65 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
+import { getAccommodations } from "@/lib/content";
+import { formatRM } from "@/lib/format";
 import { localImage } from "@/lib/images";
 import { BookStayButton } from "@/components/booking/book-stay-button";
-import { ButtonLink } from "@/components/ui/button";
-import { ArrowDownIcon, MapPinIcon } from "@/components/ui/icons";
 
 const heroImage = localImage(
   "/assets/aluna/hero/mountain-path-morning.jpg",
   "A winding garden path through coconut palms and shady trees at Aluna Campsite, with forested hills under a blue sky",
 );
 
-export function Hero() {
+/**
+ * The place hero: one full-bleed photograph of the campsite with nothing on
+ * it, and the words on the ground below — what it is, where, and one hard
+ * fact (price and drive time). The photograph grows to fill whatever the
+ * words leave of the first screen.
+ */
+export async function Hero() {
+  const accommodations = await getAccommodations();
+  const prices = accommodations
+    .filter((a) => a.status === "open")
+    .flatMap((a) => a.pricing ?? [])
+    .map((p) => p.price);
+  const from = prices.length ? Math.min(...prices) : undefined;
+
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[max(36rem,100svh)] items-end overflow-hidden bg-forest-900 text-cream-50"
+      className="flex min-h-[calc(100svh-var(--header-height))] flex-col bg-cream-50"
     >
-      <Image
-        src={heroImage.src}
-        alt={heroImage.alt}
-        width={heroImage.width}
-        height={heroImage.height}
-        placeholder="blur"
-        blurDataURL={heroImage.blurDataURL}
-        preload
-        sizes="100vw"
-        className="absolute inset-0 -z-20 size-full animate-fade object-cover object-[50%_60%]"
-      />
-      {/* Readability: soft shade at the bottom-left where the text sits; the hills and path stay clear. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(22_33_26/0.82)_0%,rgb(22_33_26/0.35)_38%,transparent_62%),linear-gradient(to_right,rgb(22_33_26/0.35),transparent_55%)]"
-      />
+      <div className="relative min-h-[17rem] flex-1 overflow-hidden bg-forest-900 lg:max-h-[44rem]">
+        <Image
+          src={heroImage.src}
+          alt={heroImage.alt}
+          fill
+          placeholder="blur"
+          blurDataURL={heroImage.blurDataURL}
+          preload
+          sizes="100vw"
+          className="animate-settle object-cover object-[50%_58%]"
+        />
+      </div>
 
-      <div className="container-page pt-32 pb-12 md:pb-20">
-        <div className="max-w-3xl">
-          <h1 id="hero-title">
-            <span className="block animate-rise eyebrow text-cream-50/85 [animation-delay:150ms]">
-              {siteConfig.name}
-            </span>
-            <span className="mt-5 block animate-rise text-display [animation-delay:300ms]">
-              Your little escape <em className="font-light">into nature.</em>
-            </span>
-          </h1>
-
-          <p className="mt-6 flex animate-rise items-center gap-2 text-lead text-cream-50/85 [animation-delay:450ms]">
-            <MapPinIcon className="size-5 shrink-0" />
-            {siteConfig.location.short}
+      <div className="container-page grid gap-x-6 gap-y-5 pt-6 pb-8 md:pt-9 md:pb-12 lg:grid-cols-12 lg:pt-10 lg:pb-14">
+        <h1 id="hero-title" className="animate-rise text-h1 lg:col-span-6">
+          Campsite under coconut palms in Lenggeng
+        </h1>
+        <div className="lg:col-span-5 lg:col-start-7 lg:pt-1.5">
+          <p className="animate-fade-up text-lead text-charcoal-600 [animation-delay:350ms]">
+            {siteConfig.location.region}, {siteConfig.travel.fromKualaLumpur} from Kuala Lumpur.
+            {from !== undefined && (
+              <>
+                {" "}
+                Tents provided, from <data value={from}>{formatRM(from)}</data>.
+              </>
+            )}
           </p>
-
-          <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:600ms]">
-            <ButtonLink href="#intro" variant="light" className="sm:h-14 sm:px-7 sm:text-base">
-              Explore Aluna
-              <ArrowDownIcon />
-            </ButtonLink>
-            <BookStayButton variant="outline-light" className="sm:h-14 sm:px-7 sm:text-base" />
-          </div>
+          <BookStayButton
+            data-hero-action
+            className="mt-6 w-full animate-fade-up [animation-delay:410ms] sm:w-auto"
+          />
         </div>
       </div>
     </section>

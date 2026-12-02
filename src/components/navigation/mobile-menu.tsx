@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import type { NavItem } from "@/config/navigation";
+import { BOOK_LABEL } from "@/components/booking/book-stay-button";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { Wordmark } from "@/components/ui/wordmark";
@@ -37,7 +38,7 @@ export function MobileMenu({
         onClick={open}
         aria-haspopup="dialog"
         aria-label="Open menu"
-        className="-mr-2 inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-current/10 lg:hidden"
+        className="-mr-2 inline-flex size-11 items-center justify-center transition-colors hover:bg-charcoal-900/5 lg:hidden"
       >
         <MenuIcon className="size-6" />
       </button>
@@ -52,7 +53,7 @@ export function MobileMenu({
         }}
       >
         <div className="container-page flex h-full flex-col">
-          <div className="flex h-(--header-height) shrink-0 items-center justify-between">
+          <div className="flex h-(--header-height) shrink-0 items-center justify-between border-b border-(--border)">
             <Link href="/">
               <Wordmark />
             </Link>
@@ -61,14 +62,14 @@ export function MobileMenu({
               autoFocus
               onClick={close}
               aria-label="Close menu"
-              className="-mr-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-charcoal-900/5"
+              className="-mr-2 inline-flex size-11 items-center justify-center hover:bg-charcoal-900/5"
             >
               <CloseIcon className="size-6" />
             </button>
           </div>
 
-          <nav aria-label="Main" className="mt-6 flex-1">
-            <ul className="divide-y divide-(--border) border-y border-(--border)">
+          <nav aria-label="Main" className="flex-1 pt-4">
+            <ul className="divide-y divide-(--border) border-b border-(--border)">
               {items.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -83,25 +84,21 @@ export function MobileMenu({
             </ul>
           </nav>
 
-          <div className="space-y-3 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <div className="space-y-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
             <ButtonLink href={bookingHref} size="lg" className="w-full">
-              Book Your Stay
+              {BOOK_LABEL}
             </ButtonLink>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
               {whatsappHref && (
-                <ButtonLink href={whatsappHref} variant="outline" className="w-full">
-                  WhatsApp
+                <ButtonLink href={whatsappHref} variant="link">
+                  WhatsApp us <ArrowUpRightIcon />
                 </ButtonLink>
               )}
-              <ButtonLink
-                href={directionsHref}
-                variant="outline"
-                className={whatsappHref ? "w-full" : "col-span-2 w-full"}
-              >
-                Get Directions
+              <ButtonLink href={directionsHref} variant="link">
+                Get directions <ArrowUpRightIcon />
               </ButtonLink>
             </div>
-            <p className="pt-2 text-center text-sm text-charcoal-600">{locationLabel}</p>
+            <p className="text-sm text-charcoal-600">{locationLabel}</p>
           </div>
         </div>
       </dialog>
