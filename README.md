@@ -95,58 +95,55 @@ docs/                       content checklist, asset sources
 
 ## Design system
 
-The look is **editorial**: a premium, magazine-like presentation with a clear
-hierarchy, generous space and restrained UI, guided by the owner's reference
-(the "Seasons" corporate website on Behance) as inspiration only, never
-copied. It also follows two Claude Code design skills enabled for this project
-(see "Design skills" below): **Taste Skill**'s rules for a _place_ page and
-**UI UX Pro Max**'s accessibility and interaction checks. In short:
-photographs, type and flat colour carry the page; the interface around them is
-one ground, one ink, hairlines and one button style.
+The look follows the owner's chosen reference, the "Seasons" glamping website
+on Behance (used as inspiration only, never copied): soft, organic and
+premium, with olive and butter colour fields, very large italic serif titles
+with one script flourish word, rounded photographs and framed cards. It also
+follows two Claude Code design skills enabled for this project (see "Design
+skills" below), **Taste Skill** and **UI UX Pro Max**, for accessibility,
+copy and interaction checks.
 
 Defined as Tailwind v4 tokens in `src/app/globals.css`:
 
-- **Colour.** The palette comes from Aluna's own social graphics: **cream**
-  ground, a **cream-100** surface for the stay band, **forest** green for the
-  main button and the one dark band (first-timer checklist), **charcoal** ink,
-  and **ember** only for small labels such as "Promo price". Hairlines are
-  charcoal at 15%. Flat colour only: no gradients, grain or glass, except the
-  homepage header, which sits transparent over the hero photo and turns
-  frosted cream once the page scrolls. All text pairs meet WCAG AA contrast.
+- **Colour.** A pale green-grey **mist** ground (the `cream-*` tokens),
+  **olive** for the stay section, the checklist band, the footer and the main
+  button, **butter** and **sage** for card fills and the titles on olive, and
+  **lime** for highlights (the marker behind "Bring your people.", the promo
+  pill, checked boxes). Ink is charcoal tinted towards olive. Flat colour only,
+  except the hero's shade and the homepage header, which sits transparent over
+  the hero photo and turns frosted mist once the page scrolls. All text pairs
+  meet WCAG AA contrast.
 - **Type.** **Instrument Serif** (400 and italic) for headings, figures and
-  list names: a refined, high-contrast display face in the spirit of Aluna's
-  logo, carried by size and tight tracking, never bold (the hero keeps its
-  italic "into nature."). **DM Sans** for body and UI (400 and 500), matching
-  Aluna's social graphics. Scale: `text-hero`, `text-display` (the address
-  moment), `text-h1` (the close), `text-h2`, `text-statement`, `text-figure`
-  (large figures), `text-h3`, `text-h4` (list names), `text-lead`. Labels,
-  nav words and buttons are 12–13px **tracked capitals** (`label`), echoing
-  "CAMPSITE" in the logo; the source text stays sentence case.
+  list names; section titles are very large italics (`text-h2`).
+  **Italianno** sets one flourish word per heading (`script` utility, e.g.
+  "_Tents_ and prices"), a free stand-in for the reference's calligraphic
+  script. The hero mixes the script with tall serif capitals (`caps`). **DM
+  Sans** for body and UI (400 and 500), matching Aluna's social graphics.
+  Labels are 13px sentence case. `cn()` knows the custom sizes (see
+  `src/lib/utils`), so `text-h2` survives a colour class after it.
 - **Layout.** `container-page` gives a 20px gutter on phones and 56px on wide
-  screens (1328px of content at 1440, `--page-max` / `--page-pad`). One
-  12-column grid with **two lines**: the left edge and the split line at
-  column 7. Every section opens with a numbered **label row** on a hairline
-  (`SectionLabel`: index on the left, the section's nav word on the split
-  line), then `SectionHeading`: the large h2 on the left half and one
-  supporting line on the right, level with the heading's foot. Sub-blocks
-  (add-ons, coming soon, on site) repeat that split: name left, ruled rows
-  right. Photographs are **square-cornered** and large: 4:5 portraits beside
-  ruled facts, 5:4 package photos, an editorial photo grid of mixed sizes.
-  Only the hero sets words on a photo, over a soft shade rising from its foot.
-- **Components.** `ButtonLink`/`Button`: a filled main action (`primary`, or
-  `light` on the photo), an outlined secondary on the hero photo
-  (`outline-light`), and a text link with an arrow (`link`, `link-light`),
-  all in tracked capitals. The main action always reads "Book your stay"
-  (`BOOK_LABEL`) in the header, hero, close and the phone booking bar.
-- **Motion.** The hero enters once on load (`animate-rise` for the words,
-  `animate-fade` for the photo). Two scroll moments, pure CSS scroll-driven
-  animations: the opening statement inks in word by word (`statement-word`),
-  and the **photo band** between the prices and things to do opens from the
-  page column to full-bleed as it scrolls in (`band-reveal`), the section
-  transition. Then the hover/press layer (buttons step up 1px and press down,
-  arrows nudge 3px, links draw their underline via `link-draw` /
-  `link-quiet`, linked photos zoom 1.03 inside their frame). Nothing else
-  moves on scroll. Everything rests under `prefers-reduced-motion`.
+  screens (1328px of content at 1440). Section heads are centred
+  (`SectionHeading`: the title, then one line under it); About opens with a
+  small outlined pill (`SectionLabel`). Content sits in **framed cards**
+  (`card-outer` + `card-inner`: a tinted card with an inner hairline frame
+  and a small dot), alternating butter and sage. Photographs have **rounded
+  corners** (`rounded-photo`, 16px on phones, 24px from tablets). Only the hero
+  sets words on a photo.
+- **Components.** `ButtonLink`/`Button`: a rounded pill for the main action
+  (`primary` olive, `light` butter on the photo, `lime` on olive), an outlined
+  pill on the hero photo (`outline-light`), and a text link with an arrow
+  (`link`, `link-light`). The close uses the main action as a round button.
+  Features and statuses are outlined `pill`s. The main action always reads
+  "Book your stay" (`BOOK_LABEL`) in the header, hero, close and the phone
+  booking bar.
+- **Motion.** The hero enters once on load (`animate-rise`, `animate-fade`).
+  Two scroll moments, pure CSS scroll-driven animations: the opening statement
+  inks in word by word (`statement-word`), and the **photo band** between the
+  prices and things to do opens from a rounded frame in the page column to
+  full-bleed (`band-reveal`). Then the hover/press layer (buttons step up 1px
+  and press down, arrows nudge 3px, links draw their underline, linked photos
+  zoom 1.03 inside their frame). Everything rests under
+  `prefers-reduced-motion`.
 
 ### Design skills
 

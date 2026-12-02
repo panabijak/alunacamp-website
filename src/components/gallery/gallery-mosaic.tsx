@@ -60,7 +60,7 @@ export function GalleryMosaic({
             <LightboxTrigger
               index={index}
               label={image.caption ?? image.alt}
-              className="group absolute inset-0 overflow-hidden bg-cream-200"
+              className="group absolute inset-0 overflow-hidden rounded-photo bg-cream-200"
             >
               <Image
                 src={image.src}

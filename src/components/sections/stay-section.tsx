@@ -16,7 +16,7 @@ const pitchImage = localImage(
   "Raised tent pitches edged in stone beneath a grove of coconut palms",
 );
 
-/** A ruled sub-block: its name on the left half, its content from the split line. */
+/** A ruled sub-block on the olive ground: its name on the left half, its rows on the right. */
 function SubBlock({
   id,
   title,
@@ -31,13 +31,13 @@ function SubBlock({
   return (
     <section
       aria-labelledby={id}
-      className="grid gap-x-6 gap-y-6 border-t border-charcoal-900/15 pt-6 md:pt-8 lg:grid-cols-12"
+      className="grid gap-x-6 gap-y-6 border-t border-butter-100/20 pt-6 md:pt-8 lg:grid-cols-12"
     >
       <div className="lg:col-span-6">
-        <h3 id={id} className="text-h3">
+        <h3 id={id} className="text-h3 italic">
           {title}
         </h3>
-        <div className="mt-3 max-w-sm text-charcoal-600">{note}</div>
+        <div className="mt-3 max-w-sm text-butter-100/75">{note}</div>
       </div>
       <div className="lg:col-span-6">{children}</div>
     </section>
@@ -45,8 +45,8 @@ function SubBlock({
 }
 
 /**
- * Tents and prices on the one alternate surface band: the two open packages
- * side by side on the split line, then add-ons, what's coming and the small
+ * Tents and prices on the olive ground: the large butter title, the two open
+ * packages as framed butter cards, then add-ons, what's coming and the small
  * print as ruled sub-blocks.
  */
 export async function StaySection() {
@@ -60,13 +60,16 @@ export async function StaySection() {
   );
 
   return (
-    <Section id="stay" tone="sand" aria-labelledby="stay-title">
+    <Section id="stay" tone="olive" aria-labelledby="stay-title">
       <div className="container-page">
         <SectionHeading
-          index="02"
-          label="Stay"
           id="stay-title"
-          title="Tents and prices"
+          tone="dark"
+          title={
+            <>
+              <span className="script">Tents</span> and prices
+            </>
+          }
           aside={
             <p>
               Your tent, air mattress and air pillow are provided with every camp package. Prices
@@ -75,9 +78,14 @@ export async function StaySection() {
           }
         />
 
-        <div className="mt-14 grid gap-x-6 gap-y-16 md:mt-20 md:grid-cols-2">
-          {open.map((item) => (
-            <AccommodationCard key={item.id} item={item} fallbackImage={pitchImage} />
+        <div className="mt-14 grid gap-x-6 gap-y-6 md:mt-20 md:grid-cols-2">
+          {open.map((item, i) => (
+            <AccommodationCard
+              key={item.id}
+              item={item}
+              fallbackImage={pitchImage}
+              tint={i % 2 === 0 ? "butter" : "sage"}
+            />
           ))}
         </div>
 
@@ -98,7 +106,7 @@ export async function StaySection() {
               title="Coming soon"
               note="More ways to stay at Aluna are being built."
             >
-              <ul className="border-t border-charcoal-900/15">
+              <ul className="border-t border-butter-100/20">
                 {upcoming.map((item) => (
                   <UpcomingAccommodationRow key={item.id} item={item} />
                 ))}
@@ -107,7 +115,7 @@ export async function StaySection() {
           )}
 
           <SubBlock id="good-to-know-title" title="Good to know" note="Before you book.">
-            <div className="max-w-xl space-y-4 text-lead text-charcoal-700">
+            <div className="max-w-xl space-y-4 text-lead text-butter-100/90">
               <p>
                 Check-in from {siteConfig.stay.checkIn}, check-out by {siteConfig.stay.checkOut}.
                 Promo prices show the usual price crossed out; please confirm rates and dates when
@@ -120,7 +128,7 @@ export async function StaySection() {
                     href={ownTentHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-draw text-charcoal-900"
+                    className="link-draw text-butter-100"
                   >
                     ask us on WhatsApp
                     <span className="sr-only"> (opens in a new tab)</span>

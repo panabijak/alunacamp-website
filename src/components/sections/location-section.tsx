@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 import { getDirectionsHref, getWhatsAppHref } from "@/lib/cta";
 import { localImage } from "@/lib/images";
 import { Section } from "@/components/layout/section";
-import { SectionLabel } from "@/components/layout/section-heading";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentNeeded } from "@/components/ui/content-needed";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
@@ -16,17 +16,17 @@ const image = localImage(
 /** One ruled fact row: the label on the left, the value on the right (stacked on phones). */
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-b border-charcoal-900/15 py-5 sm:grid-cols-2">
-      <dt className="pt-1 label text-charcoal-600">{label}</dt>
+    <div className="grid grid-cols-1 gap-x-6 gap-y-1 py-4 first:pt-0 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <dt className="pt-1 label text-olive-800/80">{label}</dt>
       <dd className="text-lead leading-snug">{children}</dd>
     </div>
   );
 }
 
 /**
- * Where Aluna is and how to get there. The village and town are set large as
- * the page's one type moment, linked to the map; then the path photograph and
- * the practical details as ruled rows on the split line.
+ * Where Aluna is and how to get there: the centred title, the village and
+ * town set large as the page's one type moment (linked to the map), then the
+ * path photograph beside a framed card of practical details.
  */
 export function LocationSection() {
   const { location, contact, stay, travel } = siteConfig;
@@ -37,12 +37,15 @@ export function LocationSection() {
   return (
     <Section id="visit" tone="cream" aria-labelledby="visit-title">
       <div className="container-page">
-        <SectionLabel index="06">Visit</SectionLabel>
-
-        <h2 id="visit-title" className="mt-12 text-h2 md:mt-20 lg:mt-24">
-          Getting here
-        </h2>
-        <p className="mt-4 font-serif text-display md:mt-6">
+        <SectionHeading
+          id="visit-title"
+          title={
+            <>
+              <span className="script">Getting</span> here
+            </>
+          }
+        />
+        <p className="mt-4 text-center font-serif text-display text-charcoal-900 md:mt-6">
           <a
             href={directionsHref}
             target="_blank"
@@ -55,8 +58,8 @@ export function LocationSection() {
           </a>
         </p>
 
-        <div className="mt-14 grid gap-x-6 gap-y-10 md:mt-20 lg:grid-cols-12">
-          <div className="relative aspect-4/3 overflow-hidden bg-cream-200 md:aspect-16/9 lg:col-span-6 lg:aspect-4/3">
+        <div className="mt-14 grid gap-x-6 gap-y-4 md:mt-20 lg:grid-cols-12 lg:gap-y-6">
+          <div className="relative aspect-4/3 overflow-hidden rounded-photo bg-cream-200 md:aspect-16/9 lg:col-span-6 lg:aspect-auto">
             <Image
               src={image.src}
               alt={image.alt}
@@ -68,42 +71,48 @@ export function LocationSection() {
             />
           </div>
 
-          <div className="lg:col-span-6">
-            <dl className="border-t border-charcoal-900/15">
-              <Row label="Address">
-                <address className="not-italic">
-                  {location.streetAddress}, {location.postalCode} {location.locality},{" "}
-                  {location.region}
-                </address>
-              </Row>
-              <Row label="From Kuala Lumpur">
-                {travel.fromKualaLumpur.replace(/^a/, "A")} by car, depending on traffic
-              </Row>
-              <Row label="Check-in and check-out">
-                In from <time dateTime={stay.checkInTime}>{stay.checkIn}</time>, out by{" "}
-                <time dateTime={stay.checkOutTime}>{stay.checkOut}</time>
-              </Row>
-              <Row label="Questions">
-                {whatsappHref ? (
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-draw"
-                  >
-                    WhatsApp {contact.whatsappDisplay}
-                  </a>
-                ) : contact.phone ? (
-                  <span>{contact.phone}</span>
-                ) : (
-                  <ContentNeeded>WhatsApp number</ContentNeeded>
-                )}
-              </Row>
-            </dl>
+          <div className="card-outer bg-butter-100 text-olive-900 lg:col-span-6">
+            <div className="card-inner">
+              <span
+                aria-hidden="true"
+                className="absolute top-5 right-5 size-2 rounded-full bg-olive-900 md:top-6 md:right-6"
+              />
+              <dl className="divide-y divide-olive-900/20 pr-6">
+                <Row label="Address">
+                  <address className="not-italic">
+                    {location.streetAddress}, {location.postalCode} {location.locality},{" "}
+                    {location.region}
+                  </address>
+                </Row>
+                <Row label="From Kuala Lumpur">
+                  {travel.fromKualaLumpur.replace(/^a/, "A")} by car, depending on traffic
+                </Row>
+                <Row label="Check-in and check-out">
+                  In from <time dateTime={stay.checkInTime}>{stay.checkIn}</time>, out by{" "}
+                  <time dateTime={stay.checkOutTime}>{stay.checkOut}</time>
+                </Row>
+                <Row label="Questions">
+                  {whatsappHref ? (
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-draw"
+                    >
+                      WhatsApp {contact.whatsappDisplay}
+                    </a>
+                  ) : contact.phone ? (
+                    <span>{contact.phone}</span>
+                  ) : (
+                    <ContentNeeded>WhatsApp number</ContentNeeded>
+                  )}
+                </Row>
+              </dl>
 
-            <ButtonLink href={directionsHref} variant="link" className="mt-9">
-              Get directions <ArrowUpRightIcon />
-            </ButtonLink>
+              <ButtonLink href={directionsHref} variant="link" className="mt-8">
+                Get directions <ArrowUpRightIcon />
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </div>

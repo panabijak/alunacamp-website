@@ -24,16 +24,18 @@ export async function GallerySection() {
       <div className="container-page">
         <GalleryMosaic images={images} exclude={shownElsewhere}>
           <SectionHeading
-            index="04"
-            label="Photos"
             id="gallery-title"
-            title="Photos of Aluna"
+            title={
+              <>
+                <span className="script">Photos</span> of Aluna
+              </>
+            }
             aside={
-              <div className="flex flex-col items-start gap-5">
+              <div className="flex flex-col items-center gap-5">
                 <p>The palms, the paths, the hills and the evenings.</p>
                 <LightboxTrigger
                   index={0}
-                  className="relative inline-flex shrink-0 items-center gap-2.5 link-draw label text-charcoal-900 after:absolute after:inset-x-0 after:-inset-y-3.5"
+                  className="relative pill gap-2 px-5! py-2.5! text-[0.9375rem] font-medium text-olive-900 transition-colors pointer-fine:hover:bg-olive-900/5"
                 >
                   See all {images.length} photos <ExpandIcon className="size-4" />
                 </LightboxTrigger>

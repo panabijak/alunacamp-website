@@ -15,7 +15,7 @@ export const bandImage = localImage(
 export function PhotoBand() {
   return (
     <div className="bg-cream-50">
-      <div className="relative aspect-4/5 band-reveal overflow-hidden bg-forest-900 sm:aspect-16/9 lg:aspect-auto lg:h-[min(92svh,62rem)]">
+      <div className="relative aspect-4/5 band-reveal overflow-hidden bg-olive-900 sm:aspect-16/9 lg:aspect-auto lg:h-[min(92svh,62rem)]">
         <Image
           src={bandImage.src}
           alt={bandImage.alt}

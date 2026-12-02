@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { DM_Sans, Instrument_Serif, Italianno } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { campgroundJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 import "./globals.css";
@@ -18,6 +18,14 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-instrument-serif",
+});
+
+/** One flourish word per heading (a free stand-in for a calligraphic script). */
+const italianno = Italianno({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-italianno",
 });
 
 export const metadata: Metadata = {
@@ -50,16 +58,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf8f2",
+  themeColor: "#f4f5ea",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-MY" className={`${dmSans.variable} ${instrumentSerif.variable}`}>
+    <html
+      lang="en-MY"
+      className={`${dmSans.variable} ${instrumentSerif.variable} ${italianno.variable}`}
+    >
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only z-50 bg-forest-800 px-5 py-3 text-cream-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-50 rounded-full bg-olive-800 px-5 py-3 text-cream-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>

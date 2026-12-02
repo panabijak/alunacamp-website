@@ -13,8 +13,8 @@ async function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-const linkClass = "link-quiet text-charcoal-700 transition-colors hover:text-charcoal-900";
-const headClass = "label text-charcoal-500";
+const linkClass = "link-quiet text-butter-100/80 transition-colors hover:text-butter-100";
+const headClass = "label text-butter-100/60";
 
 /**
  * Footer on the page ground: the address set large and linked to the map on
@@ -32,16 +32,16 @@ export function SiteFooter() {
   ].filter((s): s is { label: string; href: string } => Boolean(s.href));
 
   return (
-    <footer className="bg-cream-50 text-charcoal-900">
-      <div className="container-page pb-28 sm:pb-10">
-        <div className="grid gap-x-6 gap-y-12 border-t border-charcoal-900/15 pt-10 md:grid-cols-12 md:pt-14">
+    <footer className="bg-olive-900 text-butter-100">
+      <div className="container-page pt-16 pb-28 sm:pb-10 md:pt-24">
+        <div className="grid gap-x-6 gap-y-12 md:grid-cols-12">
           <div className="md:col-span-6">
             <h2 className={headClass}>Find us</h2>
             <a
               href={getDirectionsHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-block link-draw font-serif text-[1.875rem] leading-[1.1] md:text-[2.5rem]"
+              className="mt-5 inline-block link-draw font-serif text-[1.875rem] leading-[1.1] italic md:text-[2.5rem]"
             >
               <address className="inline not-italic">
                 {location.streetAddress}, {location.postalCode} {location.locality},{" "}
@@ -49,7 +49,7 @@ export function SiteFooter() {
               </address>
               <span className="sr-only"> (open in Google Maps, new tab)</span>
             </a>
-            <p className="mt-5 max-w-lg text-charcoal-600">
+            <p className="mt-5 max-w-lg text-butter-100/70">
               {travel.fromKualaLumpur.replace(/^a/, "A")} by car from Kuala Lumpur. Check-in from{" "}
               {siteConfig.stay.checkIn}, check-out by {siteConfig.stay.checkOut}.
             </p>
@@ -115,18 +115,18 @@ export function SiteFooter() {
                 ))}
               </ul>
               {!whatsappHref && !contact.phone && !contact.email && (
-                <ContentNeeded>WhatsApp, phone, email & social links</ContentNeeded>
+                <ContentNeeded tone="dark">WhatsApp, phone, email & social links</ContentNeeded>
               )}
             </div>
           </div>
         </div>
 
         {/* Decorative: the name is already in the copyright line below. */}
-        <div aria-hidden="true" className="mt-20 md:mt-32">
+        <div aria-hidden="true" className="mt-20 flex justify-center md:mt-32">
           <Wordmark className="h-auto w-full max-w-[42rem]" />
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-charcoal-900/15 pt-6 text-sm text-charcoal-600 sm:flex-row sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-butter-100/20 pt-6 text-sm text-butter-100/60 sm:flex-row sm:justify-between">
           <p>
             © <CurrentYear /> {siteConfig.name}, {location.short}, {location.country}
           </p>

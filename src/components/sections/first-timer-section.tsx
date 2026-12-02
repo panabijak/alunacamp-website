@@ -13,12 +13,12 @@ function ChecklistGroupBlock({ group }: { group: ChecklistGroup }) {
     <div
       role="group"
       aria-labelledby={`${group.id}-title`}
-      className="border-t border-cream-50/20 pt-5"
+      className="rounded-(--radius-card) border border-butter-100/20 p-5 md:p-6"
     >
-      <p className="label text-cream-50/60" lang="ms">
+      <p className="label text-butter-100/60" lang="ms">
         {group.titleMalay}
       </p>
-      <h3 id={`${group.id}-title`} className="mt-2.5 text-h4">
+      <h3 id={`${group.id}-title`} className="mt-2 text-h4 italic">
         {group.title}
       </h3>
       <ul className="mt-3">
@@ -28,14 +28,14 @@ function ChecklistGroupBlock({ group }: { group: ChecklistGroup }) {
             <li key={item}>
               <label
                 htmlFor={id}
-                className="flex min-h-11 cursor-pointer items-start gap-3 py-2.5 text-cream-50/85 transition-colors hover:text-cream-50 sm:min-h-10 sm:py-2"
+                className="flex min-h-11 cursor-pointer items-start gap-3 py-2.5 text-butter-100/85 transition-colors hover:text-butter-100 sm:min-h-10 sm:py-2"
               >
                 <input
                   id={id}
                   type="checkbox"
-                  className="peer mt-[0.2em] size-[1.125rem] shrink-0 cursor-pointer appearance-none border border-cream-50/45 bg-transparent transition-colors checked:border-ember-400 checked:bg-ember-400 checked:bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20fill=%22none%22%20stroke=%22%231e1d1a%22%20stroke-width=%222.2%22%20stroke-linecap=%22square%22%3E%3Cpath%20d=%22m3.5%208.5%203%203%206-7%22/%3E%3C/svg%3E')] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50"
+                  className="peer mt-[0.2em] size-[1.125rem] shrink-0 cursor-pointer appearance-none rounded-[0.3rem] border border-butter-100/45 bg-transparent transition-colors checked:border-lime-400 checked:bg-lime-400 checked:bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20fill=%22none%22%20stroke=%22%232d371c%22%20stroke-width=%222.2%22%20stroke-linecap=%22square%22%3E%3Cpath%20d=%22m3.5%208.5%203%203%206-7%22/%3E%3C/svg%3E')] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter-100"
                 />
-                <span className="peer-checked:text-cream-50/50 peer-checked:line-through">
+                <span className="peer-checked:text-butter-100/50 peer-checked:line-through">
                   {item}
                 </span>
               </label>
@@ -58,14 +58,16 @@ export function FirstTimerSection() {
   );
 
   return (
-    <Section id="first-time" tone="forest" aria-labelledby="first-time-title">
+    <Section id="first-time" tone="dark" aria-labelledby="first-time-title">
       <div className="container-page">
         <SectionHeading
-          index="05"
-          label="First trip"
           id="first-time-title"
-          title="First-time camping checklist"
           tone="dark"
+          title={
+            <>
+              <span className="script">First-time</span> camping checklist
+            </>
+          }
           aside={
             <p>
               Aluna&apos;s own <span lang="ms">Panduan Newbie</span>. Tick things off as you pack.
@@ -74,29 +76,31 @@ export function FirstTimerSection() {
           }
         />
 
-        <div className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-4 lg:gap-y-16">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-4 lg:gap-6">
           {firstTimeChecklist.map((group) => (
             <ChecklistGroupBlock key={group.id} group={group} />
           ))}
 
-          <div className="border-t border-cream-50/20 pt-5">
-            <p className="label text-cream-50/60">Still unsure?</p>
-            <h3 className="mt-2.5 text-h4">Ask before you pack</h3>
-            <div className="mt-5 flex flex-col items-start gap-5">
-              {whatsappHref && (
-                <ButtonLink href={whatsappHref} variant="link-light">
-                  Ask us on WhatsApp <ArrowUpRightIcon />
-                </ButtonLink>
-              )}
-              {checklistPost ? (
-                <ButtonLink href={checklistPost} variant="link-light">
-                  See it on Threads <ArrowUpRightIcon />
-                </ButtonLink>
-              ) : (
-                <ContentNeeded tone="dark">
-                  Link to the “First-Time Camping Checklist” social post
-                </ContentNeeded>
-              )}
+          <div className="card-outer bg-butter-100 text-olive-900">
+            <div className="card-inner p-5! md:p-6!">
+              <p className="label text-olive-800/80">Still unsure?</p>
+              <h3 className="mt-2 text-h4 italic">Ask before you pack</h3>
+              <div className="mt-5 flex flex-col items-start gap-5">
+                {whatsappHref && (
+                  <ButtonLink href={whatsappHref} variant="link">
+                    Ask us on WhatsApp <ArrowUpRightIcon />
+                  </ButtonLink>
+                )}
+                {checklistPost ? (
+                  <ButtonLink href={checklistPost} variant="link">
+                    See it on Threads <ArrowUpRightIcon />
+                  </ButtonLink>
+                ) : (
+                  <ContentNeeded>
+                    Link to the “First-Time Camping Checklist” social post
+                  </ContentNeeded>
+                )}
+              </div>
             </div>
           </div>
         </div>
