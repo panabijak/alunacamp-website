@@ -7,29 +7,18 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { ContentNeeded } from "@/components/ui/content-needed";
 import { facilitiesListComplete } from "@/content/facilities";
 
-/**
- * The detail strip: four square photographs of time spent at Aluna. The
- * gallery wall skips any of these, so no photograph shows twice.
- */
-export const experienceStrip = [
-  localImage(
-    "/assets/aluna/gallery/friends-taking-in-the-view.jpg",
-    "Friends sitting together, looking out over the treetops",
-  ),
-  localImage(
-    "/assets/aluna/gallery/open-garden-lawn.jpg",
-    "An open, sunny lawn with young trees and coconut palms at Aluna",
-  ),
-  localImage(
-    "/assets/aluna/gallery/evening-grill-overlook.jpg",
-    "Two people by a charcoal grill on a terrace overlooking the hills at dusk",
-  ),
-  localImage(
-    "/assets/aluna/gallery/night-grounds.jpg",
-    "The campsite lawn and paths softly lit at dusk, with hills behind",
-  ),
-];
+/** Shown here; not in the gallery set, so it never repeats. */
+const experienceImage = localImage(
+  "/assets/aluna/gallery/friends-taking-in-the-view.jpg",
+  "Friends sitting together, looking out over the treetops",
+);
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * Things to do as a numbered index beside one tall photograph, then what's on
+ * site as a ruled sub-block on the same split line.
+ */
 export async function ExperienceSection() {
   const [activities, facilities] = await Promise.all([getActivities(), getFacilities()]);
   if (activities.length === 0 && facilities.length === 0 && !showContentPlaceholders) return null;
@@ -38,66 +27,83 @@ export async function ExperienceSection() {
     <Section id="experience" tone="cream" aria-labelledby="experience-title">
       <div className="container-page">
         <SectionHeading
+          index="03"
+          label="Things to do"
           id="experience-title"
-          title="Things to do"
+          title="Campfires, games and movie nights"
           aside={
-            <p className="text-lead">
-              Campfires, movie nights and games on the lawn, with room for the whole family.
+            <p>
+              Games on the lawn by day, the fire and the projector after dark, with room for the
+              whole family.
             </p>
           }
         />
 
-        {activities.length > 0 ? (
-          <ul className="mt-10 grid gap-x-6 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 sm:[&>li:nth-child(-n+2)]:border-t lg:[&>li:nth-child(-n+3)]:border-t">
-            {activities.map((activity) => (
-              <li key={activity.id} className="border-b border-(--border) py-4 first:border-t">
-                <h3 className="font-sans font-medium">{activity.name}</h3>
-                {activity.description && (
-                  <p className="mt-1 text-charcoal-600">{activity.description}</p>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <ContentNeeded className="mt-8">
-            Confirmed activities at Aluna, added as Activity documents in Sanity
-          </ContentNeeded>
-        )}
+        <div className="mt-14 grid gap-x-6 gap-y-12 md:mt-20 md:grid-cols-12">
+          <div className="relative aspect-4/5 overflow-hidden bg-cream-200 md:col-span-6 lg:col-span-5">
+            <Image
+              src={experienceImage.src}
+              alt={experienceImage.alt}
+              fill
+              placeholder="blur"
+              blurDataURL={experienceImage.blurDataURL}
+              sizes="(min-width: 1440px) 540px, (min-width: 1024px) 38vw, (min-width: 768px) 50vw, 100vw"
+              className="object-cover object-[50%_65%]"
+            />
+          </div>
 
-        <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-4 md:gap-6">
-          {experienceStrip.map((image) => (
-            <li key={image.src} className="relative aspect-square overflow-hidden bg-cream-200">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                placeholder="blur"
-                blurDataURL={image.blurDataURL}
-                sizes="(min-width: 1280px) 290px, (min-width: 768px) 25vw, 50vw"
-                className="object-cover"
-              />
-            </li>
-          ))}
-        </ul>
+          <div className="md:col-span-6 md:col-start-7">
+            {activities.length > 0 ? (
+              <ol className="border-t border-charcoal-900/15">
+                {activities.map((activity, i) => (
+                  <li
+                    key={activity.id}
+                    className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-b border-charcoal-900/15 py-4 lg:grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1.25fr)] lg:items-baseline lg:gap-x-6"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pt-1.5 label text-charcoal-500 tabular-nums lg:pt-0"
+                    >
+                      {pad(i + 1)}
+                    </span>
+                    <h3 className="font-serif text-h4">{activity.name}</h3>
+                    {activity.description && (
+                      <p className="col-start-2 mt-1 text-charcoal-600 lg:col-start-3 lg:mt-0">
+                        {activity.description}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <ContentNeeded>
+                Confirmed activities at Aluna, added as Activity documents in Sanity
+              </ContentNeeded>
+            )}
+          </div>
+        </div>
 
-        <div
+        <section
           id="facilities"
-          className="mt-16 grid scroll-mt-(--header-height) gap-x-6 gap-y-6 md:mt-20 lg:grid-cols-12"
+          aria-labelledby="facilities-title"
+          className="mt-20 grid scroll-mt-(--header-height) gap-x-6 gap-y-6 border-t border-charcoal-900/15 pt-6 md:mt-28 md:grid-cols-12 md:pt-8"
         >
-          <div className="lg:col-span-4">
-            <h3 className="text-h3">On site</h3>
-            <p className="mt-2 max-w-sm text-charcoal-600">
+          <div className="md:col-span-6">
+            <h3 id="facilities-title" className="text-h3">
+              On site
+            </h3>
+            <p className="mt-3 max-w-sm text-charcoal-600">
               What you&apos;ll find when you arrive.
             </p>
           </div>
-          <div className="lg:col-span-8">
+          <div className="md:col-span-6">
             {facilities.length > 0 && (
-              <ul className="grid gap-x-6 sm:grid-cols-2 sm:[&>li:nth-child(-n+2)]:border-t">
+              <ul className="border-t border-charcoal-900/15">
                 {facilities.map((facility) => (
-                  <li key={facility.id} className="border-b border-(--border) py-4 first:border-t">
-                    <h4 className="font-sans font-medium">{facility.name}</h4>
+                  <li key={facility.id} className="border-b border-charcoal-900/15 py-4">
+                    <h4 className="font-serif text-h4">{facility.name}</h4>
                     {facility.description && (
-                      <p className="mt-1 text-charcoal-600">{facility.description}</p>
+                      <p className="mt-1.5 max-w-lg text-charcoal-600">{facility.description}</p>
                     )}
                   </li>
                 ))}
@@ -111,7 +117,7 @@ export async function ExperienceSection() {
               </ContentNeeded>
             )}
           </div>
-        </div>
+        </section>
       </div>
     </Section>
   );

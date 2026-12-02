@@ -3,6 +3,7 @@ import { getAccommodations, getAddOns } from "@/lib/content";
 import { getWhatsAppHref } from "@/lib/cta";
 import { localImage } from "@/lib/images";
 import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { AccommodationCard, UpcomingAccommodationRow } from "@/components/cards/accommodation-card";
 import { AddOnsList } from "@/components/cards/add-ons-panel";
 
@@ -15,10 +16,38 @@ const pitchImage = localImage(
   "Raised tent pitches edged in stone beneath a grove of coconut palms",
 );
 
+/** A ruled sub-block: its name on the left half, its content from the split line. */
+function SubBlock({
+  id,
+  title,
+  note,
+  children,
+}: {
+  id: string;
+  title: string;
+  note: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      aria-labelledby={id}
+      className="grid gap-x-6 gap-y-6 border-t border-charcoal-900/15 pt-6 md:pt-8 lg:grid-cols-12"
+    >
+      <div className="lg:col-span-6">
+        <h3 id={id} className="text-h3">
+          {title}
+        </h3>
+        <div className="mt-3 max-w-sm text-charcoal-600">{note}</div>
+      </div>
+      <div className="lg:col-span-6">{children}</div>
+    </section>
+  );
+}
+
 /**
- * Tents and prices on the one alternate surface band. Two packages sit beside
- * the head cell; add-ons and what's coming follow as ruled rows, each with its
- * label in the same left column.
+ * Tents and prices on the one alternate surface band: the two open packages
+ * side by side on the split line, then add-ons, what's coming and the small
+ * print as ruled sub-blocks.
  */
 export async function StaySection() {
   const [accommodations, addOns] = await Promise.all([getAccommodations(), getAddOns()]);
@@ -32,77 +61,76 @@ export async function StaySection() {
 
   return (
     <Section id="stay" tone="sand" aria-labelledby="stay-title">
-      <div className="container-page grid gap-x-6 gap-y-14 lg:grid-cols-12 lg:gap-y-20">
-        <div className="lg:col-span-4">
-          <h2 id="stay-title" className="text-h2">
-            Tents and prices
-          </h2>
-          <p className="mt-4 max-w-md text-lead text-charcoal-600">
-            Your tent, air mattress and air pillow are provided with every camp package. Prices are
-            per tent, in RM.
-          </p>
-          <p className="mt-4 max-w-md text-charcoal-600">
-            Check-in from {siteConfig.stay.checkIn}, check-out by {siteConfig.stay.checkOut}. Promo
-            prices show the usual price crossed out; please confirm rates and dates when you book.
-          </p>
-          {ownTentHref && (
-            <p className="mt-4 max-w-md text-charcoal-600">
-              Bringing your own tent? That rate isn&apos;t set yet,{" "}
-              <a
-                href={ownTentHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-draw text-charcoal-900"
-              >
-                ask us on WhatsApp
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              .
+      <div className="container-page">
+        <SectionHeading
+          index="02"
+          label="Stay"
+          id="stay-title"
+          title="Tents and prices"
+          aside={
+            <p>
+              Your tent, air mattress and air pillow are provided with every camp package. Prices
+              are per tent, in RM.
             </p>
-          )}
-        </div>
+          }
+        />
 
-        <div className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:col-span-8">
+        <div className="mt-14 grid gap-x-6 gap-y-16 md:mt-20 md:grid-cols-2">
           {open.map((item) => (
             <AccommodationCard key={item.id} item={item} fallbackImage={pitchImage} />
           ))}
         </div>
 
-        {addOns.length > 0 && (
-          <>
-            <div className="lg:col-span-4">
-              <h3 id="add-ons-title" className="text-h3">
-                Add-ons
-              </h3>
-              <p className="mt-2 max-w-sm text-charcoal-600">
-                Extras for your stay. Mention them when you book.
-              </p>
-            </div>
-            <section aria-labelledby="add-ons-title" className="-mt-8 lg:col-span-8 lg:mt-0">
+        <div className="mt-20 space-y-14 md:mt-28 md:space-y-20">
+          {addOns.length > 0 && (
+            <SubBlock
+              id="add-ons-title"
+              title="Add-ons"
+              note="Extras for your stay. Mention them when you book."
+            >
               <AddOnsList addOns={addOns} />
-            </section>
-          </>
-        )}
+            </SubBlock>
+          )}
 
-        {upcoming.length > 0 && (
-          <>
-            <div className="lg:col-span-4">
-              <h3 id="upcoming-title" className="text-h3">
-                Coming soon
-              </h3>
-              <p className="mt-2 max-w-sm text-charcoal-600">
-                More ways to stay at Aluna are being built.
-              </p>
-            </div>
-            <section aria-labelledby="upcoming-title" className="-mt-8 lg:col-span-8 lg:mt-0">
-              <ul className="border-t border-(--border)">
+          {upcoming.length > 0 && (
+            <SubBlock
+              id="upcoming-title"
+              title="Coming soon"
+              note="More ways to stay at Aluna are being built."
+            >
+              <ul className="border-t border-charcoal-900/15">
                 {upcoming.map((item) => (
                   <UpcomingAccommodationRow key={item.id} item={item} />
                 ))}
               </ul>
-            </section>
-          </>
-        )}
+            </SubBlock>
+          )}
+
+          <SubBlock id="good-to-know-title" title="Good to know" note="Before you book.">
+            <div className="max-w-xl space-y-4 text-lead text-charcoal-700">
+              <p>
+                Check-in from {siteConfig.stay.checkIn}, check-out by {siteConfig.stay.checkOut}.
+                Promo prices show the usual price crossed out; please confirm rates and dates when
+                you book.
+              </p>
+              {ownTentHref && (
+                <p>
+                  Bringing your own tent? That rate isn&apos;t set yet,{" "}
+                  <a
+                    href={ownTentHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-draw text-charcoal-900"
+                  >
+                    ask us on WhatsApp
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
+          </SubBlock>
+        </div>
       </div>
     </Section>
   );

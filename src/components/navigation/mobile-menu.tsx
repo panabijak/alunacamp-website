@@ -74,7 +74,7 @@ export function MobileMenu({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="flex items-center justify-between py-4 font-serif text-[1.75rem] leading-tight"
+                    className="flex items-center justify-between py-4 font-serif text-[2.25rem] leading-tight"
                   >
                     {item.label}
                     <ArrowUpRightIcon className="size-5 text-charcoal-500" />

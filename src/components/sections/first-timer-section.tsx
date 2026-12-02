@@ -2,6 +2,7 @@ import { firstTimeChecklist, type ChecklistGroup } from "@/content/first-time-ch
 import { siteConfig } from "@/config/site";
 import { getWhatsAppHref } from "@/lib/cta";
 import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentNeeded } from "@/components/ui/content-needed";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
@@ -14,10 +15,10 @@ function ChecklistGroupBlock({ group }: { group: ChecklistGroup }) {
       aria-labelledby={`${group.id}-title`}
       className="border-t border-cream-50/20 pt-5"
     >
-      <p className="label text-cream-50/65" lang="ms">
+      <p className="label text-cream-50/60" lang="ms">
         {group.titleMalay}
       </p>
-      <h3 id={`${group.id}-title`} className="mt-1.5 font-serif text-xl">
+      <h3 id={`${group.id}-title`} className="mt-2.5 text-h4">
         {group.title}
       </h3>
       <ul className="mt-3">
@@ -47,8 +48,8 @@ function ChecklistGroupBlock({ group }: { group: ChecklistGroup }) {
 }
 
 /**
- * The page's one dark band: Aluna's first-time camping checklist in full,
- * the intro in the first cell of the same grid.
+ * The page's one dark band: Aluna's first-time camping checklist in full, the
+ * groups on a four-column grid with the ways to ask in its last cell.
  */
 export function FirstTimerSection() {
   const checklistPost = siteConfig.social.firstTimeChecklistPost;
@@ -58,36 +59,47 @@ export function FirstTimerSection() {
 
   return (
     <Section id="first-time" tone="forest" aria-labelledby="first-time-title">
-      <div className="container-page grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-12">
-        <div className="sm:col-span-2 lg:col-span-1">
-          <h2 id="first-time-title" className="text-h2">
-            First-time camping checklist
-          </h2>
-          <p className="mt-4 text-cream-50/80">
-            Aluna&apos;s own <span lang="ms">Panduan Newbie</span>. Tick things off as you pack.
-            Booking a camp package? Skip the tent, mattress and pillow: they&apos;re provided.
-          </p>
-          <div className="mt-6 flex flex-col items-start gap-4">
-            {checklistPost ? (
-              <ButtonLink href={checklistPost} variant="link-light">
-                See it on Threads <ArrowUpRightIcon />
-              </ButtonLink>
-            ) : (
-              <ContentNeeded tone="dark">
-                Link to the “First-Time Camping Checklist” social post
-              </ContentNeeded>
-            )}
-            {whatsappHref && (
-              <ButtonLink href={whatsappHref} variant="link-light">
-                Ask us on WhatsApp <ArrowUpRightIcon />
-              </ButtonLink>
-            )}
+      <div className="container-page">
+        <SectionHeading
+          index="05"
+          label="First trip"
+          id="first-time-title"
+          title="First-time camping checklist"
+          tone="dark"
+          aside={
+            <p>
+              Aluna&apos;s own <span lang="ms">Panduan Newbie</span>. Tick things off as you pack.
+              Booking a camp package? Skip the tent, mattress and pillow: they&apos;re provided.
+            </p>
+          }
+        />
+
+        <div className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-4 lg:gap-y-16">
+          {firstTimeChecklist.map((group) => (
+            <ChecklistGroupBlock key={group.id} group={group} />
+          ))}
+
+          <div className="border-t border-cream-50/20 pt-5">
+            <p className="label text-cream-50/60">Still unsure?</p>
+            <h3 className="mt-2.5 text-h4">Ask before you pack</h3>
+            <div className="mt-5 flex flex-col items-start gap-5">
+              {whatsappHref && (
+                <ButtonLink href={whatsappHref} variant="link-light">
+                  Ask us on WhatsApp <ArrowUpRightIcon />
+                </ButtonLink>
+              )}
+              {checklistPost ? (
+                <ButtonLink href={checklistPost} variant="link-light">
+                  See it on Threads <ArrowUpRightIcon />
+                </ButtonLink>
+              ) : (
+                <ContentNeeded tone="dark">
+                  Link to the “First-Time Camping Checklist” social post
+                </ContentNeeded>
+              )}
+            </div>
           </div>
         </div>
-
-        {firstTimeChecklist.map((group) => (
-          <ChecklistGroupBlock key={group.id} group={group} />
-        ))}
       </div>
     </Section>
   );

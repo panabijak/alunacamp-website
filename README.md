@@ -95,48 +95,58 @@ docs/                       content checklist, asset sources
 
 ## Design system
 
-The look follows two Claude Code design skills enabled for this project (see
-"Design skills" below): **Taste Skill**'s rules for a _place_ page (a site
-people visit, like a guesthouse) and **UI UX Pro Max**'s accessibility and
-interaction checks. In short: photographs, type and flat colour carry the
-page; the interface around them is one ground, one ink, hairlines and one
-button style.
+The look is **editorial**: a premium, magazine-like presentation with a clear
+hierarchy, generous space and restrained UI, guided by the owner's reference
+(the "Seasons" corporate website on Behance) as inspiration only, never
+copied. It also follows two Claude Code design skills enabled for this project
+(see "Design skills" below): **Taste Skill**'s rules for a _place_ page and
+**UI UX Pro Max**'s accessibility and interaction checks. In short:
+photographs, type and flat colour carry the page; the interface around them is
+one ground, one ink, hairlines and one button style.
 
 Defined as Tailwind v4 tokens in `src/app/globals.css`:
 
 - **Colour.** The palette comes from Aluna's own social graphics: **cream**
-  ground, a **cream-100** surface for the stay band and the visit panel,
-  **forest** green for the main button and the one dark band (first-timer
-  checklist), **charcoal** ink, and **ember** only for small labels such as
-  "Promo price". Flat colour only: no gradients, grain or glass, except the
+  ground, a **cream-100** surface for the stay band, **forest** green for the
+  main button and the one dark band (first-timer checklist), **charcoal** ink,
+  and **ember** only for small labels such as "Promo price". Hairlines are
+  charcoal at 15%. Flat colour only: no gradients, grain or glass, except the
   homepage header, which sits transparent over the hero photo and turns
   frosted cream once the page scrolls. All text pairs meet WCAG AA contrast.
-- **Type.** **DM Sans** for body and UI (400 and 500), matching Aluna's social
-  graphics. **Fraunces** 400 for headings, carried by size and tight tracking,
-  never bold or two-tone (the hero headline keeps its italic). Scale:
-  `text-hero` (the hero headline), `text-display` (the address moment),
-  `text-h1`, `text-statement`, `text-h2`, `text-h3`, `text-lead`, plus a 13px
-  sentence-case `label` utility. Headings name things ("Tents and prices",
-  "Getting here"); the only all-caps `eyebrow` is the name above the hero
-  headline.
-- **Layout.** `container-page` gives a 16px gutter on phones and a 1200px
-  column on desktop; every block starts on that left line or a 12-column grid
-  line. `section-y` handles vertical rhythm. Each section opens with
-  `SectionHeading`: the h2 on the left, one supporting line on the right.
-  Photographs are **square-cornered**. Only the hero sets words on a photo,
-  over a soft shade at the bottom left.
+- **Type.** **Instrument Serif** (400 and italic) for headings, figures and
+  list names: a refined, high-contrast display face in the spirit of Aluna's
+  logo, carried by size and tight tracking, never bold (the hero keeps its
+  italic "into nature."). **DM Sans** for body and UI (400 and 500), matching
+  Aluna's social graphics. Scale: `text-hero`, `text-display` (the address
+  moment), `text-h1` (the close), `text-h2`, `text-statement`, `text-figure`
+  (large figures), `text-h3`, `text-h4` (list names), `text-lead`. Labels,
+  nav words and buttons are 12–13px **tracked capitals** (`label`), echoing
+  "CAMPSITE" in the logo; the source text stays sentence case.
+- **Layout.** `container-page` gives a 20px gutter on phones and 56px on wide
+  screens (1328px of content at 1440, `--page-max` / `--page-pad`). One
+  12-column grid with **two lines**: the left edge and the split line at
+  column 7. Every section opens with a numbered **label row** on a hairline
+  (`SectionLabel`: index on the left, the section's nav word on the split
+  line), then `SectionHeading`: the large h2 on the left half and one
+  supporting line on the right, level with the heading's foot. Sub-blocks
+  (add-ons, coming soon, on site) repeat that split: name left, ruled rows
+  right. Photographs are **square-cornered** and large: 4:5 portraits beside
+  ruled facts, 5:4 package photos, an editorial photo grid of mixed sizes.
+  Only the hero sets words on a photo, over a soft shade rising from its foot.
 - **Components.** `ButtonLink`/`Button`: a filled main action (`primary`, or
-  `light` on the photo and the dark band), an outlined secondary on the hero
-  photo (`outline-light`), and a text link with an arrow (`link`,
-  `link-light`). The main action always reads "Book your stay" (`BOOK_LABEL`)
-  in the header, hero, close and the phone booking bar.
-- **Motion.** Three layers only: the hero enters once on load
-  (`animate-rise` for the words, `animate-fade` for the photo); the statement section
-  inks in word by word as it scrolls past (`statement-word`, a CSS
-  scroll-driven animation); and the hover/press layer (buttons step up 1px and
-  press down, arrows nudge 3px, links draw their underline via `link-draw` /
-  `link-quiet`, linked photos zoom 1.03 inside their frame). Nothing else moves
-  on scroll. Everything rests under `prefers-reduced-motion`.
+  `light` on the photo), an outlined secondary on the hero photo
+  (`outline-light`), and a text link with an arrow (`link`, `link-light`),
+  all in tracked capitals. The main action always reads "Book your stay"
+  (`BOOK_LABEL`) in the header, hero, close and the phone booking bar.
+- **Motion.** The hero enters once on load (`animate-rise` for the words,
+  `animate-fade` for the photo). Two scroll moments, pure CSS scroll-driven
+  animations: the opening statement inks in word by word (`statement-word`),
+  and the **photo band** between the prices and things to do opens from the
+  page column to full-bleed as it scrolls in (`band-reveal`), the section
+  transition. Then the hover/press layer (buttons step up 1px and press down,
+  arrows nudge 3px, links draw their underline via `link-draw` /
+  `link-quiet`, linked photos zoom 1.03 inside their frame). Nothing else
+  moves on scroll. Everything rests under `prefers-reduced-motion`.
 
 ### Design skills
 

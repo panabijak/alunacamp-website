@@ -1,19 +1,16 @@
 import { formatRM } from "@/lib/format";
 import type { AddOn } from "@/types/content";
 
-/** Priced extras as ruled rows in two even columns: name left, price right. */
+/** Priced extras as one column of ruled rows: name left, price right. */
 export function AddOnsList({ addOns }: { addOns: AddOn[] }) {
   if (addOns.length === 0) return null;
 
   return (
-    <ul className="grid gap-x-6 sm:grid-cols-2 sm:[&>li:nth-child(-n+2)]:border-t">
+    <ul className="border-t border-charcoal-900/15">
       {addOns.map((addOn) => (
-        <li
-          key={addOn.id}
-          className="border-b border-(--border) py-3 first:border-t sm:first:border-t"
-        >
+        <li key={addOn.id} className="border-b border-charcoal-900/15 py-4">
           <div className="flex min-h-6 items-baseline justify-between gap-4">
-            <span className="font-medium">{addOn.name}</span>
+            <span className="font-serif text-h4">{addOn.name}</span>
             <span className="whitespace-nowrap">
               <data value={addOn.price} className="tabular-nums">
                 {formatRM(addOn.price)}

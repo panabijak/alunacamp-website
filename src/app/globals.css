@@ -4,7 +4,9 @@
    Aluna design tokens
    Palette drawn from Aluna's own social identity (cream, forest green and a
    warm ember accent) plus earthy neutrals from the campsite photography.
-   Green is an accent — most surfaces stay cream / sand.
+   Green is an accent — most surfaces stay cream / sand. The type and grid are
+   editorial: a large display serif, tracked capitals for labels, hairlines and
+   a wide 12-column page split at its middle.
    ========================================================================== */
 
 @theme {
@@ -49,34 +51,45 @@
 
   /* --- Typography ---------------------------------------------------------- */
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
-  /* Type scale (390 → 1440). Each level is at least 1.3x the next.
-     Headings are Fraunces 400: size and tight tracking carry them, never bold. */
+  /* Editorial scale (390 → 1440). Instrument Serif is narrow with a small
+     x-height, so display sizes run large; each level is at least 1.3x the next.
+     Headings are 400 only: size and tight tracking carry them, never bold. */
   /* Hero headline set on the photograph. */
-  --text-hero: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
-  --text-hero--line-height: 1;
-  --text-hero--letter-spacing: -0.025em;
-  --text-display: clamp(2.75rem, 1.5rem + 5.4vw, 5.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.03em;
-  --text-h1: clamp(2.125rem, 1.45rem + 2.6vw, 3.625rem);
-  --text-h1--line-height: 1.06;
-  --text-h1--letter-spacing: -0.022em;
-  --text-statement: clamp(1.75rem, 1.15rem + 2.5vw, 3.25rem);
-  --text-statement--line-height: 1.16;
-  --text-statement--letter-spacing: -0.018em;
-  --text-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem);
-  --text-h2--line-height: 1.12;
+  --text-hero: clamp(3.25rem, 1.4rem + 7.6vw, 8.75rem);
+  --text-hero--line-height: 0.94;
+  --text-hero--letter-spacing: -0.02em;
+  /* The address moment in "Getting here". */
+  --text-display: clamp(3rem, 1.3rem + 6.4vw, 7.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.02em;
+  /* The close's headline. */
+  --text-h1: clamp(2.75rem, 1.5rem + 4.4vw, 6rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.018em;
+  --text-h2: clamp(2.5rem, 1.6rem + 3.2vw, 4.75rem);
+  --text-h2--line-height: 1.02;
   --text-h2--letter-spacing: -0.016em;
-  --text-h3: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
-  --text-h3--line-height: 1.25;
+  --text-statement: clamp(1.875rem, 1.25rem + 2.45vw, 3.5rem);
+  --text-statement--line-height: 1.12;
+  --text-statement--letter-spacing: -0.01em;
+  /* Large figures (travel time, price from, check-in). */
+  --text-figure: clamp(2.5rem, 1.9rem + 1.9vw, 3.5rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.015em;
+  --text-h3: clamp(1.75rem, 1.5rem + 0.75vw, 2.25rem);
+  --text-h3--line-height: 1.08;
   --text-h3--letter-spacing: -0.01em;
-  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  /* List names (activities, add-ons) in the display face. */
+  --text-h4: clamp(1.375rem, 1.3rem + 0.3vw, 1.625rem);
+  --text-h4--line-height: 1.15;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.3125rem);
   --text-lead--line-height: 1.5;
-  /* Small group label: 13px, weight 500, sentence case — never all-caps. */
-  --text-label: 0.8125rem;
-  --text-label--line-height: 1.25;
+  /* Index labels, nav words and buttons: small, tracked capitals that echo
+     "CAMPSITE" in Aluna's logo. */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
 
   /* --- Shadow ------------------------------------------------------------
      Square corners throughout (photographs, panels, buttons). The only shadow
@@ -84,9 +97,9 @@
   --shadow-hover: 0 12px 24px -12px rgb(30 29 26 / 0.1);
 
   /* --- Motion -------------------------------------------------------------
-     Three layers only: the hero enters once, one scroll moment in its own
-     section (the statement), and the hover/press layer. Nothing else moves
-     because the page scrolled. */
+     The hero enters once, two scroll moments (the statement inks in, the
+     photo band opens to full width), and the hover/press layer. Nothing else
+     moves because the page scrolled. */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-rise: rise 0.9s var(--ease-out-soft) both;
   --animate-fade: fade 1.2s var(--ease-out-soft) both;
@@ -142,7 +155,17 @@
 
   --header-height: 4rem;
   @media (width >= 64rem) {
-    --header-height: 4.5rem;
+    --header-height: 5rem;
+  }
+
+  /* The page column: container-page and the full-bleed band share these. */
+  --page-max: 90rem;
+  --page-pad: 1.25rem;
+  @media (width >= 48rem) {
+    --page-pad: 2rem;
+  }
+  @media (width >= 80rem) {
+    --page-pad: 3.5rem;
   }
   color-scheme: light;
 }
@@ -206,45 +229,46 @@
    Utilities
    ========================================================================== */
 
+/* One column for every block: a 20px gutter on phones, 56px on wide screens,
+   1328px of content at 1440. Full-bleed photographs open to the same lines
+   (see band-reveal). */
 @utility container-page {
   width: 100%;
-  max-width: 80rem;
+  max-width: var(--page-max);
   margin-inline: auto;
-  padding-inline: 1rem;
-  @media (width >= 48rem) {
-    padding-inline: 2rem;
-  }
-  @media (width >= 80rem) {
-    padding-inline: 2.5rem;
-  }
+  padding-inline: var(--page-pad);
 }
 
+/* Generous, even air between sections; sections are told apart by space,
+   a ground change or the hairline of their label row. */
 @utility section-y {
-  padding-block: 4.5rem;
+  padding-block: 5.5rem;
   @media (width >= 48rem) {
-    padding-block: 6rem;
+    padding-block: 7.5rem;
   }
   @media (width >= 80rem) {
-    padding-block: 7rem;
+    padding-block: 10rem;
   }
 }
 
-/* Small, wide-tracked label above the hero headline. */
+/* The one wide-tracked line above the hero headline: the name. */
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
-  letter-spacing: 0.18em;
-  font-weight: 600;
+  letter-spacing: 0.24em;
+  font-weight: 500;
   text-transform: uppercase;
 }
 
-/* 13px group label, sentence case. */
+/* 12px tracked capitals: section index rows, list indexes, field labels. */
 @utility label {
   font-family: var(--font-sans);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
+  letter-spacing: 0.16em;
   font-weight: 500;
+  text-transform: uppercase;
 }
 
 /* Lock page scroll while a modal dialog (menu, lightbox) is open. */
@@ -312,7 +336,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   The one scroll moment: the statement lights up word by word as its section
+   The statement moment: the opening statement lights up word by word as it
    crosses the screen, scrubbed to the scrollbar. Unlit words still pass 4.5:1,
    so the text reads at every step; without support or under reduced motion
    it simply rests fully inked.
@@ -322,8 +346,8 @@
     @supports (animation-timeline: view()) {
       animation: word-light linear both;
       animation-timeline: --statement;
-      animation-range: cover calc(18% + var(--i) * var(--step)) cover
-        calc(24% + var(--i) * var(--step));
+      animation-range: cover calc(22% + var(--i) * var(--step)) cover
+        calc(28% + var(--i) * var(--step));
     }
   }
 }
@@ -334,6 +358,47 @@
   }
   to {
     color: var(--color-charcoal-900);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The section transition: a photograph between two sections opens from the
+   page column to the full width of the screen as it scrolls into view, the
+   picture settling from a slight zoom at the same time. Scrubbed to the
+   scrollbar, CSS only. Without support or under reduced motion it simply
+   rests full-bleed.
+   -------------------------------------------------------------------------- */
+@utility band-reveal {
+  --band-inset: max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: band-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+      & img {
+        animation: band-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 55%;
+      }
+    }
+  }
+}
+
+@keyframes band-open {
+  from {
+    clip-path: inset(0 var(--band-inset));
+  }
+  to {
+    clip-path: inset(0 0);
+  }
+}
+
+@keyframes band-settle {
+  from {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
   }
 }
 
