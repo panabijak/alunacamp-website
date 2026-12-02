@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Sanity Studio is a separate app with its own dependencies.
     "studio/**",
+    // Vendored Claude Code skills (third-party scripts).
+    ".claude/**",
   ]),
 ]);
 

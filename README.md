@@ -140,15 +140,21 @@ Defined as Tailwind v4 tokens in `src/app/globals.css`:
 
 ### Design skills
 
-`.claude/settings.json` enables these Claude Code plugins for anyone working
-on the project, alongside Google Chrome's Modern Web Guidance:
+Two Claude Code skills live in `.claude/skills/`, so they load in every
+session on this project, local or cloud (see `.claude/skills/README.md`):
 
-- **UI UX Pro Max** (`nextlevelbuilder/ui-ux-pro-max-skill`): searchable UI/UX
-  guidance: styles, palettes, type pairings, UX and accessibility rules.
-- **Taste Skill** (`Leonxlnx/taste-skill`): rules for company websites that
-  don't look templated, plus browser-based checks. Its demo-only rules (such
-  as hiding phone numbers and using `.example` contacts) don't apply here,
-  because Aluna's contact details are real and confirmed.
+- **UI UX Pro Max** (`ui-ux-pro-max`, from `nextlevelbuilder/ui-ux-pro-max-skill`):
+  searchable UI/UX guidance: styles, palettes, type pairings, UX and
+  accessibility rules. Its search tool needs Python 3.
+- **Taste Skill** (`design-taste-frontend`, from `Leonxlnx/taste-skill`): rules
+  for company websites that don't look templated. The copy here leaves out the
+  upstream asset kit and browser scripts. Its demo-only rules (such as hiding
+  phone numbers and using `.example` contacts) don't apply, because Aluna's
+  contact details are real and confirmed.
+
+Claude picks them up when a request fits, or call them directly with
+`/ui-ux-pro-max` and `/design-taste-frontend`. Google Chrome's Modern Web
+Guidance stays enabled as a plugin in `.claude/settings.json`.
 
 ## Content accuracy
 
