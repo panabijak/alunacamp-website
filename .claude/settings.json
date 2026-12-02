@@ -9,5 +9,10 @@
   },
   "enabledPlugins": {
     "modern-web-guidance@googlechrome": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npx -y modern-web-guidance@latest:*)"
+    ]
   }
 }
