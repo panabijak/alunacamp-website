@@ -17,7 +17,7 @@ export function SiteHeader({ variant = "solid" }: { variant?: "overlay" | "solid
     <HeaderFrame variant={variant}>
       <div className="container-page flex h-full items-center justify-between gap-6">
         <Link href="/" className="shrink-0" aria-label={`${siteConfig.name}, home`}>
-          <Wordmark />
+          <Wordmark className="sm:h-11" />
         </Link>
 
         <MainNav items={mainNav} />

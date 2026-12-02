@@ -4,6 +4,7 @@ import { mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { getDirectionsHref, getWhatsAppHref } from "@/lib/cta";
 import { ContentNeeded } from "@/components/ui/content-needed";
+import { Wordmark } from "@/components/ui/wordmark";
 
 /** Cached so the prerendered shell can include the year without request-time IO. */
 async function CurrentYear() {
@@ -16,7 +17,7 @@ const linkClass = "link-quiet text-charcoal-700 transition-colors hover:text-cha
 
 /**
  * Footer on the page ground: the address set large and linked to the map,
- * the pages and contacts, then the name set wide across the column.
+ * the pages and contacts, then Aluna's logo set large across the column.
  */
 export function SiteFooter() {
   const { location, contact, social, travel } = siteConfig;
@@ -117,12 +118,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p
-          aria-hidden="true"
-          className="mt-16 font-serif text-[min(12vw,10.5rem)] leading-[0.8] font-light tracking-[0.3em] uppercase select-none [font-variation-settings:'opsz'_144] md:mt-24"
-        >
-          Aluna
-        </p>
+        {/* Decorative: the name is already in the copyright line below. */}
+        <div aria-hidden="true" className="mt-16 md:mt-24">
+          <Wordmark className="h-[min(28vw,14rem)]" />
+        </div>
 
         <div className="mt-8 flex flex-col gap-2 border-t border-(--border) pt-6 text-sm text-charcoal-600 sm:flex-row sm:justify-between">
           <p>

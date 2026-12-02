@@ -35,7 +35,6 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 - [ ] Phone and email, if Aluna wants them shown in addition to WhatsApp
 - [ ] Facebook URL, if used
 - [ ] Arrival directions or landmarks for the final stretch (optional)
-- [ ] Official logo file (SVG preferred). The site currently uses a text wordmark.
 - [ ] Privacy policy wording, or approval of a draft, before the Privacy Policy page is built
 - [ ] FAQ questions and answers, which enable the FAQ page and nav item
 
@@ -73,5 +72,8 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   and the [first-time checklist post](https://www.threads.com/@alunacampsite/post/DgHIWuiEyqs)
 - Permission to show the people in the gallery photos (`friends-taking-in-the-view`, `evening-grill-overlook`)
 - Aluna's own tagline _"A little closer to nature."_ (from its launch posts)
+- **Official logo** (from Aluna's "LOGO" Drive folder), vectorised from the Canva PDF as
+  `public/assets/aluna/brand/aluna-logo.svg`. Used in the header, mobile menu and footer, recoloured
+  to suit each surface. The faint drop shadow in the Canva export is left out on the web.
 - First-time camping checklist (from Aluna's social carousel)
 - Photography from the official asset library (see `docs/asset-sources.md`)
