@@ -53,6 +53,10 @@
 
   /* Type scale (390 → 1440). Each level is at least 1.3x the next.
      Headings are Fraunces 400: size and tight tracking carry them, never bold. */
+  /* Hero headline set on the photograph. */
+  --text-hero: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.025em;
   --text-display: clamp(2.75rem, 1.5rem + 5.4vw, 5.5rem);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.03em;
@@ -84,37 +88,18 @@
      section (the statement), and the hover/press layer. Nothing else moves
      because the page scrolled. */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-rise: rise 0.7s var(--ease-out-soft) both;
-  --animate-fade-up: fade-up 0.52s var(--ease-out-soft) both;
-  --animate-settle: settle 1.1s var(--ease-out-soft) both;
+  --animate-rise: rise 0.9s var(--ease-out-soft) both;
+  --animate-fade: fade 1.2s var(--ease-out-soft) both;
   /* Quick fade for dialogs and image swaps — UI should never feel sluggish. */
   --animate-fade-quick: fade 0.25s var(--ease-out-soft) both;
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(0.6em);
+      transform: translateY(18px);
     }
     to {
       opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes settle {
-    from {
-      transform: scale(1.05);
-    }
-    to {
       transform: none;
     }
   }
@@ -242,6 +227,16 @@
   @media (width >= 80rem) {
     padding-block: 7rem;
   }
+}
+
+/* Small, wide-tracked label above the hero headline. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 /* 13px group label, sentence case. */

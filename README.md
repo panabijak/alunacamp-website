@@ -112,21 +112,25 @@ Defined as Tailwind v4 tokens in `src/app/globals.css`:
   meet WCAG AA contrast.
 - **Type.** **DM Sans** for body and UI (400 and 500), matching Aluna's social
   graphics. **Fraunces** 400 for headings, carried by size and tight tracking,
-  never bold or two-tone. Scale: `text-display` (the address moment),
+  never bold or two-tone (the hero headline keeps its italic). Scale:
+  `text-hero` (the hero headline), `text-display` (the address moment),
   `text-h1`, `text-statement`, `text-h2`, `text-h3`, `text-lead`, plus a 13px
   sentence-case `label` utility. Headings name things ("Tents and prices",
-  "Getting here"); there are no all-caps eyebrows.
+  "Getting here"); the only all-caps `eyebrow` is the name above the hero
+  headline.
 - **Layout.** `container-page` gives a 16px gutter on phones and a 1200px
   column on desktop; every block starts on that left line or a 12-column grid
   line. `section-y` handles vertical rhythm. Each section opens with
   `SectionHeading`: the h2 on the left, one supporting line on the right.
-  Photographs are **square-cornered** with nothing written on them.
+  Photographs are **square-cornered**. Only the hero sets words on a photo,
+  over a soft shade at the bottom left.
 - **Components.** `ButtonLink`/`Button`: a filled main action (`primary`, or
-  `light` on the dark band) and a text link with an arrow (`link`,
+  `light` on the photo and the dark band), an outlined secondary on the hero
+  photo (`outline-light`), and a text link with an arrow (`link`,
   `link-light`). The main action always reads "Book your stay" (`BOOK_LABEL`)
   in the header, hero, close and the phone booking bar.
 - **Motion.** Three layers only: the hero enters once on load
-  (`animate-rise`, `animate-fade-up`, `animate-settle`); the statement section
+  (`animate-rise` for the words, `animate-fade` for the photo); the statement section
   inks in word by word as it scrolls past (`statement-word`, a CSS
   scroll-driven animation); and the hover/press layer (buttons step up 1px and
   press down, arrows nudge 3px, links draw their underline via `link-draw` /

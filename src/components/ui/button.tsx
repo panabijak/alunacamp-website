@@ -32,6 +32,12 @@ export const buttonVariants = cva(
           "pointer-fine:hover:-translate-y-px pointer-fine:hover:bg-cream-200 pointer-fine:hover:duration-150",
           "active:translate-y-px active:scale-[0.985] active:duration-[90ms]",
         ],
+        /** Secondary action on the hero photograph. */
+        "outline-light": [
+          "border border-cream-50/60 text-cream-50 focus-visible:outline-cream-50",
+          "pointer-fine:hover:-translate-y-px pointer-fine:hover:border-cream-50 pointer-fine:hover:bg-cream-50/10 pointer-fine:hover:duration-150",
+          "active:translate-y-px active:scale-[0.985] active:duration-[90ms]",
+        ],
         /** Secondary action: a text link with an arrow, on light grounds. */
         link: [
           "relative h-auto! link-draw px-0! text-charcoal-900 focus-visible:outline-forest-600",
