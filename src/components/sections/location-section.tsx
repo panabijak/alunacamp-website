@@ -22,20 +22,38 @@ export function LocationSection() {
     },
     {
       term: "Getting here",
-      value: <ContentNeeded>Driving time from Kuala Lumpur & arrival directions</ContentNeeded>,
+      value: (
+        <span>
+          {siteConfig.travel.fromKualaLumpur.replace(/^a/, "A")} by car from Kuala Lumpur, depending
+          on traffic.
+        </span>
+      ),
     },
     {
       term: "Check-in & check-out",
-      value: <ContentNeeded>Check-in and check-out times</ContentNeeded>,
+      value: (
+        <span>
+          <span className="whitespace-nowrap">Check-in {siteConfig.stay.checkIn}</span> ·{" "}
+          <span className="whitespace-nowrap">Check-out {siteConfig.stay.checkOut}</span>
+        </span>
+      ),
     },
     {
       term: "Contact",
-      value:
-        whatsappHref || contact.phone ? (
-          <span>{contact.phone ?? "Message us on WhatsApp"}</span>
-        ) : (
-          <ContentNeeded>WhatsApp number</ContentNeeded>
-        ),
+      value: whatsappHref ? (
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-charcoal-900/25 underline-offset-4 hover:decoration-charcoal-900"
+        >
+          WhatsApp {contact.whatsappDisplay}
+        </a>
+      ) : contact.phone ? (
+        <span>{contact.phone}</span>
+      ) : (
+        <ContentNeeded>WhatsApp number</ContentNeeded>
+      ),
     },
   ];
 

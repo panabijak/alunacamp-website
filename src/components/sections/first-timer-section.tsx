@@ -4,7 +4,7 @@ import { getWhatsAppHref } from "@/lib/cta";
 import { Section } from "@/components/layout/section";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentNeeded } from "@/components/ui/content-needed";
-import { ArrowUpRightIcon, InstagramIcon } from "@/components/ui/icons";
+import { ArrowUpRightIcon } from "@/components/ui/icons";
 
 const VISIBLE_GROUPS = 4;
 
@@ -76,8 +76,7 @@ export function FirstTimerSection() {
             <div className="mt-8 flex flex-col items-start gap-3">
               {checklistPost ? (
                 <ButtonLink href={checklistPost} variant="ember">
-                  <InstagramIcon />
-                  Save the checklist post
+                  See the checklist on Threads <ArrowUpRightIcon />
                 </ButtonLink>
               ) : (
                 <ContentNeeded tone="dark">

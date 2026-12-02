@@ -1,7 +1,9 @@
+import { siteConfig } from "@/config/site";
+
 /**
  * Homepage copy that isn't managed in the CMS yet. Every claim here is
- * supported by Aluna's own photography or social content; anything that
- * still needs confirming is flagged with `contentNeeded`.
+ * supported by Aluna's own photography, social content or details confirmed
+ * by the owner; anything still unconfirmed is flagged with `contentNeeded`.
  */
 export type ValueProp = {
   title: string;
@@ -16,8 +18,9 @@ export const valueProps: ValueProp[] = [
     body: "Camp beneath coconut palms, with open lawns around you and forested hills on the horizon.",
   },
   {
-    title: "Room to slow down",
-    body: "Shaded walkways, wide grass and big skies. Space for the whole family to unwind at their own pace.",
+    title: "Fun for the whole family",
+    body: "Campfires, movie nights, ping pong, frisbee on the lawn and bubbles for the little ones.",
+    link: { label: "See what to do", href: "#experience" },
   },
   {
     title: "Friendly for first-timers",
@@ -25,8 +28,7 @@ export const valueProps: ValueProp[] = [
     link: { label: "See the checklist", href: "#first-time" },
   },
   {
-    title: "A countryside escape",
-    body: "Set in Lenggeng, Negeri Sembilan, for a weekend that feels far from the city.",
-    contentNeeded: "Confirmed driving time from Kuala Lumpur",
+    title: "Close to KL, far from the city",
+    body: `Lenggeng, Negeri Sembilan is ${siteConfig.travel.fromKualaLumpur} by car from Kuala Lumpur, depending on traffic.`,
   },
 ];

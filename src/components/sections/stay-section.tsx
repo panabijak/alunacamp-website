@@ -1,17 +1,26 @@
-import { getAccommodations } from "@/lib/content";
+import Image from "next/image";
+import { siteConfig } from "@/config/site";
+import { getAccommodations, getAddOns } from "@/lib/content";
+import { localImage } from "@/lib/images";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import {
-  FeaturedAccommodationCard,
+  AccommodationCard,
   UpcomingAccommodationCard,
 } from "@/components/cards/accommodation-card";
+import { AddOnsPanel } from "@/components/cards/add-ons-panel";
+
+const image = localImage(
+  "/assets/aluna/campsite/bell-tent-coconut-grove.jpg",
+  "A canvas bell tent on a pitch beneath coconut palms at Aluna Campsite",
+);
 
 /**
  * Accommodation types come from the CMS (or local fallback). Open types get a
- * full feature card; everything else is listed as "coming soon".
+ * priced card with a booking button; the rest are listed as "coming soon".
  */
 export async function StaySection() {
-  const accommodations = await getAccommodations();
+  const [accommodations, addOns] = await Promise.all([getAccommodations(), getAddOns()]);
   if (accommodations.length === 0) return null;
 
   const open = accommodations.filter((a) => a.status === "open");
@@ -20,32 +29,66 @@ export async function StaySection() {
   return (
     <Section id="stay" tone="sand" aria-labelledby="stay-title">
       <div className="container-page">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading
-            id="stay-title"
-            eyebrow="Stay at Aluna"
-            title={
-              <>
-                Pitch up beneath <em className="font-light">the palms.</em>
-              </>
-            }
-            intro="Tent camping is open now. More ways to stay are taking shape."
-          />
-        </div>
+        <SectionHeading
+          id="stay-title"
+          eyebrow="Stay at Aluna"
+          title={
+            <>
+              Pitch up beneath <em className="font-light">the palms.</em>
+            </>
+          }
+          intro="Camp the simple way, go Luxe, or stay in the clubhouse. Cabins and caravans are on the way."
+        />
 
-        <div className="mt-12 space-y-6 md:mt-16">
-          {open.map((item) => (
-            <FeaturedAccommodationCard key={item.id} item={item} />
-          ))}
-
-          {upcoming.length > 0 && (
-            <div className="grid gap-6 md:grid-cols-2">
-              {upcoming.map((item) => (
-                <UpcomingAccommodationCard key={item.id} item={item} />
-              ))}
+        <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
+              <div className="relative aspect-3/2 reveal-image overflow-hidden rounded-2xl shadow-lift lg:aspect-4/5">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  placeholder="blur"
+                  blurDataURL={image.blurDataURL}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover object-[30%_50%]"
+                />
+              </div>
+              <dl className="mt-4 grid reveal grid-cols-2 divide-x divide-(--border) rounded-xl bg-cream-50/80 py-4 ring-1 ring-(--border)">
+                <div className="px-5">
+                  <dt className="text-sm text-charcoal-500">Check-in</dt>
+                  <dd className="mt-0.5 font-serif text-xl">{siteConfig.stay.checkIn}</dd>
+                </div>
+                <div className="px-5">
+                  <dt className="text-sm text-charcoal-500">Check-out</dt>
+                  <dd className="mt-0.5 font-serif text-xl">{siteConfig.stay.checkOut}</dd>
+                </div>
+              </dl>
             </div>
-          )}
+          </div>
+
+          <div className="space-y-5 lg:col-span-7">
+            {open.map((item) => (
+              <AccommodationCard key={item.id} item={item} />
+            ))}
+            <p className="reveal px-1 text-sm text-charcoal-600">
+              Prices in RM. Promo prices are shown with the usual price crossed out. Please confirm
+              rates and availability with us when you book.
+            </p>
+          </div>
         </div>
+
+        <div className="mt-10 md:mt-14">
+          <AddOnsPanel addOns={addOns} />
+        </div>
+
+        {upcoming.length > 0 && (
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {upcoming.map((item) => (
+              <UpcomingAccommodationCard key={item.id} item={item} />
+            ))}
+          </div>
+        )}
       </div>
     </Section>
   );

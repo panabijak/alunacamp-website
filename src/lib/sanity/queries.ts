@@ -21,8 +21,18 @@ export const accommodationsQuery = `*[_type == "accommodation" && defined(slug.c
   "coverImage": coverImage${image},
   "gallery": gallery[]${image},
   features,
-  price,
+  pricing[]{ label, price, originalPrice },
+  priceNote,
   bookingCta,
+  "displayOrder": coalesce(displayOrder, 0)
+}`;
+
+export const addOnsQuery = `*[_type == "addOn"] | order(displayOrder asc) {
+  "id": _id,
+  name,
+  price,
+  unit,
+  note,
   "displayOrder": coalesce(displayOrder, 0)
 }`;
 

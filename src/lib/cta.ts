@@ -14,16 +14,23 @@ export function getDirectionsHref() {
   return siteConfig.maps.url;
 }
 
+/** Pre-filled WhatsApp booking message, so guests send everything Aluna needs in one go. */
+function bookingMessage(packageName?: string) {
+  return [
+    `Hi Aluna! I'd like to book ${packageName ? `${packageName} at ` : "a stay at "}Aluna Campsite.`,
+    "",
+    "Date:",
+    "Number of guests:",
+  ].join("\n");
+}
+
 /**
  * "Book Your Stay": external booking system → WhatsApp → the visit/contact
  * section on the homepage. Swap the order here when booking goes live.
+ * Pass a package name to pre-fill it in the WhatsApp message.
  */
-export function getBookingHref() {
-  return (
-    siteConfig.booking.url ??
-    getWhatsAppHref("Hi Aluna! I'd like to book a camping stay.") ??
-    "/#visit"
-  );
+export function getBookingHref(packageName?: string) {
+  return siteConfig.booking.url ?? getWhatsAppHref(bookingMessage(packageName)) ?? "/#visit";
 }
 
 export function isExternalHref(href: string) {

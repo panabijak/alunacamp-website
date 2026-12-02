@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { getBookingHref } from "@/lib/cta";
+import { formatRM } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { Accommodation, AccommodationStatus } from "@/types/content";
+import type { Accommodation, AccommodationStatus, PriceOption } from "@/types/content";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentNeeded } from "@/components/ui/content-needed";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowUpRightIcon } from "@/components/ui/icons";
 
 const statusLabel: Record<AccommodationStatus, string> = {
   open: "Open now",
@@ -40,66 +41,110 @@ export function StatusBadge({
   );
 }
 
-/** Large card for a bookable accommodation type (status: open). */
-export function FeaturedAccommodationCard({ item }: { item: Accommodation }) {
-  const bookingHref = item.bookingCta?.href ?? getBookingHref();
+/** "RM119" with the usual price crossed out, announced clearly to screen readers. */
+function Price({ option, size = "md" }: { option: PriceOption; size?: "md" | "lg" }) {
   return (
-    <article className="grid reveal overflow-hidden rounded-2xl bg-white/60 shadow-soft ring-1 ring-(--border) md:grid-cols-12">
-      <div className="relative aspect-4/3 md:col-span-7 md:aspect-auto md:min-h-[30rem]">
-        {item.coverImage ? (
+    <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
+      {option.originalPrice !== undefined && (
+        <>
+          <span className="sr-only">Usual price</span>
+          <s className="text-sm text-charcoal-500">{formatRM(option.originalPrice)}</s>
+          <span className="sr-only">, promo price</span>
+        </>
+      )}
+      <span className={cn("font-serif", size === "lg" ? "text-3xl" : "text-xl")}>
+        {formatRM(option.price)}
+      </span>
+    </span>
+  );
+}
+
+/** Card for a bookable accommodation type, with its prices and booking button. */
+export function AccommodationCard({ item }: { item: Accommodation }) {
+  const pricing = item.pricing ?? [];
+  const lowest = pricing.length
+    ? pricing.reduce((min, p) => (p.price < min.price ? p : min), pricing[0])
+    : undefined;
+  const onPromo = pricing.some((p) => p.originalPrice !== undefined);
+  const bookingHref = item.bookingCta?.href ?? getBookingHref(item.name);
+
+  return (
+    <article className="reveal overflow-hidden rounded-2xl bg-cream-50/80 shadow-soft ring-1 ring-(--border)">
+      {item.coverImage && (
+        <div className="relative aspect-[16/7]">
           <Image
             src={item.coverImage.src}
             alt={item.coverImage.alt}
             fill
             placeholder={item.coverImage.blurDataURL ? "blur" : "empty"}
             blurDataURL={item.coverImage.blurDataURL}
-            sizes="(min-width: 768px) 58vw, 100vw"
+            sizes="(min-width: 1024px) 55vw, 100vw"
             className="object-cover"
           />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-cream-200 p-6">
-            <ContentNeeded>Cover photo for {item.name}</ContentNeeded>
+        </div>
+      )}
+
+      <div className="p-6 sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+          <div className="min-w-0 flex-1 basis-56">
+            {onPromo && (
+              <span className="mb-3 inline-flex rounded-full bg-ember-500/15 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-ember-700">
+                Promo
+              </span>
+            )}
+            <h3 className="text-h3">{item.name}</h3>
+            <p className="mt-2 text-charcoal-600">{item.summary}</p>
           </div>
+
+          {/* Single price: show it big. Several: show "from" the lowest. */}
+          {pricing.length === 1 && lowest && <Price option={lowest} size="lg" />}
+          {pricing.length > 1 && lowest && (
+            <p className="sm:text-right">
+              <span className="block text-xs font-medium tracking-wide text-charcoal-500 uppercase">
+                From
+              </span>
+              <span className="font-serif text-3xl">{formatRM(lowest.price)}</span>
+            </p>
+          )}
+          {pricing.length === 0 && <ContentNeeded>Price</ContentNeeded>}
+        </div>
+
+        {pricing.length > 1 && (
+          <ul className="mt-6 divide-y divide-(--border) border-y border-(--border)">
+            {pricing.map((option) => (
+              <li
+                key={option.label ?? option.price}
+                className="flex items-baseline justify-between gap-4 py-3"
+              >
+                <span className="text-charcoal-700">{option.label}</span>
+                <Price option={option} />
+              </li>
+            ))}
+          </ul>
         )}
-      </div>
 
-      <div className="flex flex-col p-6 sm:p-8 md:col-span-5 lg:p-10">
-        <StatusBadge status={item.status} className="self-start" />
-        <h3 className="mt-5 text-h2">{item.name}</h3>
-        <p className="mt-4 text-lead text-charcoal-600">{item.summary}</p>
+        {item.priceNote && <p className="mt-4 text-sm text-charcoal-600">{item.priceNote}</p>}
 
-        <div className="mt-8 space-y-5 border-t border-(--border) pt-6">
-          <div>
-            <h4 className="eyebrow font-sans text-charcoal-500">What&apos;s included</h4>
-            {item.features && item.features.length > 0 ? (
-              <ul className="mt-3 space-y-2">
-                {item.features.map((feature) => (
-                  <li key={feature} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-ember-600" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <ContentNeeded className="mt-3">Confirmed pitch details & inclusions</ContentNeeded>
-            )}
-          </div>
-          <div>
-            <h4 className="eyebrow font-sans text-charcoal-500">Rates</h4>
-            {item.price ? (
-              <p className="mt-2 font-serif text-xl">{item.price}</p>
-            ) : (
-              <ContentNeeded className="mt-3">Price per night / per pitch</ContentNeeded>
-            )}
-          </div>
+        <div className="mt-6">
+          <h4 className="eyebrow font-sans text-charcoal-500">What&apos;s included</h4>
+          {item.features && item.features.length > 0 ? (
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {item.features.map((feature) => (
+                <li key={feature} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-ember-600" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ContentNeeded className="mt-3">What {item.name} includes</ContentNeeded>
+          )}
         </div>
 
-        <div className="mt-auto pt-8">
-          <ButtonLink href={bookingHref} size="lg">
-            {item.bookingCta?.label ?? "Book Your Stay"}
-            <ArrowRightIcon />
-          </ButtonLink>
-        </div>
+        <ButtonLink href={bookingHref} className="mt-7">
+          {item.bookingCta?.label ?? `Book ${item.name}`}
+          <ArrowUpRightIcon />
+        </ButtonLink>
       </div>
     </article>
   );

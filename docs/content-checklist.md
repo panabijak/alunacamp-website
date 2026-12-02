@@ -1,57 +1,70 @@
 # Content checklist: what Aluna needs to supply
 
 The site never invents business details. Anything not yet confirmed shows a
-**[CONTENT NEEDED]** marker on the page. Search the code for `ContentNeeded` or
-`null as string | null` to find each one.
+**[CONTENT NEEDED]** marker on the page. Search the code for `ContentNeeded` to
+find each one.
 
 Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
-`src/config/site.ts`, and its marker disappears.
+`src/config/site.ts` / `src/content/`, and its marker disappears.
 
-## Contact & booking (highest priority, since these drive conversions)
+## Still needed
 
-- [ ] **WhatsApp number** (international format, e.g. `60123456789`) → `siteConfig.contact.whatsappNumber`.
-      Turns on every "WhatsApp Aluna" button. "Book Your Stay" then opens WhatsApp with a ready-made message.
-- [ ] **Booking link**, if Aluna uses a booking system → `siteConfig.booking.url`
-- [ ] Phone number and/or email (optional)
-- [ ] **Check-in and check-out times**
+### Stay
 
-## Stay
+- [ ] **What each option includes.** This is shown as "What's included" on each card:
+  - Basic Camp: e.g. pitch only? Bring your own tent? How many people?
+  - Luxe Camp: e.g. is a tent provided and set up? Which tent (is it the bell tent in the photos)? Bedding?
+  - Clubhouse: room size and beds, and what makes the end room different
+- [ ] **What each price covers.** Per night? Per tent or per room? Basic Camp currently shows
+      "RM69" with no unit.
+- [ ] **Luxe Camp 2 pax: what does "(Head)" mean?** It is currently shown as RM119 (usual RM149), the same way as the 4 and 6 pax prices.
+- [ ] Is breakfast (RM10 per person) only for Luxe Camp, or available to everyone? It is currently shown on the Luxe Camp card.
+- [ ] When the promo ends, or keep showing the usual prices crossed out?
+- [ ] Clubhouse photos: which photos in the Drive show the clubhouse?
+- [ ] Cabin and caravan: still "coming soon"? Add names, details and photos when ready to announce.
 
-- [ ] **Campsite price** (per pitch / per night / per person, written as it should appear)
-- [ ] **What's included** with a pitch (e.g. pitch size, power, parking, number of people). Only what's true.
-- [ ] Cabin and caravan: names, descriptions, photos and opening timeline, when ready to announce
+### Facilities
 
-## Facilities & activities
+- [ ] **Confirmed facilities list** (name + one-line description each), e.g. toilets, showers,
+      parking, electricity, prayer space, Wi-Fi: only what's true.
 
-- [ ] **Confirmed facilities list** (name + one-line description each)
-- [ ] **Confirmed activities** (name + one-line description, photo if available)
+### Activities
 
-## Location
+- [ ] **Darts.** The note said "rasa ada dekat office" (probably at the office). It is listed on the site for now; confirm or remove it.
 
-- [ ] Confirm the address shown on the site (taken from Aluna's Google Maps listing):
-      _Lot 1100A, Kg Ulu Jelatok, 71750 Lenggeng, Negeri Sembilan_
-- [ ] **Driving time from Kuala Lumpur** and any arrival directions or landmarks
+### Other
 
-## Social
-
-- [ ] Instagram URL
-- [ ] TikTok URL
-- [ ] Facebook URL (if used)
-- [ ] URL of the **"First-Time Camping Checklist"** post, for the "Save the checklist post" button
-
-## Brand & legal
-
+- [ ] Phone and email, if Aluna wants them shown in addition to WhatsApp
+- [ ] Facebook URL, if used
+- [ ] Arrival directions or landmarks for the final stretch (optional)
 - [ ] Official logo file (SVG preferred). The site currently uses a text wordmark.
 - [ ] Privacy policy wording, or approval of a draft, before the Privacy Policy page is built
-- [ ] Permission to show the people visible in the gallery photos
-      (`friends-taking-in-the-view`, `evening-grill-overlook`)
 - [ ] FAQ questions and answers, which enable the FAQ page and nav item
 
-## Already confirmed and used
+## Confirmed and on the site
 
-- Business name, Aluna Campsite, and location in Lenggeng, Negeri Sembilan
-- Official Google Maps location
-- Current offer: tent camping is open; cabin and caravan are coming soon
+- Business name, Aluna Campsite, and the official Google Maps location
+- Address from Aluna's Google Maps listing: _Lot 1100A, Kg Ulu Jelatok, 71750 Lenggeng, Negeri Sembilan_
+- **WhatsApp:** +60 11-3345 8593. Every "Book" button opens WhatsApp with a pre-filled message.
+- **Prices** (promo, with the usual price crossed out):
+  - Basic Camp RM69 (usual RM80)
+  - Luxe Camp: 2 pax RM119 (RM149), 4 pax RM159 (RM199), 6 pax RM249 (RM299); breakfast RM10 per person
+  - Clubhouse: room RM180 (RM220), end room RM200 (RM250)
+- **Add-ons:**
+  - Single mattress RM20
+  - BBQ pit RM35, with tongs and grill mesh; lost items charged separately
+  - Charcoal RM10 per kg
+  - Fire starter RM3 per 5 pcs
+  - Full BBQ set RM45
+  - Birthday setup RM100
+- **Activities:** campfire, movie night (projector), ping pong, frisbee, darts, bowling kampung,
+  mini football, bubbles for kids, healing chairs
+- **Check-in 3:00 pm, check-out 12:00 pm**
+- **Driving time from Kuala Lumpur:** about 1 hr 10 min (measured by Aluna at midday)
+- **Social:** [Instagram](https://www.instagram.com/alunacampsite/),
+  [TikTok](https://www.tiktok.com/@aluna.campsite), [Threads](https://www.threads.com/@alunacampsite),
+  and the [first-time checklist post](https://www.threads.com/@alunacampsite/post/DgHIWuiEyqs)
+- Permission to show the people in the gallery photos (`friends-taking-in-the-view`, `evening-grill-overlook`)
 - Aluna's own tagline _"A little closer to nature."_ (from its launch posts)
 - First-time camping checklist (from Aluna's social carousel)
 - Photography from the official asset library (see `docs/asset-sources.md`)

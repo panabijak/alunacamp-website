@@ -2,12 +2,12 @@ import { siteConfig } from "@/config/site";
 
 /**
  * schema.org Campground (a LocalBusiness subtype) for local SEO.
- * Only confirmed facts are included — add telephone, priceRange, geo,
- * openingHours and amenityFeature once Aluna confirms them.
+ * Only confirmed facts are included — add telephone, geo and
+ * amenityFeature once Aluna confirms them.
  */
 export function campgroundJsonLd() {
-  const { location, maps, social, contact } = siteConfig;
-  const sameAs = [social.instagram, social.tiktok, social.facebook].filter(Boolean);
+  const { location, maps, social, contact, stay } = siteConfig;
+  const sameAs = [social.instagram, social.tiktok, social.threads, social.facebook].filter(Boolean);
 
   return {
     "@context": "https://schema.org",
@@ -26,6 +26,9 @@ export function campgroundJsonLd() {
       addressRegion: location.region,
       addressCountry: location.countryCode,
     },
+    checkinTime: stay.checkInTime,
+    checkoutTime: stay.checkOutTime,
+    currenciesAccepted: "MYR",
     ...(contact.phone ? { telephone: contact.phone } : {}),
     ...(contact.email ? { email: contact.email } : {}),
     ...(sameAs.length ? { sameAs } : {}),

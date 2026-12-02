@@ -44,6 +44,13 @@ export const siteSettings = defineType({
       initialValue: "https://maps.app.goo.gl/65fop6kV58h9Usgt5",
     }),
     defineField({
+      name: "travelTimeFromKL",
+      title: "Driving time from Kuala Lumpur",
+      type: "string",
+      group: "business",
+      initialValue: "about 1 hr 10 min",
+    }),
+    defineField({
       name: "whatsapp",
       title: "WhatsApp number",
       type: "string",
@@ -83,6 +90,7 @@ export const siteSettings = defineType({
       fields: [
         defineField({ name: "instagram", title: "Instagram", type: "url" }),
         defineField({ name: "tiktok", title: "TikTok", type: "url" }),
+        defineField({ name: "threads", title: "Threads", type: "url" }),
         defineField({ name: "facebook", title: "Facebook", type: "url" }),
         defineField({
           name: "firstTimeChecklistPost",

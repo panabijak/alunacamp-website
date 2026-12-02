@@ -13,6 +13,7 @@ const structure = (S: StructureBuilder) =>
         .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
       S.divider(),
       S.documentTypeListItem("accommodation").title("Stay (accommodation)"),
+      S.documentTypeListItem("addOn").title("Add-ons"),
       S.documentTypeListItem("facility").title("Facilities"),
       S.documentTypeListItem("activity").title("Activities"),
       S.documentTypeListItem("galleryImage").title("Gallery"),

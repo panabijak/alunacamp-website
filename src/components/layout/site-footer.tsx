@@ -23,6 +23,7 @@ export function SiteFooter() {
   const socials = [
     { label: "Instagram", href: social.instagram },
     { label: "TikTok", href: social.tiktok },
+    { label: "Threads", href: social.threads },
     { label: "Facebook", href: social.facebook },
   ].filter((s): s is { label: string; href: string } => Boolean(s.href));
 
@@ -83,7 +84,7 @@ export function SiteFooter() {
                     rel="noopener noreferrer"
                     className={linkClass}
                   >
-                    WhatsApp
+                    WhatsApp {contact.whatsappDisplay}
                   </a>
                 </li>
               )}

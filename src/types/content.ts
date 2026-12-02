@@ -15,6 +15,15 @@ export type ImageAsset = {
 
 export type AccommodationStatus = "open" | "coming-soon" | "unavailable";
 
+/** One price line, e.g. "4 pax — RM159 (usual RM199)". Amounts in Malaysian ringgit. */
+export type PriceOption = {
+  /** e.g. "2 pax", "End room". Omit when there is only one option. */
+  label?: string;
+  price: number;
+  /** Usual price, shown crossed out while a promo price applies. */
+  originalPrice?: number;
+};
+
 export type Accommodation = {
   id: string;
   name: string;
@@ -25,9 +34,21 @@ export type Accommodation = {
   coverImage?: ImageAsset;
   gallery?: ImageAsset[];
   features?: string[];
-  /** Free text so pricing can be expressed however the business needs ("From RM…/night"). */
-  price?: string;
+  pricing?: PriceOption[];
+  /** Extra pricing info shown under the prices, e.g. "Breakfast RM10 per person". */
+  priceNote?: string;
   bookingCta?: { label: string; href?: string };
+  displayOrder: number;
+};
+
+/** Optional extra that can be added to a stay (BBQ pit, mattress…). */
+export type AddOn = {
+  id: string;
+  name: string;
+  price: number;
+  /** e.g. "per kg", "per 5 pcs" */
+  unit?: string;
+  note?: string;
   displayOrder: number;
 };
 

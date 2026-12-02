@@ -14,7 +14,7 @@ export const siteConfig = {
   shortName: "Aluna",
   tagline: "Your little escape into nature.",
   description:
-    "Aluna Campsite is a nature campsite in Lenggeng, Negeri Sembilan — tent camping beneath coconut palms with forested hills on the horizon. A calm weekend escape for families, friends and first-time campers.",
+    "Aluna Campsite is a nature campsite in Lenggeng, Negeri Sembilan, about 1 hr 10 min from Kuala Lumpur. Camp beneath coconut palms or stay in the clubhouse, with campfires, movie nights and room for the whole family.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   locale: "en_MY",
 
@@ -46,11 +46,27 @@ export const siteConfig = {
   },
 
   contact: {
-    /** International format without "+" or spaces, e.g. "60123456789". */
-    whatsappNumber: null as string | null,
-    whatsappMessage: "Hi Aluna! I'd like to ask about camping at Aluna Campsite.",
+    /** International format without "+" or spaces. */
+    whatsappNumber: "601133458593" as string | null,
+    /** How the number is shown on the page. */
+    whatsappDisplay: "+60 11-3345 8593",
+    whatsappMessage: "Hi Aluna! I'd like to ask about Aluna Campsite.",
     phone: null as string | null,
     email: null as string | null,
+  },
+
+  /** Confirmed by Aluna. */
+  stay: {
+    checkIn: "3:00 pm",
+    checkOut: "12:00 pm",
+    /** schema.org format */
+    checkInTime: "15:00",
+    checkOutTime: "12:00",
+  },
+
+  /** Measured by Aluna (Google Maps, midday, KL → Aluna). Traffic varies. */
+  travel: {
+    fromKualaLumpur: "about 1 hr 10 min",
   },
 
   booking: {
@@ -59,11 +75,13 @@ export const siteConfig = {
   },
 
   social: {
-    instagram: null as string | null,
-    tiktok: null as string | null,
+    instagram: "https://www.instagram.com/alunacampsite/" as string | null,
+    tiktok: "https://www.tiktok.com/@aluna.campsite" as string | null,
+    threads: "https://www.threads.com/@alunacampsite" as string | null,
     facebook: null as string | null,
-    /** Aluna's "First-Time Camping Checklist" post, once the URL is available. */
-    firstTimeChecklistPost: null as string | null,
+    /** Aluna's "First-Time Camping Checklist" post (resolved from the Threads share link). */
+    firstTimeChecklistPost: "https://www.threads.com/@alunacampsite/post/DgHIWuiEyqs" as
+      string | null,
   },
 } as const;
 

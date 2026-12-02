@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 import { displayOrder, imageWithAlt } from "./fields";
 
 export const accommodation = defineType({
@@ -56,10 +56,50 @@ export const accommodation = defineType({
       of: [{ type: "string" }],
     }),
     defineField({
-      name: "price",
-      title: "Price",
+      name: "pricing",
+      title: "Prices",
+      type: "array",
+      description: "One line per option (e.g. 2 pax, 4 pax). Amounts in RM.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "priceOption",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Option",
+              type: "string",
+              description: "e.g. “4 pax” or “End room”. Leave blank if there is only one price.",
+            }),
+            defineField({
+              name: "price",
+              title: "Price (RM)",
+              type: "number",
+              validation: (rule) => rule.required().min(0),
+            }),
+            defineField({
+              name: "originalPrice",
+              title: "Usual price (RM)",
+              type: "number",
+              description: "Only during a promo — shown crossed out. Clear it when the promo ends.",
+              validation: (rule) => rule.min(0),
+            }),
+          ],
+          preview: {
+            select: { label: "label", price: "price", originalPrice: "originalPrice" },
+            prepare: ({ label, price, originalPrice }) => ({
+              title: `${label ? `${label}: ` : ""}RM${price ?? "?"}`,
+              subtitle: originalPrice ? `Usual RM${originalPrice}` : undefined,
+            }),
+          },
+        }),
+      ],
+    }),
+    defineField({
+      name: "priceNote",
+      title: "Price note",
       type: "string",
-      description: "Shown as written, e.g. “From RM50 per pitch / night”.",
+      description: "e.g. “Breakfast: RM10 per person”.",
     }),
     defineField({
       name: "bookingCta",

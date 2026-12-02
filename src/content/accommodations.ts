@@ -1,28 +1,50 @@
-import { localImage } from "@/lib/images";
 import type { Accommodation } from "@/types/content";
 
 /**
- * Fallback accommodation content, used until Sanity is connected.
- * In production, accommodation types are managed in Sanity (Accommodation
- * documents) — new types appear on the site without code changes.
+ * Fallback accommodation content (used until Sanity is connected), with
+ * prices confirmed by Aluna. Promo prices are shown with the usual price
+ * crossed out; remove `originalPrice` when a promo ends.
+ *
+ * `features` stays empty until Aluna confirms what each option includes.
  */
 export const accommodations: Accommodation[] = [
   {
-    id: "campsite",
-    name: "Campsite",
-    slug: "campsite",
-    summary:
-      "Tent camping beneath the coconut palms, with open lawns around you and forested hills on the horizon.",
+    id: "basic-camp",
+    name: "Basic Camp",
+    slug: "basic-camp",
+    summary: "Camping the simple way, beneath the coconut palms.",
     status: "open",
-    coverImage: localImage(
-      "/assets/aluna/campsite/bell-tent-coconut-grove.jpg",
-      "A canvas bell tent on a pitch beneath coconut palms at Aluna Campsite",
-    ),
-    // Features and price are left empty on purpose: add the confirmed details in Sanity.
+    pricing: [{ price: 69, originalPrice: 80 }],
     features: [],
-    price: undefined,
-    bookingCta: { label: "Book a pitch" },
     displayOrder: 1,
+  },
+  {
+    id: "luxe-camp",
+    name: "Luxe Camp",
+    slug: "luxe-camp",
+    summary: "A more comfortable camping stay, for groups of 2, 4 or 6.",
+    status: "open",
+    pricing: [
+      { label: "2 pax", price: 119, originalPrice: 149 },
+      { label: "4 pax", price: 159, originalPrice: 199 },
+      { label: "6 pax", price: 249, originalPrice: 299 },
+    ],
+    priceNote: "Breakfast: RM10 per person",
+    features: [],
+    displayOrder: 2,
+  },
+  {
+    id: "clubhouse",
+    name: "Clubhouse",
+    slug: "clubhouse",
+    summary: "Stay in a clubhouse room, including the end room.",
+    status: "open",
+    pricing: [
+      { label: "Room", price: 180, originalPrice: 220 },
+      { label: "End room", price: 200, originalPrice: 250 },
+    ],
+    features: [],
+    displayOrder: 3,
   },
   {
     id: "cabin",
@@ -30,7 +52,7 @@ export const accommodations: Accommodation[] = [
     slug: "cabin",
     summary: "A new way to stay at Aluna is taking shape. Details coming soon.",
     status: "coming-soon",
-    displayOrder: 2,
+    displayOrder: 4,
   },
   {
     id: "caravan",
@@ -38,6 +60,6 @@ export const accommodations: Accommodation[] = [
     slug: "caravan",
     summary: "Another way to stay at Aluna is on the way. Details coming soon.",
     status: "coming-soon",
-    displayOrder: 3,
+    displayOrder: 5,
   },
 ];

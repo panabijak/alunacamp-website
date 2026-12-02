@@ -155,8 +155,9 @@ content in `src/content/`. Queries are cached with `"use cache"` and tagged
 its empty state. If Sanity can't be reached, the local content is shown, so the
 page never breaks.
 
-**Schemas** (`studio/schemaTypes/`): Site settings (singleton), Accommodation,
-Facility, Activity, Gallery photo, FAQ and Announcement. They match the types
+**Schemas** (`studio/schemaTypes/`): Site settings (singleton), Accommodation
+(with structured prices: option, promo price and usual price), Add-on, Facility,
+Activity, Gallery photo, FAQ and Announcement. They match the types
 in `src/types/content.ts`, so add a field to both places at once.
 
 ### Set up

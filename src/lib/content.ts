@@ -1,16 +1,19 @@
 import { accommodations as localAccommodations } from "@/content/accommodations";
-import { activities as localActivities, facilities as localFacilities } from "@/content/facilities";
+import { activities as localActivities } from "@/content/activities";
+import { addOns as localAddOns } from "@/content/add-ons";
+import { facilities as localFacilities } from "@/content/facilities";
 import { galleryImages as localGallery } from "@/content/gallery";
 import { isSanityConfigured } from "@/lib/sanity/env";
 import { sanityFetch } from "@/lib/sanity/fetch";
 import {
   accommodationsQuery,
   activitiesQuery,
+  addOnsQuery,
   facilitiesQuery,
   galleryQuery,
 } from "@/lib/sanity/queries";
 import { byDisplayOrder } from "@/lib/utils";
-import type { Accommodation, Activity, Facility, GalleryImage } from "@/types/content";
+import type { Accommodation, Activity, AddOn, Facility, GalleryImage } from "@/types/content";
 
 /**
  * Content access for pages and sections.
@@ -39,3 +42,5 @@ export const getActivities = () => load<Activity>(activitiesQuery, "activity", l
 
 export const getGalleryImages = () =>
   load<GalleryImage>(galleryQuery, "galleryImage", localGallery);
+
+export const getAddOns = () => load<AddOn>(addOnsQuery, "addOn", localAddOns);
