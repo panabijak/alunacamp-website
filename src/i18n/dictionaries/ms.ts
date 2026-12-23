@@ -118,7 +118,7 @@ export const ms: Dictionary = {
     intro:
       "Permainan di atas rumput pada waktu siang, unggun api dan tayangan filem selepas senja, dengan ruang yang cukup untuk seisi keluarga.",
     onSite: "Kemudahan",
-    onSiteNote: "Apa yang tersedia sebaik anda tiba.",
+    onSiteNote: "Apa yang ada di Aluna, dan apa yang perlu dibawa.",
   },
   gallery: {
     titleScript: "Galeri",

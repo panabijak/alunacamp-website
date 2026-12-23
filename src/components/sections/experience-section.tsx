@@ -109,10 +109,13 @@ export async function ExperienceSection({ locale }: { locale: Locale }) {
                 {facilities.length > 0 && (
                   <ul className="divide-y divide-olive-900/20">
                     {facilities.map((facility) => (
-                      <li key={facility.id} className="py-4 first:pt-0">
+                      <li
+                        key={facility.id}
+                        className="py-3.5 first:pt-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-baseline lg:gap-x-6"
+                      >
                         <h4 className="font-serif text-h4">{facility.name}</h4>
                         {facility.description && (
-                          <p className="mt-1.5 max-w-lg text-olive-800">{facility.description}</p>
+                          <p className="mt-1 text-olive-800 lg:mt-0">{facility.description}</p>
                         )}
                       </li>
                     ))}

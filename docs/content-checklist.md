@@ -23,8 +23,8 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 
 ### Facilities
 
-- [ ] **Rest of the facilities list** (name + one-line description each), e.g. showers, parking,
-      prayer space, Wi-Fi: only what's true.
+- [ ] **Lights at the pitches.** Planned; update `src/content/facilities.ts` once they are in.
+- [ ] Is the parking close to the pitches? The site only says it is free.
 - [ ] **Clubhouse coffee machine.** It is old, so Aluna will test it first; add it once it works.
 - [ ] Cabin plug points: the cabins have them; say so when the cabins open for booking.
 
@@ -68,11 +68,15 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   - Birthday setup RM100
 - **Activities:** campfire, movie night (projector), ping pong, frisbee, darts, bowling kampung,
   mini football, bubbles for kids, healing chairs
-- **Toilets:** Basic Camp uses shared toilets; Luxe Camp has a private toilet
-- **Clubhouse:** rooms are bookable. The shared space is open to every guest (confirmed by the
-  owner, December 2026), with seating, a pool table, toys, board games and a fridge. Food is
+- **Toilets and showers:** Basic Camp uses shared toilets; Luxe Camp has a private toilet. Showers
+  for both, without hot water.
+- **Prayer space, dishwashing sinks and free parking** on site.
+- **No Wi-Fi;** phone signal is fine on every network.
+- **Clubhouse:** rooms are bookable. The shared space is always open to every guest (confirmed by the
+  owner, December 2026), with dining tables, a pool table, toys, board games and a fridge. Food is
   planned.
-- **Plug points:** at the clubhouse (and in the cabins, not open yet). None at the camping pitches.
+- **Plug points:** at the clubhouse, where campers can charge their phones (and in the cabins, not
+  open yet). None at the camping pitches.
 - **Check-in 3:00 pm, check-out 12:00 pm**
 - **Driving time from Kuala Lumpur:** about 1 hr 10 min (measured by Aluna at midday)
 - **Social:** [Instagram](https://www.instagram.com/alunacampsite/),

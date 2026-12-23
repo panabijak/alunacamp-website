@@ -115,7 +115,7 @@ export const en = {
     intro:
       "Games on the lawn by day, the fire and the projector after dark, with room for the whole family.",
     onSite: "On site",
-    onSiteNote: "What you'll find when you arrive.",
+    onSiteNote: "What's here, and what to bring.",
   },
   gallery: {
     titleScript: "Photos",
