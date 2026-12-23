@@ -7,7 +7,7 @@ import { localImage } from "@/lib/images";
 export const BAND_SRC = "/assets/aluna/gallery/dusk-over-the-hills.jpg";
 
 /**
- * The section transition between the prices and the evenings: one photograph
+ * The section transition between the clubhouse and things to do: one photograph
  * that opens from the page column to the full width of the screen as it
  * scrolls in (`band-reveal` in globals.css). Nothing is set on it.
  */

@@ -26,7 +26,7 @@ export const clubhousePhotos: GalleryImageSource[] = [
   photo(
     "clubhouse-indoor-pool",
     1,
-    { en: "The shared space and its fish pond", ms: "Ruang bersama dan kolam" },
+    { en: "The shared space and its fish pond", ms: "Ruang bersama dan kolam ikan" },
     {
       en: "The clubhouse's shared space: a blue-tiled fish pond, dining tables with orange chairs and a pool table",
       ms: "Ruang bersama clubhouse: kolam ikan berjubin biru, meja makan dengan kerusi oren dan meja pool",

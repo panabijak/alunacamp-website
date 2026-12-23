@@ -18,10 +18,10 @@ import { StaySection } from "@/components/sections/stay-section";
 /**
  * Homepage (one per language: "/" in Bahasa Melayu, "/en" in English), an
  * editorial sequence of numbered sections: what and where (hero) → 01 about,
- * the statement inking in → 02 stays and prices → the photo band opening to
- * full width (the section transition) → 03 things to do and the facilities →
- * 04 the clubhouse → 05 photos → 06 first-timer checklist (the one dark band)
- * → 07 getting here → 08 book.
+ * the statement inking in → 02 stays and prices → 03 the clubhouse → the photo
+ * band opening to full width (the section transition) → 04 things to do and the
+ * facilities → 05 photos → 06 first-timer checklist (the one dark band) →
+ * 07 getting here → 08 book.
  */
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -34,9 +34,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Hero locale={lang} />
         <IntroSection locale={lang} />
         <StaySection locale={lang} />
+        <ClubhouseSection locale={lang} />
         <PhotoBand locale={lang} />
         <ExperienceSection locale={lang} />
-        <ClubhouseSection locale={lang} />
         <GallerySection locale={lang} />
         <FirstTimerSection locale={lang} />
         <LocationSection locale={lang} />

@@ -62,12 +62,7 @@ export async function ClubhouseSection({ locale }: { locale: Locale }) {
   if (photos.length === 0) return null;
 
   return (
-    <Section
-      id="clubhouse"
-      tone="cream"
-      aria-labelledby="clubhouse-title"
-      className="pt-0 md:pt-0 xl:pt-0"
-    >
+    <Section id="clubhouse" tone="cream" aria-labelledby="clubhouse-title">
       <div className="container-page">
         <SectionHeading
           id="clubhouse-title"
