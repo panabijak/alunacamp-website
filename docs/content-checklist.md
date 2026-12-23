@@ -24,9 +24,6 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 ### Facilities
 
 - [ ] **Lights at the pitches.** Planned; update `src/content/facilities.ts` once they are in.
-- [ ] **Clubhouse indoor pool.** The section leads with Aluna's edited photo of it finished. Confirm it looks
-      like this now, what it is for and who may use it.
-- [ ] **Clubhouse toilet.** Confirm the one in the Clubhouse section is for every guest.
 - [ ] **Clubhouse coffee machine.** It is old, so Aluna will test it first; add it once it works.
 - [ ] Cabin plug points: the cabins have them; say so when the cabins open for booking.
 
@@ -76,7 +73,8 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 - **No Wi-Fi;** phone signal is fine on every network.
 - **Clubhouse:** rooms are bookable. The shared space is always open to every guest (confirmed by the
   owner, December 2026), with dining tables, a pool table, toys, board games and a fridge. Food is
-  planned.
+  planned. The pool
+  in its photo is a fish pond, not for swimming. Its toilets are for every guest, campers included.
 - **Plug points:** at the clubhouse, where campers can charge their phones (and in the cabins, not
   open yet). None at the camping pitches.
 - **Check-in 3:00 pm, check-out 12:00 pm**
