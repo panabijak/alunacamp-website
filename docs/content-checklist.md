@@ -16,16 +16,17 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 - [ ] Queen + Single Room: a photo that shows the single bed.
 - [ ] Clubhouse rooms: confirm each has its own bathroom, and how many guests fit.
 - [ ] Is Luxe Camp's tent the bell tent in the photos? Aluna said to show it for now (unconfirmed).
-- [ ] **Basic Camp photo.** The card now shows the sandy path between the coconut palms
-      (`gallery/sandy-path-coconut-palms.jpg`), chosen by the site owner. A photo of a Basic Camp
-      pitch with a tent on it would still show guests exactly what they book.
+- [ ] **Basic Camp photo.** The card now shows the sand pitch (`gallery/sand-pitch-under-palms.jpg`),
+      chosen by the site owner. A photo with a tent on the pitch would be better still.
 - [ ] When the promo ends, or keep showing the usual prices crossed out?
 - [ ] Cabin and caravan: still "coming soon"? Add names, details and photos when ready to announce.
 
 ### Facilities
 
 - [ ] **Rest of the facilities list** (name + one-line description each), e.g. showers, parking,
-      electricity, prayer space, Wi-Fi: only what's true.
+      prayer space, Wi-Fi: only what's true.
+- [ ] **Clubhouse coffee machine.** It is old, so Aluna will test it first; add it once it works.
+- [ ] Cabin plug points: the cabins have them; say so when the cabins open for booking.
 
 ### Activities
 
@@ -69,8 +70,9 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   mini football, bubbles for kids, healing chairs
 - **Toilets:** Basic Camp uses shared toilets; Luxe Camp has a private toilet
 - **Clubhouse:** rooms are bookable. The shared space is open to every guest (confirmed by the
-  owner, December 2026), with seating, a pool table, toys and board games. A coffee machine,
-  freezer and food are planned.
+  owner, December 2026), with seating, a pool table, toys, board games and a fridge. Food is
+  planned.
+- **Plug points:** at the clubhouse (and in the cabins, not open yet). None at the camping pitches.
 - **Check-in 3:00 pm, check-out 12:00 pm**
 - **Driving time from Kuala Lumpur:** about 1 hr 10 min (measured by Aluna at midday)
 - **Social:** [Instagram](https://www.instagram.com/alunacampsite/),

@@ -18,9 +18,9 @@ responsive AVIF/WebP versions automatically.
 | `public/assets/aluna/campsite/tent-pitches-under-palms.jpg`  | 2048×1365 | `/PHOTOS/DSCF2668.JPG`                            | Not used yet (available; was the Basic Camp card) |
 | `public/assets/aluna/campsite/palms-and-mountain-view.jpg`   | 2048×1365 | `/PHOTOS/DSCF2654.JPG`                            | Not used yet (available)                          |
 | `public/assets/aluna/gallery/orchard-and-hills.jpg`          | 2048×1365 | `/PHOTOS/DSCF2655.JPG`                            | Gallery (lightbox)                                |
-| `public/assets/aluna/gallery/shaded-walkways.jpg`            | 2048×1365 | `/PHOTOS/DSCF2669.JPG`                            | Gallery (lightbox)                                |
+| `public/assets/aluna/gallery/shaded-walkways.jpg`            | 2048×1365 | `/PHOTOS/DSCF2669.JPG`                            | Gallery                                           |
 | `public/assets/aluna/gallery/open-garden-lawn.jpg`           | 2048×1365 | `/PHOTOS/DSCF2670.JPG`                            | Not used yet (available)                          |
-| `public/assets/aluna/gallery/sandy-path-coconut-palms.jpg`   | 2048×1365 | `/PHOTOS/DSCF2672.JPG`                            | Stay → Basic Camp card, 404 page, lightbox        |
+| `public/assets/aluna/gallery/sandy-path-coconut-palms.jpg`   | 2048×1365 | `/PHOTOS/DSCF2672.JPG`                            | 404 page, lightbox                                |
 | `public/assets/aluna/gallery/wide-lawn-and-sky.jpg`          | 2048×1365 | `/PHOTOS/DSCF2676.JPG`                            | Gallery (lightbox)                                |
 | `public/assets/aluna/gallery/afternoon-shade.jpg`            | 2048×1365 | `/PHOTOS/DSCF2677.JPG`                            | Not used yet (available)                          |
 | `public/assets/aluna/gallery/wildflowers.jpg`                | 1536×2048 | `/PHOTOS/IMG_20261118_115337.jpg`                 | Gallery (lightbox)                                |
@@ -40,7 +40,7 @@ responsive AVIF/WebP versions automatically.
 | `public/assets/aluna/gallery/campsite-cat.jpg`               | 1536×2048 | `/PHOTOS/IMG_20261124_181345.jpg`                 | Gallery                                           |
 | `public/assets/aluna/gallery/charcoal-flames.jpg`            | 1536×2048 | `/PHOTOS/Lenggeng Photos/IMG_20261124_184450.jpg` | Gallery                                           |
 | `public/assets/aluna/gallery/sunset-behind-the-gazebo.jpg`   | 2048×1536 | `/PHOTOS/IMG_20261124_183909.jpg`                 | Gallery                                           |
-| `public/assets/aluna/gallery/sand-pitch-under-palms.jpg`     | 2048×1365 | `/PHOTOS/DSCF2820.JPG`                            | Gallery                                           |
+| `public/assets/aluna/gallery/sand-pitch-under-palms.jpg`     | 2048×1365 | `/PHOTOS/DSCF2820.JPG`                            | Stay → Basic Camp card, lightbox                  |
 | `public/assets/aluna/gallery/pink-blossoms.jpg`              | 2048×1536 | `/PHOTOS/DSCF2808.JPG` (cropped)                  | Gallery                                           |
 | `public/assets/aluna/gallery/sausages-on-the-grill.jpg`      | 2048×1365 | `/PHOTOS/Aluna opening stayover/DSCF2922.JPG`     | Gallery (lightbox)                                |
 | `public/assets/aluna/gallery/butterfly-on-wildflowers.jpg`   | 1536×2048 | `/PHOTOS/IMG_20261118_115202.jpg`                 | Gallery (lightbox)                                |

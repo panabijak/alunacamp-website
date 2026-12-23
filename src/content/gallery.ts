@@ -65,14 +65,14 @@ export const galleryImages: GalleryImageSource[] = [
     { en: "Sunset by the gazebo", ms: "Senja di tepi gazebo" },
   ),
   photo(
-    "gallery/sand-pitch-under-palms.jpg",
+    "gallery/shaded-walkways.jpg",
     {
-      en: "A sand-filled camping pitch on the lawn, framed by coconut palms",
-      ms: "Tapak khemah berpasir di atas padang rumput, dibingkai pohon kelapa",
+      en: "Shaded walkways winding between coconut palms",
+      ms: "Laluan teduh yang berliku di antara pohon kelapa",
     },
     "campsite",
     5,
-    { en: "A Basic Camp pitch", ms: "Tapak Basic Camp" },
+    { en: "Shaded walkways", ms: "Laluan teduh" },
   ),
   photo(
     "gallery/pink-blossoms.jpg",
@@ -160,23 +160,13 @@ export const galleryImages: GalleryImageSource[] = [
     14,
   ),
   photo(
-    "gallery/shaded-walkways.jpg",
-    {
-      en: "Shaded walkways winding between coconut palms",
-      ms: "Laluan teduh yang berliku di antara pohon kelapa",
-    },
-    "campsite",
-    15,
-    { en: "Shaded walkways", ms: "Laluan teduh" },
-  ),
-  photo(
     "gallery/valley-and-mountains.jpg",
     {
       en: "Green valley and layered mountains under a bright, cloudy sky",
       ms: "Lembah hijau dan banjaran gunung berlapis di bawah langit cerah berawan",
     },
     "nature",
-    16,
+    15,
     { en: "Lenggeng's hills", ms: "Perbukitan Lenggeng" },
   ),
   photo(
@@ -186,7 +176,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Bunga liar ungu kecil di celah rumput, dengan padang tapak perkhemahan di belakang",
     },
     "nature",
-    17,
+    16,
     { en: "Wildflowers in the grass", ms: "Bunga liar di celah rumput" },
   ),
   photo(
@@ -196,7 +186,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Dua orang di sebelah pemanggang arang di teres yang menghadap perbukitan pada waktu senja",
     },
     "moments",
-    18,
+    17,
     { en: "Evenings outdoors", ms: "Petang di luar" },
   ),
   photo(
@@ -206,7 +196,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Pokok rendang dan padang rumput di Aluna, dengan bukit hijau di bawah langit cerah",
     },
     "campsite",
-    19,
+    18,
     { en: "Shade and open lawns", ms: "Teduhan dan padang rumput" },
   ),
   photo(
@@ -216,7 +206,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Padang rumput hijau yang luas di bawah langit berawan putih",
     },
     "nature",
-    20,
+    19,
     { en: "Room to breathe", ms: "Ruang lapang" },
   ),
   photo(
@@ -226,7 +216,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Bangku dan meja bata menghadap pepohon dan bukit berhutan",
     },
     "nature",
-    21,
+    20,
     { en: "A seat with a view", ms: "Tempat duduk berpemandangan" },
   ),
   photo(
@@ -236,7 +226,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Kawasan Aluna dalam cahaya petang yang lembut, dengan perbukitan di belakang",
     },
     "nature",
-    22,
+    21,
   ),
   photo(
     "gallery/valley-view.jpg",
@@ -245,10 +235,8 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Pemandangan bukit dan lembah dari atas pucuk pokok pada petang yang cerah",
     },
     "nature",
-    23,
+    22,
   ),
-  // Shown in other homepage sections (Basic Camp, the photo band, About), so
-  // they come last: the grid skips them without shifting the tile shapes above.
   photo(
     "gallery/sandy-path-coconut-palms.jpg",
     {
@@ -256,8 +244,20 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Laluan berpasir yang dihiasi pohon kelapa dan pokok renek berbunga",
     },
     "campsite",
-    24,
+    23,
     { en: "Walks between the palms", ms: "Bersiar di celah pohon kelapa" },
+  ),
+  // Shown in other homepage sections (Basic Camp, the photo band), so
+  // they come last: the grid skips them without shifting the tile shapes above.
+  photo(
+    "gallery/sand-pitch-under-palms.jpg",
+    {
+      en: "A sand-filled camping pitch on the lawn, framed by coconut palms",
+      ms: "Tapak khemah berpasir di atas padang rumput, dibingkai pohon kelapa",
+    },
+    "campsite",
+    24,
+    { en: "A Basic Camp pitch", ms: "Tapak Basic Camp" },
   ),
   photo(
     "gallery/dusk-over-the-hills.jpg",

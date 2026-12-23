@@ -2,12 +2,13 @@ import { localImageL } from "@/lib/images";
 import type { AccommodationSource } from "@/types/content";
 
 /**
- * Basic Camp's card photo, chosen by the site owner: the sandy path between
- * the coconut palms. The gallery grid skips it so it never shows twice.
+ * Basic Camp's card photo, chosen by the site owner: the sand pitch itself, as
+ * in Aluna's own "Saujana, Basic Camp" post. The gallery grid skips it so it
+ * never shows twice.
  */
-export const basicCampCover = localImageL("/assets/aluna/gallery/sandy-path-coconut-palms.jpg", {
-  en: "A sandy path lined with coconut palms and flowering shrubs at Aluna Campsite",
-  ms: "Laluan berpasir yang dihiasi pohon kelapa dan pokok renek berbunga di Aluna Campsite",
+export const basicCampCover = localImageL("/assets/aluna/gallery/sand-pitch-under-palms.jpg", {
+  en: "A sand-filled Basic Camp pitch on the lawn, framed by coconut palms at Aluna Campsite",
+  ms: "Tapak Basic Camp berpasir di atas padang rumput, dibingkai pohon kelapa di Aluna Campsite",
 });
 
 /** Room cards show the bedroom and its bathroom side by side. */

@@ -121,7 +121,7 @@ export async function ExperienceSection({ locale }: { locale: Locale }) {
                 {!facilitiesListComplete && (
                   <ContentNeeded className="mt-5">
                     {facilities.length > 0
-                      ? "Rest of the facilities list (e.g. showers, parking, electricity)"
+                      ? "Rest of the facilities list (e.g. showers, parking, prayer space, Wi-Fi)"
                       : "Confirmed facilities list (name + short description for each), added as Facility documents in Sanity"}
                   </ContentNeeded>
                 )}

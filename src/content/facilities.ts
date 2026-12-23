@@ -9,8 +9,8 @@ export const facilities: FacilitySource[] = [
     id: "clubhouse",
     name: { en: "Clubhouse", ms: "Clubhouse" },
     description: {
-      en: "Air-conditioned rooms you can book, and a shared space now open to every guest, with seating, a pool table, toys and board games. A coffee machine, a freezer and food are planned.",
-      ms: "Bilik berhawa dingin yang boleh ditempah, dan ruang bersama yang kini dibuka untuk semua tetamu, lengkap dengan tempat duduk, meja pool, mainan dan permainan papan. Mesin kopi, peti sejuk beku dan makanan masih dalam perancangan.",
+      en: "Air-conditioned rooms you can book, and a shared space open to every guest, with seating, a pool table, toys, board games and a fridge. Food is planned.",
+      ms: "Bilik berhawa dingin yang boleh ditempah, dan ruang bersama yang dibuka untuk semua tetamu, lengkap dengan tempat duduk, meja pool, mainan, permainan papan dan peti sejuk. Makanan masih dalam perancangan.",
     },
     displayOrder: 1,
   },
@@ -23,10 +23,19 @@ export const facilities: FacilitySource[] = [
     },
     displayOrder: 2,
   },
+  {
+    id: "plug-points",
+    name: { en: "Plug points", ms: "Plug point" },
+    description: {
+      en: "At the clubhouse. The camping pitches don't have any for now, so bring a fully charged power bank.",
+      ms: "Ada di clubhouse. Tapak khemah belum ada plug point buat masa ini, jadi bawa power bank yang dicas penuh.",
+    },
+    displayOrder: 3,
+  },
 ];
 
 /**
  * Set to true once Aluna confirms the full facilities list (showers, parking,
- * electricity…). Until then a [CONTENT NEEDED] marker shows under the list.
+ * prayer space…). Until then a [CONTENT NEEDED] marker shows under the list.
  */
 export const facilitiesListComplete = false;
