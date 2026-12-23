@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { getAccommodations } from "@/lib/content";
 import { formatRM } from "@/lib/format";
 import { localImage } from "@/lib/images";
@@ -7,34 +9,30 @@ import { cn } from "@/lib/utils";
 import { SectionLabel } from "@/components/layout/section-heading";
 
 /** Photographs used here; the gallery grid skips them so none shows twice. */
-export const introImages = {
-  tall: localImage(
-    "/assets/aluna/gallery/palm-fronds-and-hills.jpg",
-    "Coconut palm fronds framing a view over the campsite towards green hills",
-  ),
-  small: localImage(
-    "/assets/aluna/gallery/lizard-on-coconut-palm.jpg",
-    "A small lizard resting on a coconut palm beneath a cluster of green coconuts",
-  ),
+export const introImageSrc = {
+  tall: "/assets/aluna/gallery/palm-fronds-and-hills.jpg",
+  small: "/assets/aluna/gallery/lizard-on-coconut-palm.jpg",
 };
 
 /**
  * A statement made only of confirmed facts. It inks in word by word as it
  * crosses the screen (pure CSS, scrubbed to the scrollbar, see
  * `statement-word` in globals.css) and reads in full at rest, without support
- * and under reduced motion. The words in `highlight` get the lime marker.
+ * and under reduced motion. The words of the dictionary's `highlight` get the
+ * lime marker. (The statement itself lives in the dictionaries.)
  */
-const statement =
-  "Coconut palms, open lawns and forested hills on the horizon. Campfires and movie nights after dark, games on the grass by day. Bring your people. Pitch your own tent, rent one of ours, or take a room.";
-const highlight = "Bring your people.";
 
 /**
  * Screen two: what Aluna is in one centred statement, then a symmetrical row:
  * a photograph either side of a framed card holding three figures (travel
  * time, the lowest camp price, check-in), read from confirmed details.
  */
-export async function IntroSection() {
-  const accommodations = await getAccommodations();
+export async function IntroSection({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const { statement, highlight } = dict.about;
+  const tall = localImage(introImageSrc.tall, dict.images.introTall);
+  const small = localImage(introImageSrc.small, dict.images.introSmall);
+  const accommodations = await getAccommodations(locale);
   const words = statement.split(" ");
   const start = statement.slice(0, statement.indexOf(highlight)).split(" ").length - 1;
   const end = start + highlight.split(" ").length;
@@ -49,27 +47,27 @@ export async function IntroSection() {
     .sort((a, b) => a.option.price - b.option.price)[0];
 
   const { travel, stay } = siteConfig;
-  const travelTime = travel.fromKualaLumpur.replace(/^about /, "");
+  const travelTime = travel.fromKualaLumpur[locale];
 
   const figures = [
     {
-      label: "From Kuala Lumpur",
+      label: dict.about.fromKL,
       value: travelTime,
-      note: "By car, give or take traffic",
+      note: dict.about.byCar,
     },
     lowest && {
-      label: "Camping from",
+      label: dict.about.campingFrom,
       value: <data value={lowest.option.price}>{formatRM(lowest.option.price)}</data>,
       note: `${lowest.name}${lowest.unit ? `, ${lowest.unit}` : ""}${
         lowest.option.originalPrice !== undefined
-          ? ` (promo, usually ${formatRM(lowest.option.originalPrice)})`
+          ? ` (${dict.about.promoUsually(formatRM(lowest.option.originalPrice))})`
           : ""
       }`,
     },
     {
-      label: "Check-in",
-      value: <time dateTime={stay.checkInTime}>{stay.checkIn}</time>,
-      note: `Check-out by ${stay.checkOut}`,
+      label: dict.about.checkIn,
+      value: <time dateTime={stay.checkInTime}>{stay.checkIn[locale]}</time>,
+      note: dict.about.checkOutBy(stay.checkOut[locale]),
     },
   ].filter(Boolean) as { label: string; value: React.ReactNode; note: string }[];
 
@@ -77,7 +75,7 @@ export async function IntroSection() {
     <section id="about" aria-labelledby="about-title" className="bg-cream-50 section-y">
       <div className="container-page">
         <SectionLabel as="h2" id="about-title">
-          About Aluna
+          {dict.about.label}
         </SectionLabel>
 
         <p
@@ -99,11 +97,11 @@ export async function IntroSection() {
         <div className="mt-16 grid items-center gap-x-6 gap-y-6 md:mt-24 md:grid-cols-12 lg:mt-28">
           <div className="relative aspect-4/5 overflow-hidden rounded-photo bg-cream-200 md:col-span-4">
             <Image
-              src={introImages.tall.src}
-              alt={introImages.tall.alt}
+              src={tall.src}
+              alt={tall.alt}
               fill
               placeholder="blur"
-              blurDataURL={introImages.tall.blurDataURL}
+              blurDataURL={tall.blurDataURL}
               sizes="(min-width: 1440px) 430px, (min-width: 768px) 33vw, 100vw"
               className="object-cover"
             />
@@ -131,11 +129,11 @@ export async function IntroSection() {
 
           <div className="relative hidden aspect-4/5 overflow-hidden rounded-photo bg-cream-200 md:col-span-4 md:block">
             <Image
-              src={introImages.small.src}
-              alt={introImages.small.alt}
+              src={small.src}
+              alt={small.alt}
               fill
               placeholder="blur"
-              blurDataURL={introImages.small.blurDataURL}
+              blurDataURL={small.blurDataURL}
               sizes="(min-width: 1440px) 430px, 33vw"
               className="object-cover"
             />

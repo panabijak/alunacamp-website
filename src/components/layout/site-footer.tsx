@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { mainNav } from "@/config/navigation";
+import { getMainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import { homePath, locales, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { getDirectionsHref, getWhatsAppHref } from "@/lib/cta";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { ContentNeeded } from "@/components/ui/content-needed";
 import { Wordmark } from "@/components/ui/wordmark";
 
@@ -21,9 +24,20 @@ const headClass = "label text-butter-100/60";
  * the left half, the pages and contacts from the split line, then Aluna's logo
  * set large and the legal row.
  */
-export function SiteFooter() {
-  const { location, contact, social, travel } = siteConfig;
-  const whatsappHref = getWhatsAppHref();
+export function SiteFooter({
+  locale,
+  languageHrefs = Object.fromEntries(locales.map((l) => [l, homePath(l)])) as Record<
+    Locale,
+    string
+  >,
+}: {
+  locale: Locale;
+  /** The current page in each language, for the selector in the legal row. */
+  languageHrefs?: Record<Locale, string>;
+}) {
+  const dict = getDictionary(locale);
+  const { location, contact, social, travel, stay } = siteConfig;
+  const whatsappHref = getWhatsAppHref(dict.whatsapp.general);
   const socials = [
     { label: "Instagram", href: social.instagram },
     { label: "TikTok", href: social.tiktok },
@@ -36,7 +50,7 @@ export function SiteFooter() {
       <div className="container-page pt-16 pb-28 sm:pb-10 md:pt-24">
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <h2 className={headClass}>Find us</h2>
+            <h2 className={headClass}>{dict.footer.findUs}</h2>
             <a
               href={getDirectionsHref()}
               target="_blank"
@@ -47,19 +61,22 @@ export function SiteFooter() {
                 {location.streetAddress}, {location.postalCode} {location.locality},{" "}
                 {location.region}
               </address>
-              <span className="sr-only"> (open in Google Maps, new tab)</span>
+              <span className="sr-only"> {dict.a11y.openMaps}</span>
             </a>
             <p className="mt-5 max-w-lg text-butter-100/70">
-              {travel.fromKualaLumpur.replace(/^a/, "A")} by car from Kuala Lumpur. Check-in from{" "}
-              {siteConfig.stay.checkIn}, check-out by {siteConfig.stay.checkOut}.
+              {dict.footer.travelLine(
+                travel.fromKualaLumpur[locale],
+                stay.checkIn[locale],
+                stay.checkOut[locale],
+              )}
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:col-span-6">
-            <nav aria-label="Footer">
-              <h2 className={headClass}>Pages</h2>
+            <nav aria-label={dict.nav.footer}>
+              <h2 className={headClass}>{dict.footer.pages}</h2>
               <ul className="mt-4 space-y-2">
-                {mainNav.map((item) => (
+                {getMainNav(locale).map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
@@ -73,7 +90,7 @@ export function SiteFooter() {
             </nav>
 
             <div>
-              <h2 className={headClass}>Contact</h2>
+              <h2 className={headClass}>{dict.footer.contact}</h2>
               <ul className="mt-4 space-y-2">
                 {whatsappHref && (
                   <li>
@@ -132,10 +149,16 @@ export function SiteFooter() {
           <Wordmark className="h-auto w-full max-w-[11rem] md:max-w-[15rem]" />
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-butter-100/20 pt-6 text-sm text-butter-100/60 sm:flex-row sm:justify-between">
+        <div className="mt-10 flex flex-col gap-x-6 gap-y-2 border-t border-butter-100/20 pt-4 text-sm text-butter-100/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <CurrentYear /> {siteConfig.name}, {location.short}, {location.country}
           </p>
+          <LanguageSwitcher
+            locale={locale}
+            hrefs={languageHrefs}
+            label={dict.language.label}
+            className="-ml-2 text-butter-100 sm:ml-0"
+          />
           {whatsappHref && <p>WhatsApp {contact.whatsappDisplay}</p>}
         </div>
       </div>

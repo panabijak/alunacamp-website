@@ -1,11 +1,12 @@
 import { defineField, defineType } from "sanity";
-import { displayOrder } from "./fields";
+import { displayOrder, malay, malayFieldset } from "./fields";
 
 export const addOn = defineType({
   name: "addOn",
   title: "Add-on",
   type: "document",
   description: "A priced extra guests can add to their stay (BBQ pit, mattress…).",
+  fieldsets: [malayFieldset],
   fields: [
     defineField({
       name: "name",
@@ -31,6 +32,9 @@ export const addOn = defineType({
       type: "string",
       description: "e.g. what's included, or conditions.",
     }),
+    malay("name", "Name"),
+    malay("unit", "Unit"),
+    malay("note", "Note"),
     displayOrder,
   ],
   orderings: [

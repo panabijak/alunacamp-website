@@ -1,25 +1,55 @@
-import type { AddOn } from "@/types/content";
+import type { AddOnSource } from "@/types/content";
 
-/** Add-ons confirmed by Aluna. Fallback until Sanity is connected. */
-export const addOns: AddOn[] = [
+/** Add-ons confirmed by Aluna, in English and Bahasa Melayu. Fallback until Sanity is connected. */
+export const addOns: AddOnSource[] = [
   {
     id: "breakfast",
-    name: "Breakfast",
+    name: { en: "Breakfast", ms: "Sarapan" },
     price: 15,
-    unit: "per person",
-    note: "Available to all guests.",
+    unit: { en: "per person", ms: "seorang" },
+    note: { en: "Available to all guests.", ms: "Disediakan untuk semua tetamu." },
     displayOrder: 0,
   },
-  { id: "mattress", name: "Air mattress (single)", price: 20, displayOrder: 1 },
+  {
+    id: "mattress",
+    name: { en: "Air mattress (single)", ms: "Tilam angin (single)" },
+    price: 20,
+    displayOrder: 1,
+  },
   {
     id: "bbq-pit",
-    name: "BBQ pit",
+    name: { en: "BBQ pit", ms: "Pemanggang BBQ" },
     price: 35,
-    note: "Comes with charcoal tongs and a grill mesh. Lost items are charged separately.",
+    note: {
+      en: "Comes with charcoal tongs and a grill mesh. Lost items are charged separately.",
+      ms: "Disertakan penyepit arang dan jaring pemanggang. Barang yang hilang dicaj berasingan.",
+    },
     displayOrder: 2,
   },
-  { id: "charcoal", name: "Charcoal", price: 10, unit: "per kg", displayOrder: 3 },
-  { id: "fire-starter", name: "Fire starter", price: 3, unit: "per 5 pcs", displayOrder: 4 },
-  { id: "bbq-full-set", name: "Full BBQ set", price: 45, displayOrder: 5 },
-  { id: "birthday-setup", name: "Birthday setup", price: 100, displayOrder: 6 },
+  {
+    id: "charcoal",
+    name: { en: "Charcoal", ms: "Arang" },
+    price: 10,
+    unit: { en: "per kg", ms: "sekilogram" },
+    displayOrder: 3,
+  },
+  {
+    id: "fire-starter",
+    name: { en: "Fire starter", ms: "Penghidup api" },
+    price: 3,
+    unit: { en: "per 5 pcs", ms: "untuk 5 ketul" },
+    displayOrder: 4,
+  },
+  {
+    id: "bbq-full-set",
+    name: { en: "Full BBQ set", ms: "Set BBQ lengkap" },
+    price: 45,
+    displayOrder: 5,
+  },
+  {
+    id: "birthday-setup",
+    name: { en: "Birthday setup", ms: "Hiasan hari jadi" },
+    price: 100,
+    displayOrder: 6,
+  },
 ];

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, ReactNode } from "react";
+import type { Locale } from "@/i18n/config";
+import { newTabLabel } from "@/i18n/shared";
 import { isExternalHref } from "@/lib/cta";
 import { cn } from "@/lib/utils";
 
@@ -73,6 +75,8 @@ type ButtonVariantProps = VariantProps<typeof buttonVariants>;
 type ButtonLinkProps = ButtonVariantProps &
   Omit<ComponentProps<"a">, "href"> & {
     href: string;
+    /** Language of the page, for the screen-reader note on links that open a new tab. */
+    locale: Locale;
     children: ReactNode;
   };
 
@@ -82,6 +86,7 @@ type ButtonLinkProps = ButtonVariantProps &
  */
 export function ButtonLink({
   href,
+  locale,
   variant,
   size,
   className,
@@ -93,7 +98,7 @@ export function ButtonLink({
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes} {...props}>
         {children}
-        <span className="sr-only"> (opens in a new tab)</span>
+        <span className="sr-only"> {newTabLabel[locale]}</span>
       </a>
     );
   }

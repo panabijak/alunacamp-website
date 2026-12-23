@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { getDirectionsHref, getWhatsAppHref } from "@/lib/cta";
 import { localImage } from "@/lib/images";
 import { Section } from "@/components/layout/section";
@@ -8,10 +10,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { ContentNeeded } from "@/components/ui/content-needed";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 
-const image = localImage(
-  "/assets/aluna/campsite/path-to-the-bell-tent.jpg",
-  "A paved path through shady trees leading to a white bell tent on the lawn",
-);
+const VISIT_SRC = "/assets/aluna/campsite/path-to-the-bell-tent.jpg";
 
 /** One ruled fact row: the label on the left, the value on the right (stacked on phones). */
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -28,9 +27,12 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
  * town set large as the page's one type moment (linked to the map), then the
  * path photograph beside a framed card of practical details.
  */
-export function LocationSection() {
+export function LocationSection({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const { visit } = dict;
+  const image = localImage(VISIT_SRC, dict.images.visit);
   const { location, contact, stay, travel } = siteConfig;
-  const whatsappHref = getWhatsAppHref();
+  const whatsappHref = getWhatsAppHref(dict.whatsapp.general);
   const directionsHref = getDirectionsHref();
   const village = location.streetAddress.split(",").at(-1)?.trim();
 
@@ -41,7 +43,7 @@ export function LocationSection() {
           id="visit-title"
           title={
             <>
-              <span className="script">Getting</span> here
+              <span className="script">{visit.titleScript}</span> {visit.titleRest}
             </>
           }
         />
@@ -54,7 +56,7 @@ export function LocationSection() {
           >
             {village ? `${village}, ` : ""}
             {location.locality}
-            <span className="sr-only"> (open in Google Maps, new tab)</span>
+            <span className="sr-only"> {dict.a11y.openMaps}</span>
           </a>
         </p>
 
@@ -78,20 +80,17 @@ export function LocationSection() {
                 className="absolute top-5 right-5 size-2 rounded-full bg-olive-900 md:top-6 md:right-6"
               />
               <dl className="divide-y divide-olive-900/20 pr-6">
-                <Row label="Address">
+                <Row label={visit.address}>
                   <address className="not-italic">
                     {location.streetAddress}, {location.postalCode} {location.locality},{" "}
                     {location.region}
                   </address>
                 </Row>
-                <Row label="From Kuala Lumpur">
-                  {travel.fromKualaLumpur.replace(/^a/, "A")} by car, depending on traffic
+                <Row label={visit.fromKL}>{visit.byCar(travel.fromKualaLumpur[locale])}</Row>
+                <Row label={visit.checkInOut}>
+                  {visit.inOut(stay.checkIn[locale], stay.checkOut[locale])}
                 </Row>
-                <Row label="Check-in and check-out">
-                  In from <time dateTime={stay.checkInTime}>{stay.checkIn}</time>, out by{" "}
-                  <time dateTime={stay.checkOutTime}>{stay.checkOut}</time>
-                </Row>
-                <Row label="Questions">
+                <Row label={visit.questions}>
                   {whatsappHref ? (
                     <a
                       href={whatsappHref}
@@ -109,8 +108,8 @@ export function LocationSection() {
                 </Row>
               </dl>
 
-              <ButtonLink href={directionsHref} variant="link" className="mt-8">
-                Get directions <ArrowUpRightIcon />
+              <ButtonLink href={directionsHref} locale={locale} variant="link" className="mt-8">
+                {visit.directions} <ArrowUpRightIcon />
               </ButtonLink>
             </div>
           </div>

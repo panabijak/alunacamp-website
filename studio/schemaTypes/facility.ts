@@ -1,10 +1,11 @@
 import { defineField, defineType } from "sanity";
-import { displayOrder, imageWithAlt } from "./fields";
+import { displayOrder, imageWithAlt, malay, malayFieldset } from "./fields";
 
 export const facility = defineType({
   name: "facility",
   title: "Facility",
   type: "document",
+  fieldsets: [malayFieldset],
   fields: [
     defineField({
       name: "name",
@@ -20,6 +21,8 @@ export const facility = defineType({
       description: "Optional — ask the developer for available icon keys.",
     }),
     imageWithAlt("image", "Image"),
+    malay("name", "Name"),
+    malay("description", "Description", "text"),
     displayOrder,
   ],
   orderings: [

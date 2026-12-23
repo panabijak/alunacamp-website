@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { GalleryImage } from "@/types/content";
-import { LightboxProvider, LightboxTrigger } from "./lightbox";
+import { LightboxProvider, LightboxTrigger, type LightboxLabels } from "./lightbox";
 
 /**
  * Tile shapes for the editorial grid, by position. Desktop (12 columns):
@@ -40,10 +40,12 @@ const sizes = [
 export function GalleryMosaic({
   images,
   exclude = [],
+  labels,
   children,
 }: {
   images: GalleryImage[];
   exclude?: string[];
+  labels: LightboxLabels;
   children?: React.ReactNode;
 }) {
   const wall = images
@@ -52,7 +54,7 @@ export function GalleryMosaic({
     .slice(0, shapes.length);
 
   return (
-    <LightboxProvider images={images}>
+    <LightboxProvider images={images} labels={labels}>
       {children}
       <ul className="mt-14 grid grid-cols-2 gap-3 md:mt-20 md:grid-cols-12 md:gap-6">
         {wall.map(({ image, index }, i) => (

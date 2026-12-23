@@ -5,7 +5,17 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import type { GalleryImage } from "@/types/content";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "@/components/ui/icons";
 
-type LightboxContextValue = { open: (index: number) => void };
+/** Interface text, in the page's language. */
+export type LightboxLabels = {
+  viewer: string;
+  close: string;
+  previous: string;
+  next: string;
+  /** Prefix of a thumbnail's name, e.g. "View larger" → "View larger: Shaded walkways". */
+  viewLarger: string;
+};
+
+type LightboxContextValue = { open: (index: number) => void; labels: LightboxLabels };
 const LightboxContext = createContext<LightboxContextValue | null>(null);
 
 /**
@@ -14,9 +24,11 @@ const LightboxContext = createContext<LightboxContextValue | null>(null);
  */
 export function LightboxProvider({
   images,
+  labels,
   children,
 }: {
   images: Pick<GalleryImage, "src" | "alt" | "width" | "height" | "caption" | "blurDataURL">[];
+  labels: LightboxLabels;
   children: React.ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -47,12 +59,12 @@ export function LightboxProvider({
   const current = images[index];
 
   return (
-    <LightboxContext.Provider value={{ open }}>
+    <LightboxContext.Provider value={{ open, labels }}>
       {children}
 
       <dialog
         ref={dialogRef}
-        aria-label="Photo viewer"
+        aria-label={labels.viewer}
         className="m-0 h-dvh max-h-none w-full max-w-none bg-olive-950/95 p-0 text-butter-100 backdrop:bg-olive-950/70 open:animate-fade-quick"
         onClick={(e) => {
           if (e.target === e.currentTarget) close(); // click on the backdrop area
@@ -74,7 +86,7 @@ export function LightboxProvider({
               <button
                 type="button"
                 onClick={close}
-                aria-label="Close photo viewer"
+                aria-label={labels.close}
                 className="inline-flex size-11 items-center justify-center rounded-full border border-butter-100/30 transition-colors hover:bg-butter-100/10"
               >
                 <CloseIcon className="size-6" />
@@ -99,7 +111,7 @@ export function LightboxProvider({
               <button
                 type="button"
                 onClick={() => step(-1)}
-                aria-label="Previous photo"
+                aria-label={labels.previous}
                 className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-butter-100/30 transition-colors hover:bg-butter-100/10"
               >
                 <ChevronLeftIcon className="size-5" />
@@ -110,7 +122,7 @@ export function LightboxProvider({
               <button
                 type="button"
                 onClick={() => step(1)}
-                aria-label="Next photo"
+                aria-label={labels.next}
                 className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-butter-100/30 transition-colors hover:bg-butter-100/10"
               >
                 <ChevronRightIcon className="size-5" />
@@ -141,7 +153,7 @@ export function LightboxTrigger({
     <button
       type="button"
       onClick={() => ctx?.open(index)}
-      aria-label={label ? `View larger: ${label}` : undefined}
+      aria-label={label ? `${ctx?.labels.viewLarger ?? ""}: ${label}` : undefined}
       aria-haspopup="dialog"
       className={className}
     >

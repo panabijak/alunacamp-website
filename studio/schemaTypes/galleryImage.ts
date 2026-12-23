@@ -1,10 +1,11 @@
 import { defineField, defineType } from "sanity";
-import { displayOrder, imageWithAlt } from "./fields";
+import { displayOrder, imageWithAlt, malay, malayFieldset } from "./fields";
 
 export const galleryImage = defineType({
   name: "galleryImage",
   title: "Gallery photo",
   type: "document",
+  fieldsets: [malayFieldset],
   fields: [
     imageWithAlt("image", "Photo", true),
     defineField({ name: "caption", title: "Caption", type: "string" }),
@@ -23,6 +24,7 @@ export const galleryImage = defineType({
       },
       validation: (rule) => rule.required(),
     }),
+    malay("caption", "Caption"),
     displayOrder,
   ],
   orderings: [
