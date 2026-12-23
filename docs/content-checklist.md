@@ -24,6 +24,8 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 ### Facilities
 
 - [ ] **Lights at the pitches.** Planned; update `src/content/facilities.ts` once they are in.
+- [ ] **Clubhouse indoor pool.** The section leads with Aluna's edited photo of it finished. Confirm it looks
+      like this now, what it is for and who may use it.
 - [ ] **Clubhouse toilet.** Confirm the one in the Clubhouse section is for every guest.
 - [ ] **Clubhouse coffee machine.** It is old, so Aluna will test it first; add it once it works.
 - [ ] Cabin plug points: the cabins have them; say so when the cabins open for booking.
@@ -83,6 +85,7 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   [TikTok](https://www.tiktok.com/@aluna.campsite), [Threads](https://www.threads.com/@alunacampsite),
   and the [first-time checklist post](https://www.threads.com/@alunacampsite/post/DgHIWuiEyqs)
 - Permission to show the people in the gallery photos (`friends-taking-in-the-view`, `evening-grill-overlook`)
+  and in the Clubhouse section (`clubhouse-shared-space`, `clubhouse-indoor-pool`, `clubhouse-playing-pool`; owner, December 2026)
 - Aluna's own tagline _"A little closer to nature."_ (from its launch posts)
 - **Official logo** (from Aluna's "LOGO" Drive folder), vectorised from the Canva PDF as
   `public/assets/aluna/brand/aluna-logo.svg`. Used in the header, mobile menu and footer, recoloured

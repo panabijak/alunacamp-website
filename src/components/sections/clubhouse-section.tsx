@@ -12,28 +12,45 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 /** The first clubhouse room card (its slug is its anchor). */
 const ROOMS_ID = "clubhouse-queen-room";
 
-/**
- * Tile shapes by position, on the gallery's grid: the wide photograph beside a
- * portrait, then three portraits. Phones: the wide one full width, the
- * portraits two-up.
- */
-const tiles = [
-  {
-    item: "col-span-2 md:col-span-8",
-    frame: "aspect-3/2",
-    sizes: "(min-width: 1440px) 880px, (min-width: 768px) 66vw, 100vw",
-  },
-  {
-    item: "col-span-1 md:col-span-4",
-    frame: "aspect-3/4 md:aspect-auto md:flex-1",
-    sizes: "(min-width: 1440px) 430px, (min-width: 768px) 33vw, 50vw",
-  },
-];
+const WIDE_SIZES = "(min-width: 1440px) 880px, (min-width: 768px) 66vw, 100vw";
+const PORTRAIT_SIZES = "(min-width: 1440px) 430px, (min-width: 768px) 33vw, 50vw";
+
+/** A 3:2 photograph on eight columns, full width on phones. */
+const wide = { item: "col-span-2 md:col-span-8", frame: "aspect-3/2", sizes: WIDE_SIZES };
+/** One of three portraits in a row. */
 const portrait = {
   item: "col-span-1 md:col-span-4",
   frame: "aspect-3/4",
-  sizes: "(min-width: 1440px) 430px, (min-width: 768px) 33vw, 50vw",
+  sizes: PORTRAIT_SIZES,
 };
+/** A portrait beside a wide photograph: it takes the height of its row. */
+const beside = { ...portrait, frame: "aspect-3/4 md:aspect-auto md:flex-1" };
+/** The same, closing the grid: full width on phones, so no gap is left. */
+const last = {
+  item: "col-span-2 md:col-span-4",
+  frame: "aspect-3/2 md:aspect-auto md:flex-1",
+  sizes: "(min-width: 1440px) 430px, (min-width: 768px) 33vw, 100vw",
+};
+
+/**
+ * Tile shapes by position, on the gallery's twelve columns: a wide
+ * photograph beside a portrait, then three portraits, and so on. On phones the
+ * portraits run two-up between the wide ones, four at a time, so no gap is left.
+ */
+const tiles = [
+  wide,
+  beside,
+  portrait,
+  portrait,
+  portrait,
+  wide,
+  beside,
+  portrait,
+  portrait,
+  portrait,
+  wide,
+  last,
+];
 
 /**
  * The clubhouse on its own: the shared space every guest can use, as captioned
