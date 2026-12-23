@@ -24,7 +24,6 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 ### Facilities
 
 - [ ] **Lights at the pitches.** Planned; update `src/content/facilities.ts` once they are in.
-- [ ] Is the parking close to the pitches? The site only says it is free.
 - [ ] **Clubhouse coffee machine.** It is old, so Aluna will test it first; add it once it works.
 - [ ] Cabin plug points: the cabins have them; say so when the cabins open for booking.
 
@@ -70,7 +69,7 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   mini football, bubbles for kids, healing chairs
 - **Toilets and showers:** Basic Camp uses shared toilets; Luxe Camp has a private toilet. Showers
   for both, without hot water.
-- **Prayer space, dishwashing sinks and free parking** on site.
+- **Prayer space, dishwashing sinks and free parking close to the pitches.**
 - **No Wi-Fi;** phone signal is fine on every network.
 - **Clubhouse:** rooms are bookable. The shared space is always open to every guest (confirmed by the
   owner, December 2026), with dining tables, a pool table, toys, board games and a fridge. Food is

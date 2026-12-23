@@ -28,6 +28,7 @@ export const en = {
   nav: {
     stay: "Stay",
     experience: "Things to do",
+    facilities: "Facilities",
     gallery: "Photos",
     firstTime: "First trip",
     visit: "Visit",
@@ -114,7 +115,7 @@ export const en = {
     titleRest: "to do",
     intro:
       "Games on the lawn by day, the fire and the projector after dark, with room for the whole family.",
-    onSite: "On site",
+    onSite: "Facilities",
     onSiteNote: "What's here, and what to bring.",
   },
   gallery: {

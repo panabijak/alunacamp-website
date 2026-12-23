@@ -13,7 +13,7 @@ export function MainNav({
 }) {
   return (
     <nav aria-label={label} className={className}>
-      <ul className="flex items-center gap-8">
+      <ul className="flex items-center gap-5 whitespace-nowrap xl:gap-8">
         {items.map((item) => (
           <li key={item.href}>
             <Link

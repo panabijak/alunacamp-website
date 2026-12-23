@@ -49,7 +49,7 @@ export function SiteHeader({
           <Wordmark className="sm:h-11" />
         </Link>
 
-        <div className="flex items-center gap-4 lg:gap-8 lg:justify-self-end">
+        <div className="flex items-center gap-4 lg:gap-5 lg:justify-self-end xl:gap-8">
           <MainNav items={nav.slice(split)} label={dict.nav.more} className="hidden lg:block" />
           {/* Butter on the photo, olive once the header is solid. On phones
               the booking button lives in the bottom action bar instead. */}

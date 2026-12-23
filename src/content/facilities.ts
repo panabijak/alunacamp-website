@@ -36,8 +36,8 @@ export const facilities: FacilitySource[] = [
     id: "parking",
     name: { en: "Parking", ms: "Parking" },
     description: {
-      en: "Free for guests.",
-      ms: "Percuma untuk tetamu.",
+      en: "Free, and close to the pitches.",
+      ms: "Percuma, dan dekat dengan tapak khemah.",
     },
     displayOrder: 4,
   },

@@ -30,6 +30,7 @@ export const ms: Dictionary = {
   nav: {
     stay: "Penginapan",
     experience: "Aktiviti",
+    facilities: "Kemudahan",
     gallery: "Galeri",
     firstTime: "Panduan Newbie",
     visit: "Lokasi",

@@ -14,6 +14,7 @@ export function getMainNav(locale: Locale): NavItem[] {
   return [
     { label: nav.stay, href: sectionHref(locale, "stay") },
     { label: nav.experience, href: sectionHref(locale, "experience") },
+    { label: nav.facilities, href: sectionHref(locale, "facilities") },
     { label: nav.gallery, href: sectionHref(locale, "gallery") },
     { label: nav.firstTime, href: sectionHref(locale, "first-time") },
     { label: nav.visit, href: sectionHref(locale, "visit") },

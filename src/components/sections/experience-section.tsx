@@ -16,8 +16,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Things to do: the centred title, then two framed cards in different tints,
- * as a stack: the photograph beside a numbered index of activities, and what's
- * on site.
+ * as a stack: the photograph beside a numbered index of activities, and the
+ * facilities.
  */
 export async function ExperienceSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -92,7 +92,7 @@ export async function ExperienceSection({ locale }: { locale: Locale }) {
           <section
             id="facilities"
             aria-labelledby="facilities-title"
-            className="scroll-mt-(--header-height) card-outer bg-butter-100 text-olive-900"
+            className="scroll-mt-4 card-outer bg-butter-100 text-olive-900"
           >
             <div className="card-inner grid gap-x-6 gap-y-6 lg:grid-cols-12">
               <span
