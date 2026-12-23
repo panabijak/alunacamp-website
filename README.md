@@ -254,6 +254,7 @@ page never breaks.
 Activity, Gallery photo, FAQ and Announcement. They match the types
 in `src/types/content.ts`, so add a field to both places at once. Each has
 optional Bahasa Melayu fields (see "Languages").
+The Clubhouse section's photos are local only (`src/content/clubhouse.ts`).
 
 ### Set up
 

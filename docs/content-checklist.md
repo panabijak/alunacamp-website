@@ -24,6 +24,7 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 ### Facilities
 
 - [ ] **Lights at the pitches.** Planned; update `src/content/facilities.ts` once they are in.
+- [ ] **Clubhouse toilet.** Confirm the one in the Clubhouse section is for every guest.
 - [ ] **Clubhouse coffee machine.** It is old, so Aluna will test it first; add it once it works.
 - [ ] Cabin plug points: the cabins have them; say so when the cabins open for booking.
 

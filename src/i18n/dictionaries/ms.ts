@@ -121,6 +121,13 @@ export const ms: Dictionary = {
     onSite: "Kemudahan",
     onSiteNote: "Apa yang ada di Aluna, dan apa yang perlu dibawa.",
   },
+  clubhouse: {
+    titleScript: "Santai",
+    titleRest: "di clubhouse",
+    intro: "Sentiasa dibuka untuk semua tetamu, sama ada anda berkhemah atau menginap di bilik.",
+    rooms: "Lihat bilik clubhouse",
+    viewer: "Paparan foto clubhouse",
+  },
   gallery: {
     titleScript: "Galeri",
     titleRest: "Aluna",

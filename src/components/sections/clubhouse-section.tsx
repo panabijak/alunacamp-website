@@ -1,0 +1,116 @@
+import Image from "next/image";
+import { sectionHref, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { getClubhousePhotos } from "@/lib/content";
+import { cn } from "@/lib/utils";
+import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
+import { LightboxProvider, LightboxTrigger } from "@/components/gallery/lightbox";
+import { ButtonLink } from "@/components/ui/button";
+import { ArrowRightIcon } from "@/components/ui/icons";
+
+/** The first clubhouse room card (its slug is its anchor). */
+const ROOMS_ID = "clubhouse-queen-room";
+
+/**
+ * Tile shapes by position, on the gallery's grid: the wide photograph beside a
+ * portrait, then three portraits. Phones: the wide one full width, the
+ * portraits two-up.
+ */
+const tiles = [
+  {
+    item: "col-span-2 md:col-span-8",
+    frame: "aspect-3/2",
+    sizes: "(min-width: 1440px) 880px, (min-width: 768px) 66vw, 100vw",
+  },
+  {
+    item: "col-span-1 md:col-span-4",
+    frame: "aspect-3/4 md:aspect-auto md:flex-1",
+    sizes: "(min-width: 1440px) 430px, (min-width: 768px) 33vw, 50vw",
+  },
+];
+const portrait = {
+  item: "col-span-1 md:col-span-4",
+  frame: "aspect-3/4",
+  sizes: "(min-width: 1440px) 430px, (min-width: 768px) 33vw, 50vw",
+};
+
+/**
+ * The clubhouse on its own: the shared space every guest can use, as captioned
+ * photographs that open in their own lightbox, and a link to its rooms.
+ */
+export async function ClubhouseSection({ locale }: { locale: Locale }) {
+  const { clubhouse, gallery } = getDictionary(locale);
+  const photos = await getClubhousePhotos(locale);
+  if (photos.length === 0) return null;
+
+  return (
+    <Section
+      id="clubhouse"
+      tone="cream"
+      aria-labelledby="clubhouse-title"
+      className="pt-0 md:pt-0 xl:pt-0"
+    >
+      <div className="container-page">
+        <SectionHeading
+          id="clubhouse-title"
+          title={
+            <>
+              <span className="script">{clubhouse.titleScript}</span> {clubhouse.titleRest}
+            </>
+          }
+          aside={
+            <div className="flex flex-col items-center gap-5">
+              <p>{clubhouse.intro}</p>
+              <ButtonLink href={sectionHref(locale, ROOMS_ID)} locale={locale} variant="link">
+                {clubhouse.rooms} <ArrowRightIcon />
+              </ButtonLink>
+            </div>
+          }
+        />
+
+        <LightboxProvider
+          images={photos}
+          labels={{
+            viewer: clubhouse.viewer,
+            close: gallery.close,
+            previous: gallery.previous,
+            next: gallery.next,
+            viewLarger: gallery.viewLarger,
+          }}
+        >
+          <ul className="mt-14 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-20 md:grid-cols-12 md:gap-x-6 md:gap-y-10">
+            {photos.map((photo, i) => {
+              const tile = tiles[i] ?? portrait;
+              return (
+                <li key={photo.id} className={cn("flex flex-col", tile.item)}>
+                  <LightboxTrigger
+                    index={i}
+                    label={photo.caption ?? photo.alt}
+                    className={cn(
+                      "group relative block w-full overflow-hidden rounded-photo bg-cream-200",
+                      tile.frame,
+                    )}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      placeholder={photo.blurDataURL ? "blur" : "empty"}
+                      blurDataURL={photo.blurDataURL}
+                      sizes={tile.sizes}
+                      className="object-cover transition-transform duration-[400ms] ease-out-soft pointer-fine:group-hover:scale-[1.03] pointer-fine:group-hover:duration-[600ms]"
+                    />
+                  </LightboxTrigger>
+                  {photo.caption && (
+                    <p className="mt-3 font-serif text-h4 text-olive-800">{photo.caption}</p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </LightboxProvider>
+      </div>
+    </Section>
+  );
+}

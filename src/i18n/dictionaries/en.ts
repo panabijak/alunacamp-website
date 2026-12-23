@@ -118,6 +118,13 @@ export const en = {
     onSite: "Facilities",
     onSiteNote: "What's here, and what to bring.",
   },
+  clubhouse: {
+    titleScript: "Relax",
+    titleRest: "at the clubhouse",
+    intro: "Always open to every guest, whether you're camping or staying in a room.",
+    rooms: "See the clubhouse rooms",
+    viewer: "Clubhouse photo viewer",
+  },
   gallery: {
     titleScript: "Photos",
     titleRest: "of Aluna",
