@@ -5,7 +5,7 @@ import type { GalleryImageSource } from "@/types/content";
 /**
  * The clubhouse's own photographs, in English and Bahasa Melayu, shown in the
  * Clubhouse section and nowhere else on the page. Captions name what is in
- * each photo. Order matters: positions 1, 6 and 11 are wide tiles
+ * each photo; they show in the lightbox and name the tiles for screen readers. Order matters: positions 1, 6 and 11 are wide tiles
  * (landscape), the rest are portrait. The owner approved the photos with guests.
  */
 const photo = (

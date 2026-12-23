@@ -53,8 +53,8 @@ const tiles = [
 ];
 
 /**
- * The clubhouse on its own: the shared space every guest can use, as captioned
- * photographs that open in their own lightbox, and a link to its rooms.
+ * The clubhouse on its own: the shared space every guest can use, as
+ * photographs that open in their own lightbox (captions show only there), and a link to its rooms.
  */
 export async function ClubhouseSection({ locale }: { locale: Locale }) {
   const { clubhouse, gallery } = getDictionary(locale);
@@ -91,7 +91,7 @@ export async function ClubhouseSection({ locale }: { locale: Locale }) {
             viewLarger: gallery.viewLarger,
           }}
         >
-          <ul className="mt-14 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-20 md:grid-cols-12 md:gap-x-6 md:gap-y-10">
+          <ul className="mt-14 grid grid-cols-2 gap-3 md:mt-20 md:grid-cols-12 md:gap-6">
             {photos.map((photo, i) => {
               const tile = tiles[i] ?? portrait;
               return (
@@ -114,9 +114,6 @@ export async function ClubhouseSection({ locale }: { locale: Locale }) {
                       className="object-cover transition-transform duration-[400ms] ease-out-soft pointer-fine:group-hover:scale-[1.03] pointer-fine:group-hover:duration-[600ms]"
                     />
                   </LightboxTrigger>
-                  {photo.caption && (
-                    <p className="mt-3 font-serif text-h4 text-olive-800">{photo.caption}</p>
-                  )}
                 </li>
               );
             })}
