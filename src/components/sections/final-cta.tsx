@@ -22,7 +22,7 @@ export function FinalCta() {
       <div className="container-page">
         <div className="flex flex-col items-center text-center">
           <h2 id="final-cta-title" className="max-w-[12ch] text-h2 text-olive-800 italic">
-            <span className="script">Book</span> your tent at Aluna
+            <span className="script">Book</span> your stay at Aluna
           </h2>
           <p className="mt-6 max-w-md text-lead text-charcoal-600 md:mt-8">
             Check-in from {siteConfig.stay.checkIn}, check-out by {siteConfig.stay.checkOut}.

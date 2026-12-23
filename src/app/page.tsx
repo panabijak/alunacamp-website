@@ -14,7 +14,7 @@ import { StaySection } from "@/components/sections/stay-section";
 
 /**
  * Homepage, an editorial sequence of numbered sections: what and where
- * (hero) → 01 about, the statement inking in → 02 tents and prices → the
+ * (hero) → 01 about, the statement inking in → 02 stays and prices → the
  * photo band opening to full width (the section transition) → 03 things to do
  * and what's on site → 04 photos → 05 first-timer checklist (the one dark
  * band) → 06 getting here → 07 book.

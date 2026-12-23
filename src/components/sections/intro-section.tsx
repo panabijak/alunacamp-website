@@ -25,7 +25,7 @@ export const introImages = {
  * and under reduced motion. The words in `highlight` get the lime marker.
  */
 const statement =
-  "Coconut palms, open lawns and forested hills on the horizon. Campfires and movie nights after dark, games on the grass by day. Bring your people. The tent, air mattress and air pillow are included.";
+  "Coconut palms, open lawns and forested hills on the horizon. Campfires and movie nights after dark, games on the grass by day. Bring your people. Pitch your own tent, rent one of ours, or take a room.";
 const highlight = "Bring your people.";
 
 /**
@@ -58,7 +58,7 @@ export async function IntroSection() {
       note: "By car, give or take traffic",
     },
     lowest && {
-      label: "Camp packages from",
+      label: "Camping from",
       value: <data value={lowest.option.price}>{formatRM(lowest.option.price)}</data>,
       note: `${lowest.name}${lowest.unit ? `, ${lowest.unit}` : ""}${
         lowest.option.originalPrice !== undefined

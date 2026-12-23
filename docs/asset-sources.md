@@ -37,6 +37,11 @@ responsive AVIF/WebP versions automatically.
 | `public/assets/aluna/gallery/coconuts.jpg`                   | 2048×1365 | `/PHOTOS/Lenggeng Photos/DSCF2699.JPG`            | Gallery (lightbox)                                |
 | `public/assets/aluna/gallery/lizard-on-coconut-palm.jpg`     | 1536×2048 | `/PHOTOS/Lenggeng Photos/IMG_20261124_175928.jpg` | About (right photo)                               |
 
+Clubhouse rooms (sent by the owner, in `public/assets/aluna/facilities/`):
+`clubhouse-queen-room.jpg` and `clubhouse-queen-single-room.jpg` are **AI-edited**
+(Google Flow added the white sheet and pillows) and cropped to 3:4.
+`clubhouse-queen-bathroom.jpg` and `clubhouse-queen-single-bathroom.jpg` are unedited.
+
 ## Not used (yet)
 
 - **Videos** (`VIDEOS/`, `PHOTOS/Lenggeng Photos/*.MOV`, post clips): phone clips,

@@ -116,7 +116,7 @@ Defined as Tailwind v4 tokens in `src/app/globals.css`:
 - **Type.** **Instrument Serif** (400 and italic) for headings, figures and
   list names; section titles are very large italics (`text-h2`).
   **Italianno** sets one flourish word per heading (`script` utility, e.g.
-  "_Tents_ and prices"), a free stand-in for the reference's calligraphic
+  "_Stays_ and prices"), a free stand-in for the reference's calligraphic
   script. The hero mixes the script with tall serif capitals (`caps`). **DM
   Sans** for body and UI (400 and 500), matching Aluna's social graphics.
   Labels are 13px sentence case. `cn()` knows the custom sizes (see

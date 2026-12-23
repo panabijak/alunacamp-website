@@ -72,8 +72,8 @@ export function FirstTimerSection() {
           aside={
             <p>
               Aluna&apos;s own <span lang="ms">Panduan Newbie</span>. Tick things off as you pack;
-              your ticks stay on this device. Booking a camp package? Skip the tent, mattress and
-              pillow: they&apos;re provided.
+              your ticks stay on this device. Renting a tent from us? Then there&apos;s no need to
+              pack one.
             </p>
           }
         />

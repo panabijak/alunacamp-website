@@ -1,10 +1,14 @@
 import { siteConfig } from "@/config/site";
+import { tentRentals } from "@/content/tent-rentals";
 import { getAccommodations, getAddOns } from "@/lib/content";
-import { getWhatsAppHref } from "@/lib/cta";
 import { localImage } from "@/lib/images";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { AccommodationCard, UpcomingAccommodationRow } from "@/components/cards/accommodation-card";
+import {
+  AccommodationCard,
+  Price,
+  UpcomingAccommodationRow,
+} from "@/components/cards/accommodation-card";
 import { AddOnsList } from "@/components/cards/add-ons-panel";
 
 /** Pitch photo shown for an open package that has no cover photo of its own yet. */
@@ -42,8 +46,8 @@ function SubBlock({
 }
 
 /**
- * Tents and prices on the olive ground: the large butter title, the two open
- * packages as framed butter cards, then add-ons, what's coming and the small
+ * Stays and prices on the olive ground: the large butter title, the open
+ * camps and rooms as framed cards, then tent rental, add-ons, what's coming and the small
  * print as ruled sub-blocks.
  */
 export async function StaySection() {
@@ -52,10 +56,6 @@ export async function StaySection() {
 
   const open = accommodations.filter((a) => a.status === "open");
   const upcoming = accommodations.filter((a) => a.status !== "open");
-  const ownTentHref = getWhatsAppHref(
-    "Hi Aluna! I'd like to bring my own tent. What's the rate for that?",
-  );
-
   return (
     <Section id="stay" tone="olive" aria-labelledby="stay-title">
       <div className="container-page">
@@ -64,13 +64,13 @@ export async function StaySection() {
           tone="dark"
           title={
             <>
-              <span className="script">Tents</span> and prices
+              <span className="script">Stays</span> and prices
             </>
           }
           aside={
             <p>
-              Your tent, air mattress and air pillow are provided with every camp package. Prices
-              are per tent, in RM.
+              Camp prices are for the pitch only: bring your own tent or rent one from us. Or stay
+              in an air-conditioned clubhouse room. All prices in RM.
             </p>
           }
         />
@@ -87,6 +87,20 @@ export async function StaySection() {
         </div>
 
         <div className="mt-20 space-y-14 md:mt-28 md:space-y-20">
+          <SubBlock id="tent-rental-title" title="Tent rental" note="Add a tent to your pitch.">
+            <ul className="border-t border-butter-100/20">
+              {tentRentals.map((option) => (
+                <li
+                  key={option.label}
+                  className="flex items-baseline justify-between gap-4 border-b border-butter-100/20 py-4"
+                >
+                  <span className="font-serif text-h4">{option.label}</span>
+                  <Price option={option} />
+                </li>
+              ))}
+            </ul>
+          </SubBlock>
+
           {addOns.length > 0 && (
             <SubBlock
               id="add-ons-title"
@@ -118,21 +132,6 @@ export async function StaySection() {
                 Promo prices show the usual price crossed out; please confirm rates and dates when
                 you book.
               </p>
-              {ownTentHref && (
-                <p>
-                  Bringing your own tent? That rate isn&apos;t set yet,{" "}
-                  <a
-                    href={ownTentHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-draw text-butter-100"
-                  >
-                    ask us on WhatsApp
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  .
-                </p>
-              )}
             </div>
           </SubBlock>
         </div>
