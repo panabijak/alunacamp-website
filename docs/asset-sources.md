@@ -42,12 +42,14 @@ responsive AVIF/WebP versions automatically.
 | `public/assets/aluna/gallery/sunset-behind-the-gazebo.jpg`   | 2048×1536 | `/PHOTOS/IMG_20261124_183909.jpg`                 | Gallery                                           |
 | `public/assets/aluna/gallery/sand-pitch-under-palms.jpg`     | 2048×1365 | `/PHOTOS/DSCF2820.JPG`                            | Gallery                                           |
 | `public/assets/aluna/gallery/pink-blossoms.jpg`              | 2048×1536 | `/PHOTOS/DSCF2808.JPG` (cropped)                  | Gallery                                           |
-| `public/assets/aluna/gallery/sausages-on-the-grill.jpg`      | 2048×1365 | `/PHOTOS/Aluna opening stayover/DSCF2922.JPG`     | Gallery                                           |
+| `public/assets/aluna/gallery/sausages-on-the-grill.jpg`      | 2048×1365 | `/PHOTOS/Aluna opening stayover/DSCF2922.JPG`     | Gallery (lightbox)                                |
 | `public/assets/aluna/gallery/butterfly-on-wildflowers.jpg`   | 1536×2048 | `/PHOTOS/IMG_20261118_115202.jpg`                 | Gallery (lightbox)                                |
 | `public/assets/aluna/gallery/sunlight-through-leaves.jpg`    | 2048×1365 | `/PHOTOS/DSCF2807.JPG`                            | Gallery (lightbox)                                |
 | `public/assets/aluna/gallery/steps-through-the-garden.jpg`   | 1365×2048 | `/PHOTOS/DSCF2803.JPG`                            | Gallery (lightbox)                                |
 | `public/assets/aluna/gallery/blue-hour-hills.jpg`            | 1536×2048 | `/PHOTOS/Lenggeng Photos/IMG_20261124_184613.jpg` | Gallery (lightbox)                                |
 | `public/assets/aluna/gallery/aluna-stone-sign.jpg`           | 2048×1365 | `/PHOTOS/DSCF2793.JPG`                            | Gallery (lightbox)                                |
+| `public/assets/aluna/gallery/clubhouse-pool-table.jpg`       | 1365×2048 | `/PHOTOS/Aluna opening stayover/DSCF2960.JPG`     | Gallery                                           |
+| `public/assets/aluna/gallery/clubhouse-lounge.jpg`           | 1365×2048 | `/PHOTOS/Aluna opening stayover/DSCF2946.JPG`     | Gallery (lightbox)                                |
 
 Clubhouse rooms (sent by the owner, in `public/assets/aluna/facilities/`):
 `clubhouse-queen-room.jpg` and `clubhouse-queen-single-room.jpg` are **AI-edited**

@@ -9,8 +9,8 @@ export const facilities: FacilitySource[] = [
     id: "clubhouse",
     name: { en: "Clubhouse", ms: "Clubhouse" },
     description: {
-      en: "Air-conditioned rooms you can book now. A shared space for every guest, with toys and board games, is coming soon; a coffee machine, a freezer and food are planned.",
-      ms: "Bilik berhawa dingin yang boleh ditempah sekarang. Ruang bersama untuk semua tetamu, lengkap dengan mainan dan permainan papan, akan dibuka tidak lama lagi; mesin kopi, peti sejuk beku dan makanan juga dalam perancangan.",
+      en: "Air-conditioned rooms you can book, and a shared space now open to every guest, with seating, a pool table, toys and board games. A coffee machine, a freezer and food are planned.",
+      ms: "Bilik berhawa dingin yang boleh ditempah, dan ruang bersama yang kini dibuka untuk semua tetamu, lengkap dengan tempat duduk, meja pool, mainan dan permainan papan. Mesin kopi, peti sejuk beku dan makanan masih dalam perancangan.",
     },
     displayOrder: 1,
   },

@@ -15,7 +15,6 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
       or does a tent rental include them? The site no longer says they are.
 - [ ] Queen + Single Room: a photo that shows the single bed.
 - [ ] Clubhouse rooms: confirm each has its own bathroom, and how many guests fit.
-- [ ] Clubhouse shared space: is it open yet? The site still says "coming soon".
 - [ ] Is Luxe Camp's tent the bell tent in the photos? Aluna said to show it for now (unconfirmed).
 - [ ] **Basic Camp photo.** The card now shows the sandy path between the coconut palms
       (`gallery/sandy-path-coconut-palms.jpg`), chosen by the site owner. A photo of a Basic Camp
@@ -69,8 +68,9 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 - **Activities:** campfire, movie night (projector), ping pong, frisbee, darts, bowling kampung,
   mini football, bubbles for kids, healing chairs
 - **Toilets:** Basic Camp uses shared toilets; Luxe Camp has a private toilet
-- **Clubhouse:** rooms are bookable. A shared space for every guest, where toys and board games
-  are kept, with a coffee machine, freezer and food planned.
+- **Clubhouse:** rooms are bookable. The shared space is open to every guest (confirmed by the
+  owner, December 2026), with seating, a pool table, toys and board games. A coffee machine,
+  freezer and food are planned.
 - **Check-in 3:00 pm, check-out 12:00 pm**
 - **Driving time from Kuala Lumpur:** about 1 hr 10 min (measured by Aluna at midday)
 - **Social:** [Instagram](https://www.instagram.com/alunacampsite/),
