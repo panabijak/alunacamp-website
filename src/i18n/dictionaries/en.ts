@@ -28,6 +28,7 @@ export const en = {
   nav: {
     stay: "Stay",
     experience: "Things to do",
+    facilities: "Facilities",
     gallery: "Photos",
     firstTime: "First trip",
     visit: "Visit",
@@ -114,8 +115,15 @@ export const en = {
     titleRest: "to do",
     intro:
       "Games on the lawn by day, the fire and the projector after dark, with room for the whole family.",
-    onSite: "On site",
-    onSiteNote: "What you'll find when you arrive.",
+    onSite: "Facilities",
+    onSiteNote: "What's here, and what to bring.",
+  },
+  clubhouse: {
+    titleScript: "Relax",
+    titleRest: "at the clubhouse",
+    intro: "Always open to every guest, whether you're camping or staying in a room.",
+    rooms: "See the clubhouse rooms",
+    viewer: "Clubhouse photo viewer",
   },
   gallery: {
     titleScript: "Photos",

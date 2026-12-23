@@ -25,14 +25,119 @@ const photo = (
 
 export const galleryImages: GalleryImageSource[] = [
   photo(
+    "gallery/garden-and-palms.jpg",
+    {
+      en: "Sunlit coconut palms and garden at Aluna, with the Aluna sign on a stone wall behind",
+      ms: "Pohon kelapa dan taman Aluna disinari matahari, dengan papan tanda Aluna pada dinding batu di belakang",
+    },
+    "campsite",
+    1,
+    { en: "Green all around", ms: "Hijau di sekeliling" },
+  ),
+  photo(
+    "gallery/campsite-cat.jpg",
+    {
+      en: "A black and white cat stretched out beside a low brick wall",
+      ms: "Seekor kucing hitam putih berbaring di tepi tembok bata yang rendah",
+    },
+    "moments",
+    2,
+    { en: "Taking it easy", ms: "Berehat santai" },
+  ),
+  photo(
+    "gallery/charcoal-flames.jpg",
+    {
+      en: "Flames rising from glowing charcoal in a barrel grill",
+      ms: "Api marak dari arang yang membara di dalam pemanggang tong",
+    },
+    "moments",
+    3,
+    { en: "Glowing charcoal", ms: "Arang yang membara" },
+  ),
+  photo(
+    "gallery/sunset-behind-the-gazebo.jpg",
+    {
+      en: "A red-roofed gazebo and palms against a golden sunset, with hills in the distance",
+      ms: "Gazebo beratap merah dan pokok palma berlatarkan matahari terbenam keemasan, dengan perbukitan di kejauhan",
+    },
+    "nature",
+    4,
+    { en: "Sunset by the gazebo", ms: "Senja di tepi gazebo" },
+  ),
+  photo(
     "gallery/shaded-walkways.jpg",
     {
       en: "Shaded walkways winding between coconut palms",
       ms: "Laluan teduh yang berliku di antara pohon kelapa",
     },
     "campsite",
-    1,
+    5,
     { en: "Shaded walkways", ms: "Laluan teduh" },
+  ),
+  photo(
+    "gallery/pink-blossoms.jpg",
+    {
+      en: "Bright pink blossoms in the garden, with palms and a hill behind",
+      ms: "Bunga merah jambu terang di taman, dengan pokok palma dan bukit di belakang",
+    },
+    "nature",
+    6,
+    { en: "The garden in bloom", ms: "Taman sedang berbunga" },
+  ),
+  photo(
+    "gallery/sausages-on-the-grill.jpg",
+    {
+      en: "A row of sausages browning on a charcoal grill",
+      ms: "Sebaris sosej sedang dipanggang di atas pemanggang arang",
+    },
+    "moments",
+    7,
+    { en: "Sausages on the grill", ms: "Sosej di atas pemanggang" },
+  ),
+  photo(
+    "gallery/butterfly-on-wildflowers.jpg",
+    {
+      en: "A brown butterfly resting on small purple wildflowers",
+      ms: "Rama-rama perang hinggap pada bunga liar ungu yang kecil",
+    },
+    "nature",
+    8,
+  ),
+  photo(
+    "gallery/sunlight-through-leaves.jpg",
+    {
+      en: "Sunlight breaking through bright green leaves, seen from below",
+      ms: "Cahaya matahari menembusi dedaun hijau terang, dilihat dari bawah",
+    },
+    "nature",
+    9,
+  ),
+  photo(
+    "gallery/steps-through-the-garden.jpg",
+    {
+      en: "Concrete steps with black railings leading down through leafy trees",
+      ms: "Tangga konkrit berpagar hitam menuruni kawasan pokok yang rendang",
+    },
+    "campsite",
+    10,
+  ),
+  photo(
+    "gallery/blue-hour-hills.jpg",
+    {
+      en: "The last light of day over dark blue hills and palms",
+      ms: "Cahaya terakhir hari di atas perbukitan biru gelap dan pokok palma",
+    },
+    "nature",
+    11,
+  ),
+  photo(
+    "gallery/aluna-stone-sign.jpg",
+    {
+      en: "The green Aluna Campsite sign on a natural stone wall",
+      ms: "Papan tanda hijau Aluna Campsite pada dinding batu semula jadi",
+    },
+    "campsite",
+    12,
   ),
   photo(
     "gallery/valley-and-mountains.jpg",
@@ -41,7 +146,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Lembah hijau dan banjaran gunung berlapis di bawah langit cerah berawan",
     },
     "nature",
-    2,
+    13,
     { en: "Lenggeng's hills", ms: "Perbukitan Lenggeng" },
   ),
   photo(
@@ -51,7 +156,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Bunga liar ungu kecil di celah rumput, dengan padang tapak perkhemahan di belakang",
     },
     "nature",
-    3,
+    14,
     { en: "Wildflowers in the grass", ms: "Bunga liar di celah rumput" },
   ),
   photo(
@@ -61,7 +166,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Dua orang di sebelah pemanggang arang di teres yang menghadap perbukitan pada waktu senja",
     },
     "moments",
-    4,
+    15,
     { en: "Evenings outdoors", ms: "Petang di luar" },
   ),
   photo(
@@ -71,7 +176,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Pokok rendang dan padang rumput di Aluna, dengan bukit hijau di bawah langit cerah",
     },
     "campsite",
-    5,
+    16,
     { en: "Shade and open lawns", ms: "Teduhan dan padang rumput" },
   ),
   photo(
@@ -81,7 +186,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Padang rumput hijau yang luas di bawah langit berawan putih",
     },
     "nature",
-    6,
+    17,
     { en: "Room to breathe", ms: "Ruang lapang" },
   ),
   photo(
@@ -91,7 +196,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Bangku dan meja bata menghadap pepohon dan bukit berhutan",
     },
     "nature",
-    7,
+    18,
     { en: "A seat with a view", ms: "Tempat duduk berpemandangan" },
   ),
   photo(
@@ -101,7 +206,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Kawasan Aluna dalam cahaya petang yang lembut, dengan perbukitan di belakang",
     },
     "nature",
-    8,
+    19,
   ),
   photo(
     "gallery/valley-view.jpg",
@@ -110,10 +215,8 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Pemandangan bukit dan lembah dari atas pucuk pokok pada petang yang cerah",
     },
     "nature",
-    9,
+    20,
   ),
-  // Shown in other homepage sections (Basic Camp, the photo band, About), so
-  // they come last: the grid skips them without shifting the tile shapes above.
   photo(
     "gallery/sandy-path-coconut-palms.jpg",
     {
@@ -121,8 +224,20 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Laluan berpasir yang dihiasi pohon kelapa dan pokok renek berbunga",
     },
     "campsite",
-    10,
+    21,
     { en: "Walks between the palms", ms: "Bersiar di celah pohon kelapa" },
+  ),
+  // Shown in other homepage sections (Basic Camp, the photo band), so
+  // they come last: the grid skips them without shifting the tile shapes above.
+  photo(
+    "gallery/sand-pitch-under-palms.jpg",
+    {
+      en: "A sand-filled camping pitch on the lawn, framed by coconut palms",
+      ms: "Tapak khemah berpasir di atas padang rumput, dibingkai pohon kelapa",
+    },
+    "campsite",
+    22,
+    { en: "A Basic Camp pitch", ms: "Tapak Basic Camp" },
   ),
   photo(
     "gallery/dusk-over-the-hills.jpg",
@@ -131,7 +246,7 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Cahaya senja yang lembut di atas bukit berhutan sekitar Aluna",
     },
     "nature",
-    11,
+    23,
     { en: "Dusk over the hills", ms: "Senja di atas bukit" },
   ),
   photo(
@@ -141,6 +256,6 @@ export const galleryImages: GalleryImageSource[] = [
       ms: "Setandan kelapa di pohon, dilihat dari bawah",
     },
     "nature",
-    12,
+    24,
   ),
 ];

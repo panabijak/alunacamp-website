@@ -32,6 +32,7 @@ type MobileMenuProps = {
 /**
  * Full-screen mobile navigation built on the native <dialog> element, which
  * provides focus trapping, Escape-to-close and focus restoration for free.
+ * Rows tighten on short screens so the whole menu fits without scrolling.
  */
 export function MobileMenu({
   locale,
@@ -86,13 +87,13 @@ export function MobileMenu({
             </button>
           </div>
 
-          <nav aria-label={labels.nav} className="flex-1 pt-4">
+          <nav aria-label={labels.nav} className="flex-1 pt-4 [@media(max-height:48rem)]:pt-2">
             <ul className="divide-y divide-(--border) border-b border-(--border)">
               {items.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="flex items-center justify-between py-4 font-serif text-[2.25rem] leading-tight text-olive-800 italic"
+                    className="flex items-center justify-between py-4 font-serif text-[2.25rem] leading-tight text-olive-800 italic [@media(max-height:48rem)]:py-2"
                   >
                     {item.label}
                     <ArrowUpRightIcon className="size-5 text-charcoal-500" />

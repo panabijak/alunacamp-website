@@ -16,8 +16,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Things to do: the centred title, then two framed cards in different tints,
- * as a stack: the photograph beside a numbered index of activities, and what's
- * on site.
+ * as a stack: the photograph beside a numbered index of activities, and the
+ * facilities.
  */
 export async function ExperienceSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -92,7 +92,7 @@ export async function ExperienceSection({ locale }: { locale: Locale }) {
           <section
             id="facilities"
             aria-labelledby="facilities-title"
-            className="scroll-mt-(--header-height) card-outer bg-butter-100 text-olive-900"
+            className="scroll-mt-4 card-outer bg-butter-100 text-olive-900"
           >
             <div className="card-inner grid gap-x-6 gap-y-6 lg:grid-cols-12">
               <span
@@ -109,10 +109,13 @@ export async function ExperienceSection({ locale }: { locale: Locale }) {
                 {facilities.length > 0 && (
                   <ul className="divide-y divide-olive-900/20">
                     {facilities.map((facility) => (
-                      <li key={facility.id} className="py-4 first:pt-0">
+                      <li
+                        key={facility.id}
+                        className="py-3.5 first:pt-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-baseline lg:gap-x-6"
+                      >
                         <h4 className="font-serif text-h4">{facility.name}</h4>
                         {facility.description && (
-                          <p className="mt-1.5 max-w-lg text-olive-800">{facility.description}</p>
+                          <p className="mt-1 text-olive-800 lg:mt-0">{facility.description}</p>
                         )}
                       </li>
                     ))}
@@ -121,7 +124,7 @@ export async function ExperienceSection({ locale }: { locale: Locale }) {
                 {!facilitiesListComplete && (
                   <ContentNeeded className="mt-5">
                     {facilities.length > 0
-                      ? "Rest of the facilities list (e.g. showers, parking, electricity)"
+                      ? "Rest of the facilities list (e.g. showers, parking, prayer space, Wi-Fi)"
                       : "Confirmed facilities list (name + short description for each), added as Facility documents in Sanity"}
                   </ContentNeeded>
                 )}

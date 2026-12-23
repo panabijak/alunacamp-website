@@ -147,7 +147,7 @@ Defined as Tailwind v4 tokens in `src/app/globals.css`:
 - **Motion.** The hero enters once on load (`animate-rise`, `animate-fade`).
   Two scroll moments, pure CSS scroll-driven animations: the opening statement
   inks in word by word (`statement-word`), and the **photo band** between the
-  prices and things to do opens from a rounded frame in the page column to
+  clubhouse and things to do opens from a rounded frame in the page column to
   full-bleed (`band-reveal`). Then the hover/press layer (buttons step up 1px
   and press down, arrows nudge 3px, links draw their underline, linked photos
   zoom 1.03 inside their frame). Everything rests under
@@ -254,6 +254,7 @@ page never breaks.
 Activity, Gallery photo, FAQ and Announcement. They match the types
 in `src/types/content.ts`, so add a field to both places at once. Each has
 optional Bahasa Melayu fields (see "Languages").
+The Clubhouse section's photos are local only (`src/content/clubhouse.ts`).
 
 ### Set up
 

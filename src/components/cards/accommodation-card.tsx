@@ -93,7 +93,7 @@ export function AccommodationCard({
   const image = item.coverImage ?? fallbackImage;
 
   return (
-    <article className={cn("card-outer text-olive-900", tints[tint])}>
+    <article id={item.slug} className={cn("card-outer text-olive-900", tints[tint])}>
       <div className="card-inner flex flex-col p-3! md:p-4!">
         {image && item.gallery?.length ? (
           // Rooms: bedroom and bathroom side by side.

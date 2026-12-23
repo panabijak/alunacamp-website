@@ -15,18 +15,17 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
       or does a tent rental include them? The site no longer says they are.
 - [ ] Queen + Single Room: a photo that shows the single bed.
 - [ ] Clubhouse rooms: confirm each has its own bathroom, and how many guests fit.
-- [ ] Clubhouse shared space: is it open yet? The site still says "coming soon".
 - [ ] Is Luxe Camp's tent the bell tent in the photos? Aluna said to show it for now (unconfirmed).
-- [ ] **Basic Camp photo.** The card now shows the sandy path between the coconut palms
-      (`gallery/sandy-path-coconut-palms.jpg`), chosen by the site owner. A photo of a Basic Camp
-      pitch with a tent on it would still show guests exactly what they book.
+- [ ] **Basic Camp photo.** The card now shows the sand pitch (`gallery/sand-pitch-under-palms.jpg`),
+      chosen by the site owner. A photo with a tent on the pitch would be better still.
 - [ ] When the promo ends, or keep showing the usual prices crossed out?
 - [ ] Cabin and caravan: still "coming soon"? Add names, details and photos when ready to announce.
 
 ### Facilities
 
-- [ ] **Rest of the facilities list** (name + one-line description each), e.g. showers, parking,
-      electricity, prayer space, Wi-Fi: only what's true.
+- [ ] **Lights at the pitches.** Planned; update `src/content/facilities.ts` once they are in.
+- [ ] **Clubhouse coffee machine.** It is old, so Aluna will test it first; add it once it works.
+- [ ] Cabin plug points: the cabins have them; say so when the cabins open for booking.
 
 ### Activities
 
@@ -68,15 +67,23 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   - Birthday setup RM100
 - **Activities:** campfire, movie night (projector), ping pong, frisbee, darts, bowling kampung,
   mini football, bubbles for kids, healing chairs
-- **Toilets:** Basic Camp uses shared toilets; Luxe Camp has a private toilet
-- **Clubhouse:** rooms are bookable. A shared space for every guest, where toys and board games
-  are kept, with a coffee machine, freezer and food planned.
+- **Toilets and showers:** Basic Camp uses shared toilets; Luxe Camp has a private toilet. Showers
+  for both, without hot water.
+- **Prayer space, dishwashing sinks and free parking close to the pitches.**
+- **No Wi-Fi;** phone signal is fine on every network.
+- **Clubhouse:** rooms are bookable. The shared space is always open to every guest (confirmed by the
+  owner, December 2026), with dining tables, a pool table, toys, board games and a fridge. Food is
+  planned. The pool
+  in its photo is a fish pond, not for swimming. Its toilets are for every guest, campers included.
+- **Plug points:** at the clubhouse, where campers can charge their phones (and in the cabins, not
+  open yet). None at the camping pitches.
 - **Check-in 3:00 pm, check-out 12:00 pm**
 - **Driving time from Kuala Lumpur:** about 1 hr 10 min (measured by Aluna at midday)
 - **Social:** [Instagram](https://www.instagram.com/alunacampsite/),
   [TikTok](https://www.tiktok.com/@aluna.campsite), [Threads](https://www.threads.com/@alunacampsite),
   and the [first-time checklist post](https://www.threads.com/@alunacampsite/post/DgHIWuiEyqs)
 - Permission to show the people in the gallery photos (`friends-taking-in-the-view`, `evening-grill-overlook`)
+  and in the Clubhouse section (`clubhouse-shared-space`, `clubhouse-indoor-pool`, `clubhouse-playing-pool`; owner, December 2026)
 - Aluna's own tagline _"A little closer to nature."_ (from its launch posts)
 - **Official logo** (from Aluna's "LOGO" Drive folder), vectorised from the Canva PDF as
   `public/assets/aluna/brand/aluna-logo.svg`. Used in the header, mobile menu and footer, recoloured

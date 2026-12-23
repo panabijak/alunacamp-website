@@ -1,6 +1,7 @@
 import { accommodations as localAccommodations } from "@/content/accommodations";
 import { activities as localActivities } from "@/content/activities";
 import { addOns as localAddOns } from "@/content/add-ons";
+import { clubhousePhotos } from "@/content/clubhouse";
 import { facilities as localFacilities } from "@/content/facilities";
 import { galleryImages as localGallery } from "@/content/gallery";
 import type { Locale } from "@/i18n/config";
@@ -62,6 +63,10 @@ export const getGalleryImages = (locale: Locale) =>
   load<GalleryImage>(galleryQuery, "galleryImage", locale, () =>
     localGallery.map((item) => localizeGalleryImage(item, locale)),
   );
+
+/** Local only for now: Sanity has no clubhouse collection yet. */
+export const getClubhousePhotos = async (locale: Locale): Promise<GalleryImage[]> =>
+  clubhousePhotos.map((item) => localizeGalleryImage(item, locale)).sort(byDisplayOrder);
 
 export const getAddOns = (locale: Locale) =>
   load<AddOn>(addOnsQuery, "addOn", locale, () =>
