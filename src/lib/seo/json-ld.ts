@@ -1,11 +1,13 @@
 import { siteConfig } from "@/config/site";
+import { homePath, localeMeta, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 
 /**
  * schema.org Campground (a LocalBusiness subtype) for local SEO.
  * Only confirmed facts are included — add telephone, geo and
  * amenityFeature once Aluna confirms them.
  */
-export function campgroundJsonLd() {
+export function campgroundJsonLd(locale: Locale) {
   const { location, maps, social, contact, stay } = siteConfig;
   const sameAs = [social.instagram, social.tiktok, social.threads, social.facebook].filter(Boolean);
 
@@ -14,8 +16,9 @@ export function campgroundJsonLd() {
     "@type": "Campground",
     "@id": `${siteConfig.url}/#campground`,
     name: siteConfig.name,
-    description: siteConfig.description,
-    url: siteConfig.url,
+    description: getDictionary(locale).meta.description,
+    url: `${siteConfig.url}${homePath(locale) === "/" ? "" : homePath(locale)}`,
+    availableLanguage: Object.values(localeMeta).map((meta) => meta.htmlLang),
     image: `${siteConfig.url}/assets/aluna/hero/mountain-path-morning.jpg`,
     hasMap: maps.url,
     address: {

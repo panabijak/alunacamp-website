@@ -1,3 +1,5 @@
+import type { Localized } from "@/i18n/config";
+
 /**
  * Content types shared by the local fallback content (src/content) and the
  * Sanity data layer (src/lib/sanity). They mirror the Sanity schemas in
@@ -96,4 +98,62 @@ export type Announcement = {
   image?: ImageAsset;
   publishDate?: string;
   active: boolean;
+};
+
+/* ---------------------------------------------------------------------------
+ * Local content is written in both languages (src/content). These "source"
+ * types hold each text as { ms, en }; src/lib/localize.ts turns them into the
+ * plain types above for one language, so components never handle both.
+ * ------------------------------------------------------------------------- */
+
+type Text = Localized;
+
+export type LocalizedImage = Omit<ImageAsset, "alt"> & { alt: Text };
+
+export type PriceOptionSource = Omit<PriceOption, "label"> & { label?: Text };
+
+export type AccommodationSource = Omit<
+  Accommodation,
+  | "name"
+  | "summary"
+  | "coverImage"
+  | "gallery"
+  | "features"
+  | "pricing"
+  | "priceUnit"
+  | "priceNote"
+  | "bookingCta"
+> & {
+  name: Text;
+  summary: Text;
+  coverImage?: LocalizedImage;
+  gallery?: LocalizedImage[];
+  features?: Localized<string[]>;
+  pricing?: PriceOptionSource[];
+  priceUnit?: Text;
+  priceNote?: Text;
+  bookingCta?: { label: Text; href?: string };
+};
+
+export type AddOnSource = Omit<AddOn, "name" | "unit" | "note"> & {
+  name: Text;
+  unit?: Text;
+  note?: Text;
+};
+
+export type FacilitySource = Omit<Facility, "name" | "description" | "image"> & {
+  name: Text;
+  description?: Text;
+  image?: LocalizedImage;
+};
+
+export type ActivitySource = Omit<Activity, "name" | "description" | "image"> & {
+  name: Text;
+  description?: Text;
+  image?: LocalizedImage;
+};
+
+export type GalleryImageSource = Omit<GalleryImage, "alt" | "caption"> & {
+  alt: Text;
+  caption?: Text;
 };

@@ -32,6 +32,15 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 
 - [ ] **Darts.** The note said "rasa ada dekat office" (probably at the office). It is listed on the site for now; confirm or remove it.
 
+### Languages
+
+- [ ] **Review the Bahasa Melayu copy.** All BM text is in `src/i18n/dictionaries/ms.ts`
+      and the `ms:` fields of `src/content/`. Ask Aluna to read it once for tone and wording
+      (for example "Panduan Newbie" as the menu name for the first-timer checklist, "Tempah
+      sekarang" for the booking button).
+- [ ] Once Sanity is connected, fill in the optional "Bahasa Melayu" fields; empty ones
+      show the English text.
+
 ### Other
 
 - [ ] Phone and email, if Aluna wants them shown in addition to WhatsApp

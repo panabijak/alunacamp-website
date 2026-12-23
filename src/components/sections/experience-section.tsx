@@ -1,4 +1,6 @@
 import Image from "next/image";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { getActivities, getFacilities } from "@/lib/content";
 import { localImage } from "@/lib/images";
 import { showContentPlaceholders } from "@/lib/placeholders";
@@ -8,10 +10,7 @@ import { ContentNeeded } from "@/components/ui/content-needed";
 import { facilitiesListComplete } from "@/content/facilities";
 
 /** Shown here; not in the gallery set, so it never repeats. */
-const experienceImage = localImage(
-  "/assets/aluna/gallery/friends-taking-in-the-view.jpg",
-  "Friends sitting together, looking out over the treetops",
-);
+const EXPERIENCE_SRC = "/assets/aluna/gallery/friends-taking-in-the-view.jpg";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -20,8 +19,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * as a stack: the photograph beside a numbered index of activities, and what's
  * on site.
  */
-export async function ExperienceSection() {
-  const [activities, facilities] = await Promise.all([getActivities(), getFacilities()]);
+export async function ExperienceSection({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const experienceImage = localImage(EXPERIENCE_SRC, dict.images.experience);
+  const [activities, facilities] = await Promise.all([
+    getActivities(locale),
+    getFacilities(locale),
+  ]);
   if (activities.length === 0 && facilities.length === 0 && !showContentPlaceholders) return null;
 
   return (
@@ -31,15 +35,11 @@ export async function ExperienceSection() {
           id="experience-title"
           title={
             <>
-              <span className="script">Things</span> to do
+              <span className="script">{dict.experience.titleScript}</span>{" "}
+              {dict.experience.titleRest}
             </>
           }
-          aside={
-            <p>
-              Games on the lawn by day, the fire and the projector after dark, with room for the
-              whole family.
-            </p>
-          }
+          aside={<p>{dict.experience.intro}</p>}
         />
 
         <div className="mt-14 space-y-4 md:mt-20 md:space-y-6">
@@ -101,11 +101,9 @@ export async function ExperienceSection() {
               />
               <div className="lg:col-span-5">
                 <h3 id="facilities-title" className="text-h3 italic">
-                  On site
+                  {dict.experience.onSite}
                 </h3>
-                <p className="mt-3 max-w-sm text-olive-800">
-                  What you&apos;ll find when you arrive.
-                </p>
+                <p className="mt-3 max-w-sm text-olive-800">{dict.experience.onSiteNote}</p>
               </div>
               <div className="lg:col-span-7">
                 {facilities.length > 0 && (

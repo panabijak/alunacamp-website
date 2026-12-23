@@ -1,27 +1,32 @@
 import Image from "next/image";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { getBookingHref, getWhatsAppHref } from "@/lib/cta";
 import { formatRM } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { Accommodation, AccommodationStatus, ImageAsset, PriceOption } from "@/types/content";
+import type { Accommodation, ImageAsset, PriceOption } from "@/types/content";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentNeeded } from "@/components/ui/content-needed";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 
-const statusLabel: Record<AccommodationStatus, string> = {
-  open: "Open now",
-  "coming-soon": "Coming soon",
-  unavailable: "Currently unavailable",
-};
-
 /** "RM69" with the usual price crossed out, announced clearly to screen readers. */
-export function Price({ option, className }: { option: PriceOption; className?: string }) {
+export function Price({
+  option,
+  locale,
+  className,
+}: {
+  option: PriceOption;
+  locale: Locale;
+  className?: string;
+}) {
+  const { card } = getDictionary(locale);
   return (
     <span className={cn("inline-flex items-baseline gap-2 whitespace-nowrap", className)}>
       {option.originalPrice !== undefined && (
         <>
-          <span className="sr-only">Usual price</span>
+          <span className="sr-only">{card.usualPrice}</span>
           <s className="tabular-nums opacity-60">{formatRM(option.originalPrice)}</s>
-          <span className="sr-only">, promo price</span>
+          <span className="sr-only">{card.promoPrice}</span>
         </>
       )}
       <data value={option.price} className="font-medium">
@@ -32,7 +37,8 @@ export function Price({ option, className }: { option: PriceOption; className?: 
 }
 
 /** Ruled price rows: label left, price right in tabular figures. */
-function PriceRows({ item }: { item: Accommodation }) {
+function PriceRows({ item, locale }: { item: Accommodation; locale: Locale }) {
+  const { card } = getDictionary(locale);
   const pricing = item.pricing ?? [];
   if (pricing.length === 0) return <ContentNeeded className="mt-5">Price</ContentNeeded>;
 
@@ -44,9 +50,9 @@ function PriceRows({ item }: { item: Accommodation }) {
           className="flex min-h-12 items-baseline justify-between gap-4 border-b border-olive-900/20 py-3 text-[1.0625rem]"
         >
           <span className="text-olive-800">
-            {option.label ?? (item.priceUnit ? `Price ${item.priceUnit}` : "Price")}
+            {option.label ?? (item.priceUnit ? card.priceWithUnit(item.priceUnit) : card.price)}
           </span>
-          <Price option={option} />
+          <Price option={option} locale={locale} />
         </li>
       ))}
     </ul>
@@ -68,8 +74,10 @@ export function AccommodationCard({
   item,
   fallbackImage,
   tint = "butter",
+  locale,
 }: {
   item: Accommodation;
+  locale: Locale;
   /** Used when the package has no cover photo of its own yet. */
   fallbackImage?: ImageAsset;
   tint?: keyof typeof tints;
@@ -77,11 +85,11 @@ export function AccommodationCard({
   const isOpen = item.status === "open";
   const onPromo = (item.pricing ?? []).some((p) => p.originalPrice !== undefined);
   const multiple = (item.pricing?.length ?? 0) > 1;
+  const { card, whatsapp } = getDictionary(locale);
   const href = isOpen
-    ? (item.bookingCta?.href ?? getBookingHref(item.name))
-    : (getWhatsAppHref(`Hi Aluna! I'd like to know more about the ${item.name}.`) ??
-      getBookingHref(item.name));
-  const label = isOpen ? (item.bookingCta?.label ?? `Book ${item.name}`) : `Ask about ${item.name}`;
+    ? (item.bookingCta?.href ?? getBookingHref(locale, item.name))
+    : (getWhatsAppHref(whatsapp.askAbout(item.name)) ?? getBookingHref(locale, item.name));
+  const label = isOpen ? (item.bookingCta?.label ?? card.book(item.name)) : card.ask(item.name);
   const image = item.coverImage ?? fallbackImage;
 
   return (
@@ -133,16 +141,16 @@ export function AccommodationCard({
             <h3 className="text-h3">{item.name}</h3>
             {onPromo && (
               <span className="shrink-0 rounded-full bg-lime-400 px-3 py-1 text-sm font-medium whitespace-nowrap text-olive-950">
-                Promo price
+                {card.promo}
               </span>
             )}
           </div>
           <p className="mt-3 max-w-md text-olive-800">
             {item.summary}
-            {multiple && item.priceUnit && <> Prices {item.priceUnit}.</>}
+            {multiple && item.priceUnit && <> {card.pricesUnit(item.priceUnit)}</>}
           </p>
 
-          <PriceRows item={item} />
+          <PriceRows item={item} locale={locale} />
           {item.priceNote && <p className="mt-3 text-olive-800">{item.priceNote}</p>}
 
           {item.features && item.features.length > 0 ? (
@@ -158,7 +166,7 @@ export function AccommodationCard({
           )}
 
           <div className="mt-auto pt-8">
-            <ButtonLink href={href} variant="link">
+            <ButtonLink href={href} locale={locale} variant="link">
               {label} <ArrowUpRightIcon />
             </ButtonLink>
           </div>
@@ -169,19 +177,26 @@ export function AccommodationCard({
 }
 
 /** A plain ruled row for a stay that isn't bookable yet, with prices when they're set. */
-export function UpcomingAccommodationRow({ item }: { item: Accommodation }) {
+export function UpcomingAccommodationRow({
+  item,
+  locale,
+}: {
+  item: Accommodation;
+  locale: Locale;
+}) {
+  const { card, whatsapp, a11y } = getDictionary(locale);
   const pricing = item.pricing ?? [];
   const lowest = pricing.length
     ? pricing.reduce((min, p) => (p.price < min.price ? p : min), pricing[0])
     : undefined;
-  const ask = getWhatsAppHref(`Hi Aluna! I'd like to know more about the ${item.name}.`);
+  const ask = getWhatsAppHref(whatsapp.askAbout(item.name));
 
   return (
     <li className="border-b border-butter-100/20 py-5">
       <div>
         <h4 className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-serif text-h4">{item.name}</span>
-          <span className="pill text-butter-100/85">{statusLabel[item.status]}</span>
+          <span className="pill text-butter-100/85">{card.status[item.status]}</span>
         </h4>
         <p className="mt-1.5 text-butter-100/75">
           {item.summary}
@@ -191,7 +206,7 @@ export function UpcomingAccommodationRow({ item }: { item: Accommodation }) {
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 empty:hidden">
         {lowest && (
           <p className="text-butter-100/90">
-            From <Price option={lowest} />{" "}
+            {card.from} <Price option={lowest} locale={locale} />{" "}
             {item.priceUnit && <span className="text-butter-100/70">{item.priceUnit}</span>}
           </p>
         )}
@@ -202,8 +217,8 @@ export function UpcomingAccommodationRow({ item }: { item: Accommodation }) {
             rel="noopener noreferrer"
             className="relative link-draw text-butter-100 after:absolute after:inset-x-0 after:-inset-y-2.5"
           >
-            Ask about {item.name}
-            <span className="sr-only"> (opens WhatsApp in a new tab)</span>
+            {card.ask(item.name)}
+            <span className="sr-only"> {a11y.opensWhatsApp}</span>
           </a>
         )}
       </div>

@@ -1,11 +1,12 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { displayOrder, imageWithAlt } from "./fields";
+import { displayOrder, imageWithAlt, malay, malayFieldset } from "./fields";
 
 export const accommodation = defineType({
   name: "accommodation",
   title: "Accommodation",
   type: "document",
   description: "A way to stay at Aluna — Campsite today; Cabin, Caravan and more later.",
+  fieldsets: [malayFieldset],
   fields: [
     defineField({
       name: "name",
@@ -72,6 +73,12 @@ export const accommodation = defineType({
               description: "e.g. “4 pax” or “End room”. Leave blank if there is only one price.",
             }),
             defineField({
+              name: "labelMs",
+              title: "Option (BM)",
+              type: "string",
+              description: "Optional, e.g. “4 orang”. Leave empty to use the English option.",
+            }),
+            defineField({
               name: "price",
               title: "Price (RM)",
               type: "number",
@@ -119,6 +126,12 @@ export const accommodation = defineType({
           initialValue: "Book Your Stay",
         }),
         defineField({
+          name: "labelMs",
+          title: "Label (BM)",
+          type: "string",
+          description: "Optional. Leave empty to use the English label.",
+        }),
+        defineField({
           name: "href",
           title: "Link (optional)",
           type: "url",
@@ -126,6 +139,18 @@ export const accommodation = defineType({
         }),
       ],
     }),
+    malay("name", "Name"),
+    malay("summary", "Summary", "text"),
+    defineField({
+      name: "featuresMs",
+      title: "What's included (BM)",
+      type: "array",
+      of: [{ type: "string" }],
+      fieldset: "malay",
+      description: "Optional. Leave empty to use the English list.",
+    }),
+    malay("priceUnit", "Price unit"),
+    malay("priceNote", "Price note"),
     displayOrder,
   ],
   orderings: [

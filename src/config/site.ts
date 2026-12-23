@@ -9,6 +9,8 @@
  * (or hides the element when placeholders are switched off).
  */
 
+import type { Localized } from "@/i18n/config";
+
 /**
  * Public site URL for canonical links, sitemap, Open Graph and structured data.
  * 1. NEXT_PUBLIC_SITE_URL — set this once Aluna has its own domain.
@@ -25,11 +27,7 @@ function siteUrl() {
 export const siteConfig = {
   name: "Aluna Campsite",
   shortName: "Aluna",
-  tagline: "Your little escape into nature.",
-  description:
-    "Aluna Campsite is a nature campsite in Lenggeng, Negeri Sembilan, about 1 hr 10 min from Kuala Lumpur. Camp beneath coconut palms or stay in a clubhouse room, with campfires, movie nights and room for the whole family.",
   url: siteUrl(),
-  locale: "en_MY",
 
   /**
    * Address as listed on Aluna's official Google Maps place (resolved from the
@@ -56,15 +54,15 @@ export const siteConfig = {
     whatsappNumber: "601133458593" as string | null,
     /** How the number is shown on the page. */
     whatsappDisplay: "+60 11-3345 8593",
-    whatsappMessage: "Hi Aluna! I'd like to ask about Aluna Campsite.",
     phone: null as string | null,
     email: null as string | null,
   },
 
   /** Confirmed by Aluna. */
   stay: {
-    checkIn: "3:00 pm",
-    checkOut: "12:00 pm",
+    /** As written on the page, per language. */
+    checkIn: { en: "3:00 pm", ms: "3.00 petang" } satisfies Localized,
+    checkOut: { en: "12:00 pm", ms: "12.00 tengah hari" } satisfies Localized,
     /** schema.org format */
     checkInTime: "15:00",
     checkOutTime: "12:00",
@@ -72,7 +70,8 @@ export const siteConfig = {
 
   /** Measured by Aluna (Google Maps, midday, KL → Aluna). Traffic varies. */
   travel: {
-    fromKualaLumpur: "about 1 hr 10 min",
+    /** Approximate drive time; the page adds "about" / "kira-kira". */
+    fromKualaLumpur: { en: "1 hr 10 min", ms: "1 jam 10 minit" } satisfies Localized,
   },
 
   booking: {

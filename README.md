@@ -6,7 +6,9 @@ six questions quickly:
 _what is Aluna, where is it, why visit, where can I stay, what can I do, and
 how do I book?_
 
-The site is built from scratch. There is no WordPress.
+The site is built from scratch. There is no WordPress. It is bilingual:
+**Bahasa Melayu** (the default, at `/`) and **English** (at `/en`); see
+"Languages" below.
 
 ---
 
@@ -66,8 +68,13 @@ Site settings.
 
 ```
 src/
-├── app/                    routes, root layout, 404, sitemap, robots, icons, OG image
+├── app/
+│   ├── [lang]/             root layout, home page and 404, once per language (ms, en)
+│   └── …                   sitemap, robots, icons (shared by both languages)
+├── i18n/                   locales, dictionaries/ (ms.ts, en.ts), shared strings
+├── proxy.ts                language routing (BM at "/", English at "/en", cookie)
 ├── components/
+│   ├── i18n/               BM | EN language switcher
 │   ├── layout/             site header & footer, Section, SectionHeading
 │   ├── navigation/         desktop nav, mobile menu (<dialog>), header scroll state
 │   ├── booking/            book button (one wording), phone booking bar
@@ -83,7 +90,8 @@ src/
 │   ├── sanity/             client, cached fetch, GROQ queries
 │   ├── seo/                metadata helper, JSON-LD (schema.org Campground)
 │   ├── utils/              cn(), sorting helpers
-│   ├── content.ts          data access: Sanity → local fallback
+│   ├── content.ts          data access per language: Sanity → local fallback
+│   ├── localize.ts         bilingual local content → one language
 │   ├── cta.ts              booking / WhatsApp / directions links
 │   └── images.ts           localImage() helper reading the manifest
 └── types/                  shared content types
@@ -194,6 +202,44 @@ Which Drive file each web image came from is recorded in
 [`docs/asset-sources.md`](docs/asset-sources.md). Once Sanity is live, editors
 upload photos directly in the Studio and Sanity's CDN handles them.
 
+## Languages
+
+The site is in **Bahasa Melayu** (default) and **English**. The Malay copy is
+written for Malaysian visitors (warm, plain, not word-for-word); brand names
+and established terms stay as they are (Aluna Campsite, Basic Camp, Luxe
+Camp, clubhouse, WhatsApp, Google Maps, Threads), and Aluna's own "Panduan
+Newbie" names the first-timer checklist.
+
+- **Routes.** `/` is Bahasa Melayu and `/en` is English. Both are built from
+  the same pages in `src/app/[lang]/` and prerendered statically. `src/proxy.ts`
+  serves BM at the root (internally from `/ms`), redirects `/ms/...` to the
+  root, and sends a visitor who chose English to `/en`. Browser language is
+  not used: first-time visitors always get BM.
+- **Choosing a language.** The `BM | EN` selector sits in the hero (right of
+  the foot row), the footer's legal row and the phone menu; the header is
+  unchanged. Switching is a client-side navigation (no full reload) that keeps
+  the scroll position, and stores the choice in the `NEXT_LOCALE` cookie for a
+  year, so a returning visitor keeps their language.
+- **Interface text** lives in `src/i18n/dictionaries/en.ts` and `ms.ts`. The
+  Malay file is typed against the English one, so a string missing in either
+  language fails the build. Times and drive time per language are in
+  `src/config/site.ts` (`stay`, `travel`); WhatsApp messages are pre-filled in
+  the visitor's language.
+- **Content** in `src/content/` holds each text as `{ en, ms }` (names,
+  summaries, features, prices' labels, add-ons, activities, facilities,
+  gallery captions and every photo's alt text). `src/lib/localize.ts` turns it
+  into one language for the page.
+- **Sanity.** Every translatable field has an optional Bahasa Melayu twin
+  (`nameMs`, `summaryMs`, `featuresMs`, `altMs`, …) in a "Bahasa Melayu"
+  fieldset. Queries take `$lang` and fall back to the English field when the
+  BM one is empty, so existing documents keep working untouched.
+- **SEO.** `<html lang>` is `ms-MY` or `en-MY`; each language has its own
+  title and description, a canonical URL, `hreflang` links (with
+  `x-default` → BM), its Open Graph locale and its own entry in the sitemap.
+- **Adding a page.** Put it under `src/app/[lang]/`, link it with
+  `localePath(locale, "/path")`, use `createMetadata({ locale, … })`, and add
+  its path to `src/app/sitemap.ts`.
+
 ## Sanity CMS
 
 The site works without Sanity. The data layer (`src/lib/content.ts`) reads from
@@ -206,7 +252,8 @@ page never breaks.
 **Schemas** (`studio/schemaTypes/`): Site settings (singleton), Accommodation
 (with structured prices: option, promo price and usual price), Add-on, Facility,
 Activity, Gallery photo, FAQ and Announcement. They match the types
-in `src/types/content.ts`, so add a field to both places at once.
+in `src/types/content.ts`, so add a field to both places at once. Each has
+optional Bahasa Melayu fields (see "Languages").
 
 ### Set up
 
@@ -227,10 +274,10 @@ and add a webhook route that calls `revalidateTag("sanity")` on publish.
 
 ## SEO
 
-- Metadata, canonical URLs, Open Graph and Twitter cards (`src/app/layout.tsx`, `src/lib/seo/metadata.ts`)
-- `sitemap.xml` and `robots.txt` (`src/app/sitemap.ts`, `src/app/robots.ts`)
+- Metadata per language, canonical URLs, `hreflang`, Open Graph and Twitter cards (`src/app/[lang]/layout.tsx`, `src/lib/seo/metadata.ts`)
+- `sitemap.xml` with both languages, and `robots.txt` (`src/app/sitemap.ts`, `src/app/robots.ts`)
 - schema.org **Campground** JSON-LD using the official Maps link and confirmed address only (`src/lib/seo/json-ld.ts`)
-- A share image cut from the real hero photo (`src/app/opengraph-image.jpg`)
+- A share image cut from the real hero photo (`public/assets/aluna/brand/share.jpg`, alt text per language)
 - Semantic landmarks, a single H1, and descriptive alt text on every photo
 
 ## Deployment (Vercel)

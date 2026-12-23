@@ -15,7 +15,7 @@ function boxesIn(scopeId: string) {
  * storage that is blocked or full is simply skipped. Renders the button that
  * clears every tick.
  */
-export function ChecklistMemory({ scopeId }: { scopeId: string }) {
+export function ChecklistMemory({ scopeId, label }: { scopeId: string; label: string }) {
   useEffect(() => {
     const root = document.getElementById(scopeId);
     if (!root) return;
@@ -59,7 +59,7 @@ export function ChecklistMemory({ scopeId }: { scopeId: string }) {
       onClick={clear}
       className="pill min-h-11 px-5! text-[0.9375rem] font-medium text-butter-100 transition-colors hover:bg-butter-100/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter-100"
     >
-      Clear all ticks
+      {label}
     </button>
   );
 }

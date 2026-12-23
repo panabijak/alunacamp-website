@@ -1,10 +1,11 @@
 import { defineField, defineType } from "sanity";
-import { displayOrder } from "./fields";
+import { displayOrder, malay, malayFieldset } from "./fields";
 
 export const faq = defineType({
   name: "faq",
   title: "FAQ",
   type: "document",
+  fieldsets: [malayFieldset],
   fields: [
     defineField({
       name: "question",
@@ -25,6 +26,8 @@ export const faq = defineType({
       type: "string",
       description: "e.g. Booking, Camping, Getting here",
     }),
+    malay("question", "Question"),
+    malay("answer", "Answer", "text"),
     displayOrder,
   ],
   orderings: [

@@ -1,10 +1,11 @@
 import { defineField, defineType } from "sanity";
-import { displayOrder, imageWithAlt } from "./fields";
+import { displayOrder, imageWithAlt, malay, malayFieldset } from "./fields";
 
 export const activity = defineType({
   name: "activity",
   title: "Activity",
   type: "document",
+  fieldsets: [malayFieldset],
   fields: [
     defineField({
       name: "name",
@@ -14,6 +15,8 @@ export const activity = defineType({
     }),
     defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
     imageWithAlt("image", "Image"),
+    malay("name", "Name"),
+    malay("description", "Description", "text"),
     displayOrder,
   ],
   orderings: [
