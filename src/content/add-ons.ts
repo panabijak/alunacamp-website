@@ -5,12 +5,12 @@ export const addOns: AddOn[] = [
   {
     id: "breakfast",
     name: "Breakfast",
-    price: 10,
+    price: 15,
     unit: "per person",
     note: "Available to all guests.",
     displayOrder: 0,
   },
-  { id: "mattress", name: "Extra air mattress (single)", price: 20, displayOrder: 1 },
+  { id: "mattress", name: "Air mattress (single)", price: 20, displayOrder: 1 },
   {
     id: "bbq-pit",
     name: "BBQ pit",

@@ -11,14 +11,15 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 
 ### Stay
 
-- [ ] **Clubhouse:** photos and an opening date (Aluna will update next week). It shows as
-      "Coming soon" with its prices and an "Ask about Clubhouse" button. Switch it to open once guests can book.
-- [ ] Clubhouse: standard room size, beds, and how many guests it fits
+- [ ] **Air mattress and air pillow.** Camp prices are now pitch only. Are these still included,
+      or does a tent rental include them? The site no longer says they are.
+- [ ] Queen + Single Room: a photo that shows the single bed.
+- [ ] Clubhouse rooms: confirm each has its own bathroom, and how many guests fit.
+- [ ] Clubhouse shared space: is it open yet? The site still says "coming soon".
 - [ ] Is Luxe Camp's tent the bell tent in the photos? Aluna said to show it for now (unconfirmed).
 - [ ] **Basic Camp photo.** The card now shows the sandy path between the coconut palms
       (`gallery/sandy-path-coconut-palms.jpg`), chosen by the site owner. A photo of a Basic Camp
       pitch with a tent on it would still show guests exactly what they book.
-- [ ] **Bring-your-own-tent rate.** Not set yet; the site says "just ask us" for now.
 - [ ] When the promo ends, or keep showing the usual prices crossed out?
 - [ ] Cabin and caravan: still "coming soon"? Add names, details and photos when ready to announce.
 
@@ -44,13 +45,13 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 - Business name, Aluna Campsite, and the official Google Maps location
 - Address from Aluna's Google Maps listing: _Lot 1100A, Kg Ulu Jelatok, 71750 Lenggeng, Negeri Sembilan_
 - **WhatsApp:** +60 11-3345 8593. Every "Book" button opens WhatsApp with a pre-filled message.
-- **Prices** (promo, with the usual price crossed out):
-  - Basic Camp RM69 (usual RM80)
-  - Luxe Camp: 2 pax RM119 (RM149), 4 pax RM159 (RM199), 6 pax RM249 (RM299)
-  - Clubhouse: room RM180 (RM220), end room RM200 (RM250)
+- **Prices** (promo, with the usual price crossed out; December 2026 poster):
+  - Camp pitch only: Basic Camp RM69 (usual RM80), Luxe Camp RM89 (RM100)
+  - Tent rental: 2 pax RM40 (RM50), 4 pax RM80 (RM100), 6 pax RM170 (RM200)
+  - Clubhouse rooms with AC: 1 queen RM250 (RM300), 1 queen + 1 single RM300 (RM350)
 - **Add-ons:**
-  - Breakfast RM10 per person, for all guests
-  - Extra air mattress (single) RM20
+  - Breakfast RM15 per person, for all guests
+  - Air mattress (single) RM20
   - BBQ pit RM35, with tongs and grill mesh; lost items charged separately
   - Charcoal RM10 per kg
   - Fire starter RM3 per 5 pcs
@@ -58,14 +59,9 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   - Birthday setup RM100
 - **Activities:** campfire, movie night (projector), ping pong, frisbee, darts, bowling kampung,
   mini football, bubbles for kids, healing chairs
-- **Camp packages are priced per tent, tent provided** (own-tent rate not set yet)
-  - Basic Camp: tent fits 2 people
-  - Luxe Camp: priced by tent size (2, 4 or 6 pax), set up before arrival
-  - Both: air mattress and air pillow for each guest; extra air mattresses are an add-on
 - **Toilets:** Basic Camp uses shared toilets; Luxe Camp has a private toilet
-- **Clubhouse:** a shared space every guest can use, whatever their package, where toys and board
-  games are kept. A coffee machine, freezer and food are planned. **Not finished yet.** Room prices are per
-  room, per night; the end room is larger and fits one extra guest.
+- **Clubhouse:** rooms are bookable. A shared space for every guest, where toys and board games
+  are kept, with a coffee machine, freezer and food planned.
 - **Check-in 3:00 pm, check-out 12:00 pm**
 - **Driving time from Kuala Lumpur:** about 1 hr 10 min (measured by Aluna at midday)
 - **Social:** [Instagram](https://www.instagram.com/alunacampsite/),

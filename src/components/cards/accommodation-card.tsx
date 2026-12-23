@@ -87,7 +87,27 @@ export function AccommodationCard({
   return (
     <article className={cn("card-outer text-olive-900", tints[tint])}>
       <div className="card-inner flex flex-col p-3! md:p-4!">
-        {image && (
+        {image && item.gallery?.length ? (
+          // Rooms: bedroom and bathroom side by side.
+          <div className="grid grid-cols-2 gap-2">
+            {[image, ...item.gallery.slice(0, 1)].map((photo) => (
+              <div
+                key={photo.src}
+                className="relative aspect-3/4 overflow-hidden rounded-photo bg-cream-200"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  placeholder={photo.blurDataURL ? "blur" : "empty"}
+                  blurDataURL={photo.blurDataURL}
+                  sizes="(min-width: 1440px) 320px, (min-width: 768px) 25vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        ) : image ? (
           <a
             href={href}
             target="_blank"
@@ -106,13 +126,13 @@ export function AccommodationCard({
               className="object-cover transition-transform duration-[400ms] ease-out-soft pointer-fine:group-hover:scale-[1.03] pointer-fine:group-hover:duration-[600ms]"
             />
           </a>
-        )}
+        ) : null}
 
         <div className="flex flex-1 flex-col px-2 pt-6 pb-3 md:px-4 md:pt-8 md:pb-4">
           <div className="flex items-center justify-between gap-4">
             <h3 className="text-h3">{item.name}</h3>
             {onPromo && (
-              <span className="rounded-full bg-lime-400 px-3 py-1 text-sm font-medium text-olive-950">
+              <span className="shrink-0 rounded-full bg-lime-400 px-3 py-1 text-sm font-medium whitespace-nowrap text-olive-950">
                 Promo price
               </span>
             )}
