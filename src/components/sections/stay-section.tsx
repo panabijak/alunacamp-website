@@ -99,7 +99,10 @@ export async function StaySection({ locale }: { locale: Locale }) {
                     className="flex items-baseline justify-between gap-4 border-b border-butter-100/20 py-4"
                   >
                     <span className="font-serif text-h4">{option.label}</span>
-                    <Price option={option} locale={locale} />
+                    <span className="whitespace-nowrap">
+                      <Price option={option} locale={locale} />
+                      <span className="text-butter-100/70"> {stay.tentRentalUnit}</span>
+                    </span>
                   </li>
                 ))}
             </ul>

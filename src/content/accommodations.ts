@@ -15,7 +15,7 @@ export const basicCampCover = localImageL("/assets/aluna/gallery/sand-pitch-unde
 const roomPhoto = (file: string, alt: { en: string; ms: string }) =>
   localImageL(`/assets/aluna/facilities/${file}.jpg`, alt);
 
-const perPitch = { en: "per pitch", ms: "setiap tapak" };
+const perNight = { en: "per night", ms: "untuk satu malam" };
 const perRoomNight = { en: "per room, per night", ms: "untuk satu bilik, satu malam" };
 const roomFeatures = {
   airCon: { en: "Air conditioning", ms: "Penghawa dingin" },
@@ -43,7 +43,7 @@ export const accommodations: AccommodationSource[] = [
     status: "open",
     coverImage: basicCampCover,
     pricing: [{ price: 69, originalPrice: 80 }],
-    priceUnit: perPitch,
+    priceUnit: perNight,
     features: {
       en: ["Pitch only", "Shared toilets"],
       ms: ["Tapak sahaja", "Tandas berkongsi"],
@@ -65,7 +65,7 @@ export const accommodations: AccommodationSource[] = [
       ms: "Khemah loceng kanvas di atas tapak di bawah pohon kelapa di Aluna Campsite",
     }),
     pricing: [{ price: 89, originalPrice: 100 }],
-    priceUnit: perPitch,
+    priceUnit: perNight,
     features: {
       en: ["Pitch only", "Private toilet"],
       ms: ["Tapak sahaja", "Tandas persendirian"],

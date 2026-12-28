@@ -85,6 +85,7 @@ export const en = {
       "Camp prices are for the pitch only: bring your own tent or rent one from us. Or stay in an air-conditioned clubhouse room. All prices in RM.",
     tentRental: "Tent rental",
     tentRentalNote: "Add a tent to your pitch.",
+    tentRentalUnit: "per night",
     addOns: "Add-ons",
     addOnsNote: "Extras for your stay. Mention them when you book.",
     comingSoon: "Coming soon",

@@ -53,7 +53,7 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 - Business name, Aluna Campsite, and the official Google Maps location
 - Address from Aluna's Google Maps listing: _Lot 1100A, Kg Ulu Jelatok, 71750 Lenggeng, Negeri Sembilan_
 - **WhatsApp:** +60 11-3345 8593. Every "Book" button opens WhatsApp with a pre-filled message.
-- **Prices** (promo, with the usual price crossed out; December 2026 poster):
+- **Prices**, all per night (promo, with the usual price crossed out; December 2026 poster):
   - Camp pitch only: Basic Camp RM69 (usual RM80), Luxe Camp RM89 (RM100)
   - Tent rental: 2 pax RM40 (RM50), 4 pax RM80 (RM100), 6 pax RM170 (RM200)
   - Clubhouse rooms with AC: 1 queen RM250 (RM300), 1 queen + 1 single RM300 (RM350)

@@ -37,7 +37,7 @@ export type Accommodation = {
   gallery?: ImageAsset[];
   features?: string[];
   pricing?: PriceOption[];
-  /** What a price covers, e.g. "per tent" or "per room, per night". */
+  /** What a price covers, e.g. "per night" or "per room, per night". */
   priceUnit?: string;
   /** Extra pricing info shown under the prices, e.g. "Breakfast RM10 per person". */
   priceNote?: string;

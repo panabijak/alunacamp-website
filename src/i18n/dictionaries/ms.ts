@@ -88,6 +88,7 @@ export const ms: Dictionary = {
       "Harga berkhemah adalah untuk tapak sahaja: bawa khemah sendiri atau sewa daripada kami. Boleh juga menginap di bilik clubhouse yang berhawa dingin. Semua harga dalam RM.",
     tentRental: "Sewa khemah",
     tentRentalNote: "Tambah khemah untuk tapak anda.",
+    tentRentalUnit: "satu malam",
     addOns: "Tambahan",
     addOnsNote: "Pilihan tambahan untuk penginapan anda. Beritahu kami semasa membuat tempahan.",
     comingSoon: "Akan datang",

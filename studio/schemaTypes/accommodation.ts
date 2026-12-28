@@ -106,7 +106,7 @@ export const accommodation = defineType({
       name: "priceUnit",
       title: "What the price covers",
       type: "string",
-      description: "e.g. “per tent” or “per room, per night”.",
+      description: "e.g. “per night” or “per room, per night”.",
     }),
     defineField({
       name: "priceNote",
