@@ -84,7 +84,7 @@ export const en = {
     intro:
       "Camp prices are for the pitch only: bring your own tent or rent one from us. Or stay in an air-conditioned clubhouse room. All prices in RM.",
     tentRental: "Tent rental",
-    tentRentalNote: "Add a tent to your pitch. Air mattress and pillow included.",
+    tentRentalNote: "Add a tent to your pitch. Air mattress and air pillow included.",
     tentRentalUnit: "per night",
     addOns: "Add-ons",
     addOnsNote: "Extras for your stay. Mention them when you book.",
@@ -143,7 +143,7 @@ export const en = {
     introBefore: "Aluna's own ",
     introTerm: "Panduan Newbie",
     introAfter:
-      ". Tick things off as you pack; your ticks stay on this device. Renting a tent from us? The tent, air mattress and pillow are included, so there's no need to pack them.",
+      ". Tick things off as you pack; your ticks stay on this device. Renting a tent from us? The tent, air mattress and air pillow are included, so there's no need to pack them.",
     showMalayGroupNames: true,
     stillUnsure: "Still unsure?",
     askTitle: "Ask before you pack",
