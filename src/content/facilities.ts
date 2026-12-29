@@ -10,8 +10,8 @@ export const facilities: FacilitySource[] = [
     id: "toilets",
     name: { en: "Toilets and showers", ms: "Tandas dan bilik mandi" },
     description: {
-      en: "Shared toilets for Basic Camp, a private toilet for Luxe Camp, and showers for both. No hot water at the camps; the clubhouse rooms have a water heater.",
-      ms: "Tandas berkongsi untuk Basic Camp, tandas persendirian untuk Luxe Camp, dan bilik mandi untuk kedua-duanya. Tiada air panas di kawasan khemah; bilik clubhouse ada pemanas air.",
+      en: "Shared toilets for Basic Camp, a private toilet for Luxe Camp, and showers for both. No hot water at the camps; each clubhouse room has its own bathroom with a hot shower.",
+      ms: "Tandas berkongsi untuk Basic Camp, tandas persendirian untuk Luxe Camp, dan bilik mandi untuk kedua-duanya. Tiada air panas di kawasan khemah; setiap bilik clubhouse ada bilik air sendiri dengan air panas.",
     },
     displayOrder: 1,
   },

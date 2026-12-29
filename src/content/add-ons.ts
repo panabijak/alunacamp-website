@@ -14,12 +14,14 @@ export const addOns: AddOnSource[] = [
     id: "mattress",
     name: { en: "Air mattress (single)", ms: "Tilam angin (single)" },
     price: 20,
+    unit: { en: "per stay", ms: "sekali bayar" },
     displayOrder: 1,
   },
   {
     id: "bbq-pit",
     name: { en: "BBQ pit", ms: "Pemanggang BBQ" },
     price: 35,
+    unit: { en: "per stay", ms: "sekali bayar" },
     note: {
       en: "Comes with charcoal tongs and a grill mesh. Lost items are charged separately.",
       ms: "Disertakan penyepit arang dan jaring pemanggang. Barang yang hilang dicaj berasingan.",

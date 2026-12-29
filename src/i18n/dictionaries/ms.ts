@@ -87,7 +87,8 @@ export const ms: Dictionary = {
     intro:
       "Harga berkhemah adalah untuk tapak sahaja: bawa khemah sendiri atau sewa daripada kami. Boleh juga menginap di bilik clubhouse yang berhawa dingin. Semua harga dalam RM.",
     tentRental: "Sewa khemah",
-    tentRentalNote: "Tambah khemah untuk tapak anda.",
+    tentRentalNote: "Tambah khemah untuk tapak anda. Tilam dan bantal angin termasuk sekali.",
+    tentRentalUnit: "satu malam",
     addOns: "Tambahan",
     addOnsNote: "Pilihan tambahan untuk penginapan anda. Beritahu kami semasa membuat tempahan.",
     comingSoon: "Akan datang",
@@ -143,7 +144,7 @@ export const ms: Dictionary = {
     titleScript: "Panduan",
     titleRest: "Newbie",
     introBefore:
-      "Senarai semak untuk kali pertama berkhemah, disediakan oleh Aluna sendiri. Tandakan barang sambil anda berkemas; tanda anda kekal pada peranti ini. Sewa khemah daripada kami? Tak perlu bawa khemah sendiri.",
+      "Senarai semak untuk kali pertama berkhemah, disediakan oleh Aluna sendiri. Tandakan barang sambil anda berkemas; tanda anda kekal pada peranti ini. Sewa khemah daripada kami? Khemah, tilam dan bantal angin disediakan, jadi tak perlu bawa sendiri.",
     introTerm: "",
     introAfter: "",
     showMalayGroupNames: false,
