@@ -14,6 +14,7 @@ export const addOns: AddOnSource[] = [
     id: "mattress",
     name: { en: "Air mattress (single)", ms: "Tilam angin (single)" },
     price: 20,
+    note: { en: "Already included with tent rental.", ms: "Sudah termasuk dalam sewa khemah." },
     displayOrder: 1,
   },
   {

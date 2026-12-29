@@ -19,7 +19,7 @@ const perNight = { en: "per night", ms: "untuk satu malam" };
 const perRoomNight = { en: "per room, per night", ms: "untuk satu bilik, satu malam" };
 const roomFeatures = {
   airCon: { en: "Air conditioning", ms: "Penghawa dingin" },
-  bathroom: { en: "Bathroom with water heater", ms: "Bilik air dengan pemanas air" },
+  bathroom: { en: "Own bathroom with hot shower", ms: "Bilik air sendiri dengan air panas" },
 };
 
 /**
@@ -94,8 +94,8 @@ export const accommodations: AccommodationSource[] = [
     pricing: [{ price: 250, originalPrice: 300 }],
     priceUnit: perRoomNight,
     features: {
-      en: ["1 queen bed", roomFeatures.airCon.en, roomFeatures.bathroom.en],
-      ms: ["1 katil queen", roomFeatures.airCon.ms, roomFeatures.bathroom.ms],
+      en: ["Sleeps 2", "1 queen bed", roomFeatures.airCon.en, roomFeatures.bathroom.en],
+      ms: ["Untuk 2 orang", "1 katil queen", roomFeatures.airCon.ms, roomFeatures.bathroom.ms],
     },
     displayOrder: 3,
   },
@@ -121,8 +121,18 @@ export const accommodations: AccommodationSource[] = [
     pricing: [{ price: 300, originalPrice: 350 }],
     priceUnit: perRoomNight,
     features: {
-      en: ["1 queen bed + 1 single bed", roomFeatures.airCon.en, roomFeatures.bathroom.en],
-      ms: ["1 katil queen + 1 katil single", roomFeatures.airCon.ms, roomFeatures.bathroom.ms],
+      en: [
+        "Sleeps 3",
+        "1 queen bed + 1 single bed",
+        roomFeatures.airCon.en,
+        roomFeatures.bathroom.en,
+      ],
+      ms: [
+        "Untuk 3 orang",
+        "1 katil queen + 1 katil single",
+        roomFeatures.airCon.ms,
+        roomFeatures.bathroom.ms,
+      ],
     },
     displayOrder: 4,
   },

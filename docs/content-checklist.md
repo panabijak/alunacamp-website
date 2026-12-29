@@ -11,10 +11,8 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 
 ### Stay
 
-- [ ] **Air mattress and air pillow.** Camp prices are now pitch only. Are these still included,
-      or does a tent rental include them? The site no longer says they are.
+- [ ] Air mattress (RM20) and BBQ pit (RM35) add-ons: per night, or once per stay?
 - [ ] Queen + Single Room: a photo that shows the single bed.
-- [ ] Clubhouse rooms: confirm each has its own bathroom, and how many guests fit.
 - [ ] Is Luxe Camp's tent the bell tent in the photos? Aluna said to show it for now (unconfirmed).
 - [ ] **Basic Camp photo.** The card now shows the sand pitch (`gallery/sand-pitch-under-palms.jpg`),
       chosen by the site owner. A photo with a tent on the pitch would be better still.
@@ -55,8 +53,10 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 - **WhatsApp:** +60 11-3345 8593. Every "Book" button opens WhatsApp with a pre-filled message.
 - **Prices**, all per night (promo, with the usual price crossed out; December 2026 poster):
   - Camp pitch only: Basic Camp RM69 (usual RM80), Luxe Camp RM89 (RM100)
-  - Tent rental: 2 pax RM40 (RM50), 4 pax RM80 (RM100), 6 pax RM170 (RM200)
-  - Clubhouse rooms with AC: 1 queen RM250 (RM300), 1 queen + 1 single RM300 (RM350)
+  - Tent rental: 2 pax RM40 (RM50), 4 pax RM80 (RM100), 6 pax RM170 (RM200);
+    air mattress and pillow included
+  - Clubhouse rooms with AC: 1 queen RM250 (RM300), 1 queen + 1 single RM300 (RM350);
+    they sleep 2 and 3, each with its own bathroom and hot shower
 - **Add-ons:**
   - Breakfast RM15 per person, for all guests
   - Air mattress (single) RM20
