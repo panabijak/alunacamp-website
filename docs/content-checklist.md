@@ -11,7 +11,6 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 
 ### Stay
 
-- [ ] Air mattress (RM20) and BBQ pit (RM35) add-ons: per night, or once per stay?
 - [ ] Queen + Single Room: a photo that shows the single bed.
 - [ ] Is Luxe Camp's tent the bell tent in the photos? Aluna said to show it for now (unconfirmed).
 - [ ] **Basic Camp photo.** The card now shows the sand pitch (`gallery/sand-pitch-under-palms.jpg`),
@@ -59,8 +58,8 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
     they sleep 2 and 3, each with its own bathroom and hot shower
 - **Add-ons:**
   - Breakfast RM15 per person, for all guests
-  - Air mattress (single) RM20
-  - BBQ pit RM35, with tongs and grill mesh; lost items charged separately
+  - Air mattress (single) RM20, once per stay
+  - BBQ pit RM35, once per stay, with tongs and grill mesh; lost items charged separately
   - Charcoal RM10 per kg
   - Fire starter RM3 per 5 pcs
   - Full BBQ set RM45
