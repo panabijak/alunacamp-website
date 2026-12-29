@@ -227,7 +227,7 @@ export const galleryImages: GalleryImageSource[] = [
     21,
     { en: "Walks between the palms", ms: "Bersiar di celah pohon kelapa" },
   ),
-  // Shown in other homepage sections (Basic Camp, the photo band), so
+  // Shown in other homepage sections (the photo band), so
   // they come last: the grid skips them without shifting the tile shapes above.
   photo(
     "gallery/sand-pitch-under-palms.jpg",
@@ -237,7 +237,7 @@ export const galleryImages: GalleryImageSource[] = [
     },
     "campsite",
     22,
-    { en: "A Basic Camp pitch", ms: "Tapak Basic Camp" },
+    { en: "Under the palms", ms: "Di bawah pohon kelapa" },
   ),
   photo(
     "gallery/dusk-over-the-hills.jpg",

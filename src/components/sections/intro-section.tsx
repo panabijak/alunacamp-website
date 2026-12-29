@@ -39,12 +39,18 @@ export async function IntroSection({ locale }: { locale: Locale }) {
   // Spread the words across 36% of the statement's pass through the screen.
   const step = `${(36 / words.length).toFixed(3)}%`;
 
-  const lowest = accommodations
+  const prices = accommodations
     .filter((a) => a.status === "open")
     .flatMap((a) =>
       (a.pricing ?? []).map((option) => ({ option, name: a.name, unit: a.priceUnit })),
     )
-    .sort((a, b) => a.option.price - b.option.price)[0];
+    .sort((a, b) => a.option.price - b.option.price);
+  const lowest = prices[0];
+  /** Every stay at that price, e.g. "Saujana, Bayu". */
+  const lowestNames = prices
+    .filter((p) => p.option.price === lowest?.option.price)
+    .map((p) => p.name)
+    .join(", ");
 
   const { travel, stay } = siteConfig;
   const travelTime = travel.fromKualaLumpur[locale];
@@ -58,7 +64,7 @@ export async function IntroSection({ locale }: { locale: Locale }) {
     lowest && {
       label: dict.about.campingFrom,
       value: <data value={lowest.option.price}>{formatRM(lowest.option.price)}</data>,
-      note: `${lowest.name}${lowest.unit ? `, ${lowest.unit}` : ""}${
+      note: `${lowestNames}${lowest.unit ? `, ${lowest.unit}` : ""}${
         lowest.option.originalPrice !== undefined
           ? ` (${dict.about.promoUsually(formatRM(lowest.option.originalPrice))})`
           : ""

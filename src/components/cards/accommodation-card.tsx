@@ -5,6 +5,7 @@ import { getBookingHref, getWhatsAppHref } from "@/lib/cta";
 import { formatRM } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Accommodation, ImageAsset, PriceOption } from "@/types/content";
+import { LightboxProvider, LightboxTrigger } from "@/components/gallery/lightbox";
 import { ButtonLink } from "@/components/ui/button";
 import { ContentNeeded } from "@/components/ui/content-needed";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
@@ -65,10 +66,72 @@ const tints = {
 } as const;
 
 /**
- * One bookable package as a framed card (a tinted card with an inner hairline
- * frame): a rounded 5:4 photograph, the name in the display face, what it is,
- * its prices as ruled rows and what's included as pills. The photograph and
- * the link both book it.
+ * A card's photographs, each opening in the card's own lightbox. Portrait sets
+ * (the rooms) run two-up at 3:4; landscape sets (the campsites) put the first
+ * photograph across the card with the rest two-up under it.
+ */
+function CardPhotos({
+  photos,
+  name,
+  locale,
+}: {
+  photos: ImageAsset[];
+  name: string;
+  locale: Locale;
+}) {
+  const { gallery } = getDictionary(locale);
+  const portrait = photos[0].height > photos[0].width;
+
+  return (
+    <LightboxProvider
+      images={photos}
+      labels={{
+        viewer: `${gallery.viewer}: ${name}`,
+        close: gallery.close,
+        previous: gallery.previous,
+        next: gallery.next,
+        viewLarger: gallery.viewLarger,
+      }}
+    >
+      <ul className="grid grid-cols-2 gap-2">
+        {photos.map((photo, i) => {
+          const lead = !portrait && i === 0;
+          return (
+            <li key={photo.src} className={cn(lead && "col-span-2")}>
+              <LightboxTrigger
+                index={i}
+                label={photo.alt}
+                className={cn(
+                  "group relative block w-full overflow-hidden rounded-photo bg-cream-200",
+                  portrait ? "aspect-3/4" : "aspect-4/3",
+                )}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  placeholder={photo.blurDataURL ? "blur" : "empty"}
+                  blurDataURL={photo.blurDataURL}
+                  sizes={
+                    lead
+                      ? "(min-width: 1440px) 400px, (min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      : "(min-width: 1440px) 200px, (min-width: 1280px) 17vw, (min-width: 768px) 25vw, 50vw"
+                  }
+                  className="object-cover transition-transform duration-[400ms] ease-out-soft pointer-fine:group-hover:scale-[1.03] pointer-fine:group-hover:duration-[600ms]"
+                />
+              </LightboxTrigger>
+            </li>
+          );
+        })}
+      </ul>
+    </LightboxProvider>
+  );
+}
+
+/**
+ * One bookable site or room as a framed card (a tinted card with an inner
+ * hairline frame): its own photographs, the name in the display face, what it
+ * is, its price as a ruled row and what's included as pills.
  */
 export function AccommodationCard({
   item,
@@ -95,49 +158,12 @@ export function AccommodationCard({
   return (
     <article id={item.slug} className={cn("card-outer text-olive-900", tints[tint])}>
       <div className="card-inner flex flex-col p-3! md:p-4!">
-        {image && item.gallery?.length ? (
-          // Rooms: bedroom and bathroom side by side.
-          <div className="grid grid-cols-2 gap-2">
-            {[image, ...item.gallery.slice(0, 1)].map((photo) => (
-              <div
-                key={photo.src}
-                className="relative aspect-3/4 overflow-hidden rounded-photo bg-cream-200"
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  placeholder={photo.blurDataURL ? "blur" : "empty"}
-                  blurDataURL={photo.blurDataURL}
-                  sizes="(min-width: 1440px) 320px, (min-width: 768px) 25vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        ) : image ? (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={-1}
-            aria-hidden="true"
-            className="group relative block aspect-5/4 overflow-hidden rounded-photo bg-cream-200"
-          >
-            <Image
-              src={image.src}
-              alt=""
-              fill
-              placeholder={image.blurDataURL ? "blur" : "empty"}
-              blurDataURL={image.blurDataURL}
-              sizes="(min-width: 1440px) 640px, (min-width: 768px) 50vw, 100vw"
-              className="object-cover transition-transform duration-[400ms] ease-out-soft pointer-fine:group-hover:scale-[1.03] pointer-fine:group-hover:duration-[600ms]"
-            />
-          </a>
-        ) : null}
+        {image && (
+          <CardPhotos photos={[image, ...(item.gallery ?? [])]} name={item.name} locale={locale} />
+        )}
 
         <div className="flex flex-1 flex-col px-2 pt-6 pb-3 md:px-4 md:pt-8 md:pb-4">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <h3 className="text-h3">{item.name}</h3>
             {onPromo && (
               <span className="shrink-0 rounded-full bg-lime-400 px-3 py-1 text-sm font-medium whitespace-nowrap text-olive-950">

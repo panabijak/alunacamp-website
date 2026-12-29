@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { ArrowRightIcon } from "@/components/ui/icons";
 
 /** The first clubhouse room card (its slug is its anchor). */
-const ROOMS_ID = "clubhouse-queen-room";
+const ROOMS_ID = "clubhouse-room-1a";
 
 const WIDE_SIZES = "(min-width: 1440px) 880px, (min-width: 768px) 66vw, 100vw";
 const PORTRAIT_SIZES = "(min-width: 1440px) 430px, (min-width: 768px) 33vw, 50vw";

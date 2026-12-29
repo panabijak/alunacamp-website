@@ -4,7 +4,7 @@ import type { Dictionary } from "./en";
  * Teks antara muka Bahasa Melayu (bahasa lalai laman). Ditulis semula, bukan
  * diterjemah perkataan demi perkataan: nada mesra, ringkas dan mudah difahami
  * semua peringkat umur. Nama jenama dan istilah lazim kekal (Aluna Campsite,
- * Basic Camp, Luxe Camp, clubhouse, WhatsApp, Google Maps, Threads).
+ * Saujana, Bayu, Rimba, Clubhouse Room 1A, clubhouse, WhatsApp, Google Maps, Threads).
  */
 export const ms: Dictionary = {
   meta: {

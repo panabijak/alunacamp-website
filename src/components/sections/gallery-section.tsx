@@ -8,10 +8,9 @@ import { LightboxTrigger } from "@/components/gallery/lightbox";
 import { ExpandIcon } from "@/components/ui/icons";
 import { introImageSrc } from "@/components/sections/intro-section";
 import { BAND_SRC } from "@/components/sections/photo-band";
-import { basicCampCover } from "@/content/accommodations";
 
 /** Photographs already shown in other sections stay off the grid (but in the lightbox). */
-const shownElsewhere = [introImageSrc.tall, introImageSrc.small, BAND_SRC, basicCampCover.src];
+const shownElsewhere = [introImageSrc.tall, introImageSrc.small, BAND_SRC];
 
 export async function GallerySection({ locale }: { locale: Locale }) {
   const { gallery } = getDictionary(locale);

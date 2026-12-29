@@ -206,8 +206,7 @@ upload photos directly in the Studio and Sanity's CDN handles them.
 
 The site is in **Bahasa Melayu** (default) and **English**. The Malay copy is
 written for Malaysian visitors (warm, plain, not word-for-word); brand names
-and established terms stay as they are (Aluna Campsite, Basic Camp, Luxe
-Camp, clubhouse, WhatsApp, Google Maps, Threads), and Aluna's own "Panduan
+and established terms stay as they are (Aluna Campsite, Saujana, Bayu, Rimba, clubhouse, WhatsApp, Google Maps, Threads), and Aluna's own "Panduan
 Newbie" names the first-timer checklist.
 
 - **Routes.** `/` is Bahasa Melayu and `/en` is English. Both are built from
