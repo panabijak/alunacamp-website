@@ -11,10 +11,9 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 
 ### Stay
 
-- [ ] Queen + Single Room: a photo that shows the single bed.
-- [ ] Is Luxe Camp's tent the bell tent in the photos? Aluna said to show it for now (unconfirmed).
-- [ ] **Basic Camp photo.** The card now shows the sand pitch (`gallery/sand-pitch-under-palms.jpg`),
-      chosen by the site owner. A photo with a tent on the pitch would be better still.
+- [ ] Clubhouse Room 2: a photo that shows the single bed.
+- [ ] **Saujana photo with a tent on it.** Bayu and Rimba have one.
+- [ ] Which site is the sand pitch in `gallery/sand-pitch-under-palms.jpg`? It is only in the gallery for now.
 - [ ] When the promo ends, or keep showing the usual prices crossed out?
 - [ ] Cabin and caravan: still "coming soon"? Add names, details and photos when ready to announce.
 
@@ -51,11 +50,12 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
 - Address from Aluna's Google Maps listing: _Lot 1100A, Kg Ulu Jelatok, 71750 Lenggeng, Negeri Sembilan_
 - **WhatsApp:** +60 11-3345 8593. Every "Book" button opens WhatsApp with a pre-filled message.
 - **Prices**, all per night (promo, with the usual price crossed out; December 2026 poster):
-  - Camp pitch only: Basic Camp RM69 (usual RM80), Luxe Camp RM89 (RM100)
+  - Camp pitch only: Saujana RM69 (usual RM80, 5 pitches), Bayu RM69 (RM80, 5 pitches), Rimba RM89
+    (RM100, 4 pitches). These names replace Basic Camp and Luxe Camp.
   - Tent rental: 2 pax RM40 (RM50), 4 pax RM80 (RM100), 6 pax RM170 (RM200);
     air mattress and air pillow included
-  - Clubhouse rooms with AC: 1 queen RM250 (RM300), 1 queen + 1 single RM300 (RM350);
-    they sleep 2 and 3, each with its own bathroom and hot shower
+  - Clubhouse rooms with AC, own bathroom and hot shower: Room 1A and Room 1B (queen, sleeps 2) RM250
+    (RM300), Room 2 (queen + single, sleeps 3) RM300 (RM350)
 - **Add-ons:**
   - Breakfast RM15 per person, for all guests
   - Air mattress (single) RM20, once per stay
@@ -66,8 +66,8 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
   - Birthday setup RM100
 - **Activities:** campfire, movie night (projector), ping pong, frisbee, darts, bowling kampung,
   mini football, bubbles for kids, healing chairs
-- **Toilets and showers:** Basic Camp uses shared toilets; Luxe Camp has a private toilet. Showers
-  for both, without hot water.
+- **Toilets and showers:** Saujana and Bayu share toilets and showers; Rimba has a private toilet,
+  with showers available. No hot water at the campsites.
 - **Prayer space, dishwashing sinks and free parking close to the pitches.**
 - **No Wi-Fi;** phone signal is fine on every network.
 - **Clubhouse:** rooms are bookable. The shared space is always open to every guest (confirmed by the

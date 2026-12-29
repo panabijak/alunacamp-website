@@ -47,7 +47,7 @@ function SubBlock({
 
 /**
  * Stays and prices on the olive ground: the large butter title, the open
- * camps and rooms as framed cards, then tent rental, add-ons, what's coming and the small
+ * campsites and clubhouse rooms as framed cards, then tent rental, add-ons, what's coming and the small
  * print as ruled sub-blocks.
  */
 export async function StaySection({ locale }: { locale: Locale }) {
@@ -76,7 +76,7 @@ export async function StaySection({ locale }: { locale: Locale }) {
           aside={<p>{stay.intro}</p>}
         />
 
-        <div className="mt-14 grid gap-x-6 gap-y-6 md:mt-20 md:grid-cols-2">
+        <div className="mt-14 grid gap-x-6 gap-y-6 md:mt-20 md:grid-cols-2 xl:grid-cols-3">
           {open.map((item, i) => (
             <AccommodationCard
               key={item.id}
