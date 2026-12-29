@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#253a2c"/>
-  <path d="M8.5 24.5 16 8.5l7.5 16" fill="none" stroke="#fbf8f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M12.2 19.2h7.6" fill="none" stroke="#fbf8f2" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="24.5" cy="8" r="1.7" fill="#d9772f"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#3b4328" rx="7"/><path fill="#f7f8cf" stroke="#f7f8cf" stroke-linejoin="round" stroke-width=".4" d="m13.42 4.5.12.02q.07 0 .16.04.32.12.4.53.1.42-.08 1.03L7.85 25.85q-.24.73-.7 1.19t-.9.46H9.1q-.45 0-.61-.42a1.7 1.7 0 0 1 0-1.08l2.97-9.4q.12-.47.7-.47h5.39a1 1 0 0 1 .49.13q.18.13.23.33L21.21 26q.2.66.01 1.08-.18.42-.62.42h5.13q-.42 0-.89-.46-.46-.45-.7-1.19L17.98 6.12a2 2 0 0 1-.04-1.17q.15-.45.62-.45Zm4.47 10.94q.06.15.03.27t-.32.16h-5.51q-.26-.03-.3-.16v-.27L14.75 6q.06-.17.12-.26l.04.13q.01.08.04.13Zm0 0"/></svg>
