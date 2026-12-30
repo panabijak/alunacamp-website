@@ -1,11 +1,18 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { displayOrder, imageWithAlt, malay, malayFieldset } from "./fields";
+import {
+  displayOrder,
+  imageWithAlt,
+  malay,
+  malayFieldset,
+  priceFields,
+  pricePreview,
+} from "./fields";
 
 export const accommodation = defineType({
   name: "accommodation",
   title: "Accommodation",
   type: "document",
-  description: "A way to stay at Aluna — Campsite today; Cabin, Caravan and more later.",
+  description: "A campsite, a clubhouse room, or a stay that is coming soon.",
   fieldsets: [malayFieldset],
   fields: [
     defineField({
@@ -18,6 +25,8 @@ export const accommodation = defineType({
       name: "slug",
       title: "Slug",
       type: "slug",
+      description:
+        "Used in links to this card. Clubhouse rooms start with “clubhouse-room-”, so “See the clubhouse rooms” finds them.",
       options: { source: "name" },
       validation: (rule) => rule.required(),
     }),
@@ -78,27 +87,9 @@ export const accommodation = defineType({
               type: "string",
               description: "Optional, e.g. “4 orang”. Leave empty to use the English option.",
             }),
-            defineField({
-              name: "price",
-              title: "Price (RM)",
-              type: "number",
-              validation: (rule) => rule.required().min(0),
-            }),
-            defineField({
-              name: "originalPrice",
-              title: "Usual price (RM)",
-              type: "number",
-              description: "Only during a promo — shown crossed out. Clear it when the promo ends.",
-              validation: (rule) => rule.min(0),
-            }),
+            ...priceFields,
           ],
-          preview: {
-            select: { label: "label", price: "price", originalPrice: "originalPrice" },
-            prepare: ({ label, price, originalPrice }) => ({
-              title: `${label ? `${label}: ` : ""}RM${price ?? "?"}`,
-              subtitle: originalPrice ? `Usual RM${originalPrice}` : undefined,
-            }),
-          },
+          preview: pricePreview,
         }),
       ],
     }),
@@ -117,13 +108,15 @@ export const accommodation = defineType({
     defineField({
       name: "bookingCta",
       title: "Booking button",
+      description: "Only to give this stay its own button text or link.",
+      options: { collapsible: true, collapsed: true },
       type: "object",
       fields: [
         defineField({
           name: "label",
           title: "Label",
           type: "string",
-          initialValue: "Book Your Stay",
+          description: "Optional. Leave empty for “Book” and the name, e.g. “Book Saujana”.",
         }),
         defineField({
           name: "labelMs",

@@ -2,6 +2,16 @@ import { defineConfig } from "sanity";
 import { structureTool, type StructureBuilder } from "sanity/structure";
 import { schemaTypes, singletonTypes } from "./schemaTypes";
 
+/** A list of documents, in the order the website shows them. */
+const collection = (S: StructureBuilder, type: string, title: string) =>
+  S.documentTypeListItem(type)
+    .title(title)
+    .child(
+      S.documentTypeList(type)
+        .title(title)
+        .defaultOrdering([{ field: "displayOrder", direction: "asc" }]),
+    );
+
 /** Editor-friendly sidebar: Site settings as a single document, then collections. */
 const structure = (S: StructureBuilder) =>
   S.list()
@@ -12,13 +22,14 @@ const structure = (S: StructureBuilder) =>
         .id("siteSettings")
         .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
       S.divider(),
-      S.documentTypeListItem("accommodation").title("Stay (accommodation)"),
-      S.documentTypeListItem("addOn").title("Add-ons"),
-      S.documentTypeListItem("facility").title("Facilities"),
-      S.documentTypeListItem("activity").title("Activities"),
-      S.documentTypeListItem("galleryImage").title("Gallery"),
-      S.documentTypeListItem("faq").title("FAQs"),
-      S.documentTypeListItem("announcement").title("Announcements"),
+      collection(S, "accommodation", "Stays and prices"),
+      collection(S, "tentRental", "Tent rental"),
+      collection(S, "addOn", "Add-ons"),
+      S.divider(),
+      collection(S, "clubhousePhoto", "Clubhouse photos"),
+      collection(S, "activity", "Things to do"),
+      collection(S, "facility", "Facilities"),
+      collection(S, "galleryImage", "Gallery"),
     ]);
 
 export default defineConfig({

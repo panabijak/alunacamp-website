@@ -11,7 +11,7 @@ type ContentNeededProps = {
 /**
  * Clearly marked placeholder for business information Aluna hasn't confirmed
  * yet. Never replace one of these with invented content — get the real
- * details, then add them in Sanity or src/config/site.ts.
+ * details, then add them in Sanity.
  * Hidden entirely when NEXT_PUBLIC_SHOW_CONTENT_PLACEHOLDERS=false.
  */
 export function ContentNeeded({ children, tone = "light", className }: ContentNeededProps) {

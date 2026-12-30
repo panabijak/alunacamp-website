@@ -5,6 +5,8 @@ export const galleryImage = defineType({
   name: "galleryImage",
   title: "Gallery photo",
   type: "document",
+  description:
+    "The homepage shows the first 7 photos by display order; the 2nd and 3rd should be portrait. The rest are in “See all photos”.",
   fieldsets: [malayFieldset],
   fields: [
     imageWithAlt("image", "Photo", true),

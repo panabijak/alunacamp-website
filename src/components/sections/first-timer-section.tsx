@@ -1,7 +1,7 @@
 import { firstTimeChecklist, type ChecklistGroup } from "@/content/first-time-checklist";
-import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getSiteSettings } from "@/lib/content";
 import { getWhatsAppHref } from "@/lib/cta";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
@@ -69,11 +69,12 @@ function ChecklistGroupBlock({
  * The page's one dark band: Aluna's first-time camping checklist in full, the
  * groups on a four-column grid with the ways to ask in its last cell.
  */
-export function FirstTimerSection({ locale }: { locale: Locale }) {
+export async function FirstTimerSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const { firstTime } = dict;
-  const checklistPost = siteConfig.social.firstTimeChecklistPost;
-  const whatsappHref = getWhatsAppHref(dict.whatsapp.firstTime);
+  const settings = await getSiteSettings(locale);
+  const checklistPost = settings.social?.firstTimeChecklistPost;
+  const whatsappHref = getWhatsAppHref(settings, dict.whatsapp.firstTime);
 
   return (
     <Section id="first-time" tone="dark" aria-labelledby="first-time-title">

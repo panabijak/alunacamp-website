@@ -5,6 +5,7 @@ import { DM_Sans, Instrument_Serif, Italianno } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { hasLocale, homePath, localeMeta, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getSiteSettings } from "@/lib/content";
 import { campgroundJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 import "../globals.css";
 
@@ -52,11 +53,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const lang = await rootLang();
   if (!hasLocale(lang)) return {};
   const { meta } = getDictionary(lang);
+  const { seo } = await getSiteSettings(lang);
+  const description = seo?.description ?? meta.description;
 
   return {
     metadataBase: new URL(siteConfig.url),
-    title: { default: meta.title, template: `%s · ${siteConfig.name}` },
-    description: meta.description,
+    title: { default: seo?.title ?? meta.title, template: `%s · ${siteConfig.name}` },
+    description,
     applicationName: siteConfig.name,
     keywords: meta.keywords,
     alternates: { canonical: homePath(lang), languages: languageAlternates },
@@ -66,7 +69,7 @@ export async function generateMetadata(): Promise<Metadata> {
       alternateLocale: locales.filter((l) => l !== lang).map((l) => localeMeta[l].ogLocale),
       siteName: siteConfig.name,
       title: siteConfig.name,
-      description: meta.description,
+      description,
       url: homePath(lang),
       images: [
         { url: "/assets/aluna/brand/share.jpg", width: 1200, height: 630, alt: meta.shareAlt },
@@ -85,6 +88,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const lang = await rootLang();
   if (!hasLocale(lang)) notFound();
   const dict = getDictionary(lang);
+  const jsonLd = await campgroundJsonLd(lang);
 
   return (
     <html
@@ -101,7 +105,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(campgroundJsonLd(lang)) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       </body>
     </html>

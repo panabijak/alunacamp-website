@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getSiteSettings } from "@/lib/content";
 import { getBookingHref, getWhatsAppHref } from "@/lib/cta";
 import { formatRM } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -117,6 +118,7 @@ function CardPhotos({
                       ? "(min-width: 1440px) 400px, (min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
                       : "(min-width: 1440px) 200px, (min-width: 1280px) 17vw, (min-width: 768px) 25vw, 50vw"
                   }
+                  style={{ objectPosition: photo.position }}
                   className="object-cover transition-transform duration-[400ms] ease-out-soft pointer-fine:group-hover:scale-[1.03] pointer-fine:group-hover:duration-[600ms]"
                 />
               </LightboxTrigger>
@@ -133,7 +135,7 @@ function CardPhotos({
  * hairline frame): its own photographs, the name in the display face, what it
  * is, its price as a ruled row and what's included as pills.
  */
-export function AccommodationCard({
+export async function AccommodationCard({
   item,
   fallbackImage,
   tint = "butter",
@@ -149,9 +151,11 @@ export function AccommodationCard({
   const onPromo = (item.pricing ?? []).some((p) => p.originalPrice !== undefined);
   const multiple = (item.pricing?.length ?? 0) > 1;
   const { card, whatsapp } = getDictionary(locale);
+  const settings = await getSiteSettings(locale);
+  const bookingHref = getBookingHref(settings, locale, item.name);
   const href = isOpen
-    ? (item.bookingCta?.href ?? getBookingHref(locale, item.name))
-    : (getWhatsAppHref(whatsapp.askAbout(item.name)) ?? getBookingHref(locale, item.name));
+    ? (item.bookingCta?.href ?? bookingHref)
+    : (getWhatsAppHref(settings, whatsapp.askAbout(item.name)) ?? bookingHref);
   const label = isOpen ? (item.bookingCta?.label ?? card.book(item.name)) : card.ask(item.name);
   const image = item.coverImage ?? fallbackImage;
 
@@ -203,7 +207,7 @@ export function AccommodationCard({
 }
 
 /** A plain ruled row for a stay that isn't bookable yet, with prices when they're set. */
-export function UpcomingAccommodationRow({
+export async function UpcomingAccommodationRow({
   item,
   locale,
 }: {
@@ -215,7 +219,7 @@ export function UpcomingAccommodationRow({
   const lowest = pricing.length
     ? pricing.reduce((min, p) => (p.price < min.price ? p : min), pricing[0])
     : undefined;
-  const ask = getWhatsAppHref(whatsapp.askAbout(item.name));
+  const ask = getWhatsAppHref(await getSiteSettings(locale), whatsapp.askAbout(item.name));
 
   return (
     <li className="border-b border-butter-100/20 py-5">

@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { displayOrder, imageWithAlt, malay, malayFieldset } from "./fields";
+import { displayOrder, malay, malayFieldset } from "./fields";
 
 export const activity = defineType({
   name: "activity",
@@ -14,7 +14,6 @@ export const activity = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
-    imageWithAlt("image", "Image"),
     malay("name", "Name"),
     malay("description", "Description", "text"),
     displayOrder,
@@ -26,5 +25,5 @@ export const activity = defineType({
       by: [{ field: "displayOrder", direction: "asc" }],
     },
   ],
-  preview: { select: { title: "name", subtitle: "description", media: "image" } },
+  preview: { select: { title: "name", subtitle: "description" } },
 });

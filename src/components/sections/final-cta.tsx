@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getSiteSettings } from "@/lib/content";
+import { formatTime } from "@/lib/format";
 import { localImage } from "@/lib/images";
 import { BookStayButton } from "@/components/booking/book-stay-button";
 import { Section } from "@/components/layout/section";
@@ -13,10 +14,11 @@ const CLOSE_SRC = "/assets/aluna/hero/sunset-over-the-hills.jpg";
  * action as a round olive button, then a wide rounded photograph with nothing
  * on it.
  */
-export function FinalCta({ locale }: { locale: Locale }) {
+export async function FinalCta({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const image = localImage(CLOSE_SRC, dict.images.close);
-  const viaWhatsApp = !siteConfig.booking.url && Boolean(siteConfig.contact.whatsappNumber);
+  const { bookingUrl, whatsapp, checkInTime, checkOutTime } = await getSiteSettings(locale);
+  const viaWhatsApp = !bookingUrl && Boolean(whatsapp);
 
   return (
     <Section tone="cream" aria-labelledby="final-cta-title" className="pt-0 md:pt-0 xl:pt-0">
@@ -26,7 +28,7 @@ export function FinalCta({ locale }: { locale: Locale }) {
             <span className="script">{dict.close.titleScript}</span> {dict.close.titleRest}
           </h2>
           <p className="mt-6 max-w-md text-lead text-charcoal-600 md:mt-8">
-            {dict.close.line(siteConfig.stay.checkIn[locale], siteConfig.stay.checkOut[locale])}
+            {dict.close.line(formatTime(checkInTime, locale), formatTime(checkOutTime, locale))}
             {viaWhatsApp && ` ${dict.close.viaWhatsApp}`}
           </p>
           <BookStayButton

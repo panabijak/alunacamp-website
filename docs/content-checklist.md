@@ -4,8 +4,8 @@ The site never invents business details. Anything not yet confirmed shows a
 **[CONTENT NEEDED]** marker on the page. Search the code for `ContentNeeded` to
 find each one.
 
-Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
-`src/config/site.ts` / `src/content/`, and its marker disappears.
+Once a detail is confirmed, add it in **Sanity** and its marker disappears. (Until Sanity is
+connected, add it in `src/content/`.)
 
 ## Still needed
 
@@ -33,8 +33,6 @@ Once a detail is confirmed, add it in **Sanity** (preferred, Phase 5) or in
       and the `ms:` fields of `src/content/`. Ask Aluna to read it once for tone and wording
       (for example "Panduan Newbie" as the menu name for the first-timer checklist, "Tempah
       sekarang" for the booking button).
-- [ ] Once Sanity is connected, fill in the optional "Bahasa Melayu" fields; empty ones
-      show the English text.
 
 ### Other
 

@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getDirectionsHref, getWhatsAppHref } from "@/lib/cta";
+import { getSiteSettings } from "@/lib/content";
+import { getWhatsAppHref } from "@/lib/cta";
+import { formatPhone, formatTime } from "@/lib/format";
 import { localImage } from "@/lib/images";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
@@ -27,13 +28,13 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
  * town set large as the page's one type moment (linked to the map), then the
  * path photograph beside a framed card of practical details.
  */
-export function LocationSection({ locale }: { locale: Locale }) {
+export async function LocationSection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const { visit } = dict;
   const image = localImage(VISIT_SRC, dict.images.visit);
-  const { location, contact, stay, travel } = siteConfig;
-  const whatsappHref = getWhatsAppHref(dict.whatsapp.general);
-  const directionsHref = getDirectionsHref();
+  const settings = await getSiteSettings(locale);
+  const { location, whatsapp, phone, mapsUrl } = settings;
+  const whatsappHref = getWhatsAppHref(settings, dict.whatsapp.general);
   const village = location.streetAddress.split(",").at(-1)?.trim();
 
   return (
@@ -49,7 +50,7 @@ export function LocationSection({ locale }: { locale: Locale }) {
         />
         <p className="mt-4 text-center font-serif text-display text-charcoal-900 md:mt-6">
           <a
-            href={directionsHref}
+            href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="link-quiet [--line:2px]"
@@ -86,29 +87,32 @@ export function LocationSection({ locale }: { locale: Locale }) {
                     {location.region}
                   </address>
                 </Row>
-                <Row label={visit.fromKL}>{visit.byCar(travel.fromKualaLumpur[locale])}</Row>
+                <Row label={visit.fromKL}>{visit.byCar(settings.travelTime)}</Row>
                 <Row label={visit.checkInOut}>
-                  {visit.inOut(stay.checkIn[locale], stay.checkOut[locale])}
+                  {visit.inOut(
+                    formatTime(settings.checkInTime, locale),
+                    formatTime(settings.checkOutTime, locale),
+                  )}
                 </Row>
                 <Row label={visit.questions}>
-                  {whatsappHref ? (
+                  {whatsapp && whatsappHref ? (
                     <a
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="relative link-draw after:absolute after:inset-x-0 after:-inset-y-2.5"
                     >
-                      WhatsApp {contact.whatsappDisplay}
+                      WhatsApp {formatPhone(whatsapp)}
                     </a>
-                  ) : contact.phone ? (
-                    <span>{contact.phone}</span>
+                  ) : phone ? (
+                    <span>{phone}</span>
                   ) : (
                     <ContentNeeded>WhatsApp number</ContentNeeded>
                   )}
                 </Row>
               </dl>
 
-              <ButtonLink href={directionsHref} locale={locale} variant="link" className="mt-8">
+              <ButtonLink href={mapsUrl} locale={locale} variant="link" className="mt-8">
                 {visit.directions} <ArrowUpRightIcon />
               </ButtonLink>
             </div>

@@ -37,15 +37,16 @@ npm run dev                  # http://localhost:3000
 
 ### Commands
 
-| Command                           | What it does                                                                  |
-| --------------------------------- | ----------------------------------------------------------------------------- |
-| `npm run dev`                     | Start the dev server                                                          |
-| `npm run build`                   | Production build                                                              |
-| `npm run start`                   | Serve the production build                                                    |
-| `npm run lint`                    | ESLint (Next.js core-web-vitals + TypeScript rules)                           |
-| `npm run typecheck`               | TypeScript, no emit (run `dev` or `build` once first to generate route types) |
-| `npm run format` / `format:check` | Prettier (with Tailwind class sorting)                                        |
-| `npm run assets`                  | Optimise new photos and regenerate the image manifest (see "Asset workflow")  |
+| Command                           | What it does                                                                      |
+| --------------------------------- | --------------------------------------------------------------------------------- |
+| `npm run dev`                     | Start the dev server                                                              |
+| `npm run build`                   | Production build                                                                  |
+| `npm run start`                   | Serve the production build                                                        |
+| `npm run lint`                    | ESLint (Next.js core-web-vitals + TypeScript rules)                               |
+| `npm run typecheck`               | TypeScript, no emit (run `dev` or `build` once first to generate route types)     |
+| `npm run format` / `format:check` | Prettier (with Tailwind class sorting)                                            |
+| `npm run assets`                  | Optimise new photos and regenerate the image manifest (see "Asset workflow")      |
+| `npm run seed`                    | Copy the local content and photos into an empty Sanity dataset (see "Sanity CMS") |
 
 ## Environment variables
 
@@ -57,12 +58,14 @@ See `.env.example`. **None are required for local development.**
 | `NEXT_PUBLIC_SANITY_PROJECT_ID`         | No                            | Turns on Sanity. Leave blank to use the local content in `src/content`                                                                           |
 | `NEXT_PUBLIC_SANITY_DATASET`            | No                            | Default `production`                                                                                                                             |
 | `NEXT_PUBLIC_SANITY_API_VERSION`        | No                            | Default `2026-12-01`                                                                                                                             |
+| `SANITY_REVALIDATE_SECRET`              | With Sanity                   | Secret shared with the publish webhook, so edits show right away. Server-only                                                                    |
+| `SANITY_API_WRITE_TOKEN`                | No                            | Only on your computer, to run `npm run seed` once. Never on Vercel                                                                               |
 | `SANITY_API_READ_TOKEN`                 | No                            | Reserved for draft previews later (server-only)                                                                                                  |
 | `NEXT_PUBLIC_SHOW_CONTENT_PLACEHOLDERS` | No                            | `true` (default) shows `[CONTENT NEEDED]` markers; `false` hides them and any section with no real content                                       |
 
 Business details (WhatsApp, booking link, socials, address) are **not**
-environment variables. They live in `src/config/site.ts`, and later in Sanity's
-Site settings.
+environment variables. They live in Sanity's Site settings, with a local fallback
+in `src/content/site-settings.ts`.
 
 ## Project structure
 
@@ -83,7 +86,7 @@ src/
 │   ├── gallery/            mosaic + lightbox
 │   ├── booking/            (reserved for booking UI)
 │   └── ui/                 button, icons, wordmark, ContentNeeded placeholder
-├── config/                 site.ts (business details, CTA URLs), navigation.ts
+├── config/                 site.ts (name, URL), navigation.ts
 ├── content/                local fallback content mirroring the Sanity schemas
 │   └── generated/          image-manifest.json (written by `npm run assets`)
 ├── lib/
@@ -221,8 +224,8 @@ Newbie" names the first-timer checklist.
   year, so a returning visitor keeps their language.
 - **Interface text** lives in `src/i18n/dictionaries/en.ts` and `ms.ts`. The
   Malay file is typed against the English one, so a string missing in either
-  language fails the build. Times and drive time per language are in
-  `src/config/site.ts` (`stay`, `travel`); WhatsApp messages are pre-filled in
+  language fails the build. Times and drive time come from
+  Site settings (one 24-hour time, written per language by `formatTime()`); WhatsApp messages are pre-filled in
   the visitor's language.
 - **Content** in `src/content/` holds each text as `{ en, ms }` (names,
   summaries, features, prices' labels, add-ons, activities, facilities,
@@ -241,36 +244,66 @@ Newbie" names the first-timer checklist.
 
 ## Sanity CMS
 
-The site works without Sanity. The data layer (`src/lib/content.ts`) reads from
-Sanity when `NEXT_PUBLIC_SANITY_PROJECT_ID` is set, and otherwise uses the local
-content in `src/content/`. Queries are cached with `"use cache"` and tagged
-`sanity`. If Sanity is connected but a collection is empty, that section shows
-its empty state. If Sanity can't be reached, the local content is shown, so the
-page never breaks.
+Aluna edits the site's content in the Studio (`studio/`). The site works without
+Sanity too: the data layer (`src/lib/content.ts`) reads from Sanity when
+`NEXT_PUBLIC_SANITY_PROJECT_ID` is set, and otherwise uses the local content in
+`src/content/`.
 
-**Schemas** (`studio/schemaTypes/`): Site settings (singleton), Accommodation
-(with structured prices: option, promo price and usual price), Add-on, Facility,
-Activity, Gallery photo, FAQ and Announcement. They match the types
-in `src/types/content.ts`, so add a field to both places at once. Each has
-optional Bahasa Melayu fields (see "Languages").
-The Clubhouse section's photos are local only (`src/content/clubhouse.ts`).
+| In the Studio    | On the site                                                                       |
+| ---------------- | --------------------------------------------------------------------------------- |
+| Site settings    | Address, map link, drive time, check-in/out, WhatsApp, social, Google search text |
+| Stays and prices | The stay cards, "Coming soon", and "Camping from RM…"                             |
+| Tent rental      | Tent prices                                                                       |
+| Add-ons          | Breakfast, BBQ pit and other extras                                               |
+| Clubhouse photos | The Clubhouse section                                                             |
+| Things to do     | The activities list                                                               |
+| Facilities       | The facilities list                                                               |
+| Gallery          | The photo grid and "See all photos"                                               |
+
+Still in code: headings and other interface text (`src/i18n/dictionaries`), the
+first-timer checklist, and the large photos between sections (hero, About, photo
+band, Things to do, Getting here, close). FAQ and Announcement schemas are
+written but not in the Studio, because the site has no section for them yet.
+
+**How it behaves**
+
+- **Publishing** calls the webhook `/api/revalidate`, which refreshes both
+  languages within seconds. Without the webhook, changes show within about an hour.
+- **Sanity is down:** visitors keep seeing the last good page, and the site
+  recovers by itself. A new deployment fails instead of going live with old
+  content; the last one stays up. (`prebuild` clears the results saved by the previous
+  build, which would otherwise bring old prices back.)
+- **An empty list** hides its section. Local content does not come back.
+- **Photos:** the crop and focus point set in the Studio are used on the site.
+- **Schemas** (`studio/schemaTypes/`) match the types in `src/types/content.ts`
+  and the queries in `src/lib/sanity/queries.ts`. Change all three together.
 
 ### Set up
 
-```bash
-cd studio
-npm install
-cp .env.example .env          # add SANITY_STUDIO_PROJECT_ID (create a project at sanity.io/manage)
-npm run dev                   # Studio at http://localhost:3333
-npm run deploy                # hosts the Studio at https://aluna-campsite.sanity.studio
-```
+1. Create a project at [sanity.io/manage](https://www.sanity.io/manage) with a
+   **public** dataset named `production`.
+2. Under API → Tokens, create a token that may write. Add it and the project ID to
+   `.env.local`, then copy today's content and photos into Sanity:
 
-Then set `NEXT_PUBLIC_SANITY_PROJECT_ID` (and dataset) for the website. In
-Sanity → API → CORS origins, add the site URL and `http://localhost:3000`.
+   ```bash
+   npm run seed
+   ```
 
-**Planned for Phase 5:** move the remaining hardcoded settings
-(`src/config/site.ts`) into Site settings, seed the CMS with the local content,
-and add a webhook route that calls `revalidateTag("sanity")` on publish.
+   It stops if there is content already. Delete the token afterwards.
+
+3. Put the Studio online (`cp .env.example .env` in `studio/` and add the project ID first):
+
+   ```bash
+   cd studio && npm install && npm run deploy
+   ```
+
+4. In Vercel, set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `SANITY_REVALIDATE_SECRET` (a
+   long random text), then redeploy.
+5. In Sanity, under API → Webhooks, add one: URL `https://<domain>/api/revalidate`,
+   dataset `production`, trigger on create, update and delete, method POST, and the
+   same secret. Leave drafts off.
+
+No CORS origin is needed: the site only reads Sanity on the server.
 
 ## SEO
 
@@ -329,6 +362,6 @@ ends plug in there without rewriting components.
 
 - [x] **Phase 1–3.** Foundation, design system, real Aluna visual direction
 - [x] **Phase 4 (first pass).** Full homepage
-- [ ] **Phase 5.** Connect Sanity, seed content, revalidation webhook
+- [ ] **Phase 5.** Sanity: schemas, seed script and publish webhook are ready; connect the project
 - [ ] **Phase 6.** Stay, Facilities, Experience, Gallery, FAQ, Contact and Privacy pages (only those with real content)
 - [ ] **Phase 7–9.** SEO and performance pass, QA, Vercel deployment
