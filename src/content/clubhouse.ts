@@ -1,6 +1,6 @@
 import type { Localized } from "@/i18n/config";
 import { localImage } from "@/lib/images";
-import type { GalleryImageSource } from "@/types/content";
+import type { ClubhousePhotoSource } from "@/types/content";
 
 /**
  * The clubhouse's own photographs, in English and Bahasa Melayu, shown in the
@@ -13,16 +13,15 @@ const photo = (
   displayOrder: number,
   caption: Localized,
   alt: Localized,
-): GalleryImageSource => ({
+): ClubhousePhotoSource => ({
   id: file,
   ...localImage(`/assets/aluna/facilities/${file}.jpg`, alt.en),
   alt,
   caption,
-  category: "facilities",
   displayOrder,
 });
 
-export const clubhousePhotos: GalleryImageSource[] = [
+export const clubhousePhotos: ClubhousePhotoSource[] = [
   photo(
     "clubhouse-indoor-pool",
     1,

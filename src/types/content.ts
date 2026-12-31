@@ -13,6 +13,8 @@ export type ImageAsset = {
   width: number;
   height: number;
   blurDataURL?: string;
+  /** CSS object-position that keeps the point of interest in view when the photo is cropped. */
+  position?: string;
 };
 
 export type AccommodationStatus = "open" | "coming-soon" | "unavailable";
@@ -56,13 +58,18 @@ export type AddOn = {
   displayOrder: number;
 };
 
+/** A tent for rent, per night, on top of a camp pitch. */
+export type TentRental = Omit<PriceOption, "label"> & {
+  id: string;
+  /** e.g. "4 pax" */
+  label: string;
+  displayOrder: number;
+};
+
 export type Facility = {
   id: string;
   name: string;
   description?: string;
-  /** Key of an icon in components/ui/icons.tsx */
-  icon?: string;
-  image?: ImageAsset;
   displayOrder: number;
 };
 
@@ -70,7 +77,6 @@ export type Activity = {
   id: string;
   name: string;
   description?: string;
-  image?: ImageAsset;
   displayOrder: number;
 };
 
@@ -81,6 +87,46 @@ export type GalleryImage = ImageAsset & {
   caption?: string;
   category: GalleryCategory;
   displayOrder: number;
+};
+
+/** A photo of the Clubhouse section. */
+export type ClubhousePhoto = ImageAsset & {
+  id: string;
+  caption?: string;
+  displayOrder: number;
+};
+
+/** Aluna's business details (Site settings in the Studio). */
+export type SiteSettings = {
+  location: {
+    streetAddress: string;
+    locality: string;
+    postalCode: string;
+    region: string;
+  };
+  /** Official Google Maps link. */
+  mapsUrl: string;
+  /** Approximate drive time from Kuala Lumpur, without "about", e.g. "1 hr 10 min". */
+  travelTime: string;
+  /** 24-hour times, e.g. "15:00"; formatTime() writes them per language. */
+  checkInTime: string;
+  checkOutTime: string;
+  /** International format, digits only. */
+  whatsapp?: string;
+  phone?: string;
+  email?: string;
+  /** External booking system, once Aluna has one. Falls back to WhatsApp. */
+  bookingUrl?: string;
+  social?: {
+    instagram?: string;
+    tiktok?: string;
+    threads?: string;
+    facebook?: string;
+    /** Aluna's "First-Time Camping Checklist" post. */
+    firstTimeChecklistPost?: string;
+  };
+  /** Search result title and description; the built-in text is used when empty. */
+  seo?: { title?: string; description?: string };
 };
 
 export type Faq = {
@@ -141,19 +187,26 @@ export type AddOnSource = Omit<AddOn, "name" | "unit" | "note"> & {
   note?: Text;
 };
 
-export type FacilitySource = Omit<Facility, "name" | "description" | "image"> & {
+export type TentRentalSource = Omit<TentRental, "label"> & { label: Text };
+
+export type FacilitySource = Omit<Facility, "name" | "description"> & {
   name: Text;
   description?: Text;
-  image?: LocalizedImage;
 };
 
-export type ActivitySource = Omit<Activity, "name" | "description" | "image"> & {
+export type ActivitySource = Omit<Activity, "name" | "description"> & {
   name: Text;
   description?: Text;
-  image?: LocalizedImage;
 };
 
 export type GalleryImageSource = Omit<GalleryImage, "alt" | "caption"> & {
   alt: Text;
   caption?: Text;
 };
+
+export type ClubhousePhotoSource = Omit<ClubhousePhoto, "alt" | "caption"> & {
+  alt: Text;
+  caption?: Text;
+};
+
+export type SiteSettingsSource = Omit<SiteSettings, "travelTime" | "seo"> & { travelTime: Text };

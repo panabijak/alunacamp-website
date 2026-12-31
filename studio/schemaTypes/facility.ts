@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { displayOrder, imageWithAlt, malay, malayFieldset } from "./fields";
+import { displayOrder, malay, malayFieldset } from "./fields";
 
 export const facility = defineType({
   name: "facility",
@@ -14,13 +14,6 @@ export const facility = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
-    defineField({
-      name: "icon",
-      title: "Icon key",
-      type: "string",
-      description: "Optional — ask the developer for available icon keys.",
-    }),
-    imageWithAlt("image", "Image"),
     malay("name", "Name"),
     malay("description", "Description", "text"),
     displayOrder,
@@ -32,5 +25,5 @@ export const facility = defineType({
       by: [{ field: "displayOrder", direction: "asc" }],
     },
   ],
-  preview: { select: { title: "name", subtitle: "description", media: "image" } },
+  preview: { select: { title: "name", subtitle: "description" } },
 });

@@ -71,6 +71,7 @@ export function GalleryMosaic({
                 placeholder={image.blurDataURL ? "blur" : "empty"}
                 blurDataURL={image.blurDataURL}
                 sizes={sizes[i]}
+                style={{ objectPosition: image.position }}
                 className="object-cover transition-transform duration-[400ms] ease-out-soft pointer-fine:group-hover:scale-[1.03] pointer-fine:group-hover:duration-[600ms]"
               />
             </LightboxTrigger>

@@ -1,9 +1,8 @@
 import Image from "next/image";
-import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getAccommodations } from "@/lib/content";
-import { formatRM } from "@/lib/format";
+import { getAccommodations, getSiteSettings } from "@/lib/content";
+import { formatRM, formatTime } from "@/lib/format";
 import { localImage } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import { SectionLabel } from "@/components/layout/section-heading";
@@ -32,7 +31,10 @@ export async function IntroSection({ locale }: { locale: Locale }) {
   const { statement, highlight } = dict.about;
   const tall = localImage(introImageSrc.tall, dict.images.introTall);
   const small = localImage(introImageSrc.small, dict.images.introSmall);
-  const accommodations = await getAccommodations(locale);
+  const [accommodations, { travelTime, checkInTime, checkOutTime }] = await Promise.all([
+    getAccommodations(locale),
+    getSiteSettings(locale),
+  ]);
   const words = statement.split(" ");
   const start = statement.slice(0, statement.indexOf(highlight)).split(" ").length - 1;
   const end = start + highlight.split(" ").length;
@@ -52,9 +54,6 @@ export async function IntroSection({ locale }: { locale: Locale }) {
     .map((p) => p.name)
     .join(", ");
 
-  const { travel, stay } = siteConfig;
-  const travelTime = travel.fromKualaLumpur[locale];
-
   const figures = [
     {
       label: dict.about.fromKL,
@@ -72,8 +71,8 @@ export async function IntroSection({ locale }: { locale: Locale }) {
     },
     {
       label: dict.about.checkIn,
-      value: <time dateTime={stay.checkInTime}>{stay.checkIn[locale]}</time>,
-      note: dict.about.checkOutBy(stay.checkOut[locale]),
+      value: <time dateTime={checkInTime}>{formatTime(checkInTime, locale)}</time>,
+      note: dict.about.checkOutBy(formatTime(checkOutTime, locale)),
     },
   ].filter(Boolean) as { label: string; value: React.ReactNode; note: string }[];
 

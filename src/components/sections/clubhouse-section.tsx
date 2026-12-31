@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { sectionHref, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getClubhousePhotos } from "@/lib/content";
+import { getAccommodations, getClubhousePhotos } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
@@ -9,8 +9,8 @@ import { LightboxProvider, LightboxTrigger } from "@/components/gallery/lightbox
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowRightIcon } from "@/components/ui/icons";
 
-/** The first clubhouse room card (its slug is its anchor). */
-const ROOMS_ID = "clubhouse-room-1a";
+/** Slugs of the clubhouse rooms start with this; a card's slug is its anchor. */
+const ROOM_SLUG = "clubhouse-room-";
 
 const WIDE_SIZES = "(min-width: 1440px) 880px, (min-width: 768px) 66vw, 100vw";
 const PORTRAIT_SIZES = "(min-width: 1440px) 430px, (min-width: 768px) 33vw, 50vw";
@@ -58,8 +58,12 @@ const tiles = [
  */
 export async function ClubhouseSection({ locale }: { locale: Locale }) {
   const { clubhouse, gallery } = getDictionary(locale);
-  const photos = await getClubhousePhotos(locale);
+  const [photos, accommodations] = await Promise.all([
+    getClubhousePhotos(locale),
+    getAccommodations(locale),
+  ]);
   if (photos.length === 0) return null;
+  const firstRoom = accommodations.find((a) => a.status === "open" && a.slug.startsWith(ROOM_SLUG));
 
   return (
     <Section id="clubhouse" tone="cream" aria-labelledby="clubhouse-title">
@@ -74,9 +78,15 @@ export async function ClubhouseSection({ locale }: { locale: Locale }) {
           aside={
             <div className="flex flex-col items-center gap-5">
               <p>{clubhouse.intro}</p>
-              <ButtonLink href={sectionHref(locale, ROOMS_ID)} locale={locale} variant="link">
-                {clubhouse.rooms} <ArrowRightIcon />
-              </ButtonLink>
+              {firstRoom && (
+                <ButtonLink
+                  href={sectionHref(locale, firstRoom.slug)}
+                  locale={locale}
+                  variant="link"
+                >
+                  {clubhouse.rooms} <ArrowRightIcon />
+                </ButtonLink>
+              )}
             </div>
           }
         />
@@ -111,6 +121,7 @@ export async function ClubhouseSection({ locale }: { locale: Locale }) {
                       placeholder={photo.blurDataURL ? "blur" : "empty"}
                       blurDataURL={photo.blurDataURL}
                       sizes={tile.sizes}
+                      style={{ objectPosition: photo.position }}
                       className="object-cover transition-transform duration-[400ms] ease-out-soft pointer-fine:group-hover:scale-[1.03] pointer-fine:group-hover:duration-[600ms]"
                     />
                   </LightboxTrigger>

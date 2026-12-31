@@ -2,6 +2,7 @@ import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { homePath, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getSiteSettings } from "@/lib/content";
 import { localImage } from "@/lib/images";
 import { BookStayButton } from "@/components/booking/book-stay-button";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
@@ -17,8 +18,9 @@ const HERO_SRC = "/assets/aluna/hero/mountain-path-morning.jpg";
  * quiet BM | EN selector on the right (under the actions on a phone), all on
  * the dark shade of the photo.
  */
-export function Hero({ locale }: { locale: Locale }) {
+export async function Hero({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
+  const { location, travelTime } = await getSiteSettings(locale);
   const heroImage = localImage(HERO_SRC, dict.images.hero);
   const languageHrefs = Object.fromEntries(locales.map((l) => [l, homePath(l)])) as Record<
     Locale,
@@ -62,10 +64,10 @@ export function Hero({ locale }: { locale: Locale }) {
 
         <div className="mt-10 grid animate-rise items-center gap-x-6 gap-y-4 [animation-delay:500ms] md:mt-16 lg:mt-20 lg:grid-cols-[1fr_auto_1fr]">
           <p className="order-2 text-center text-[0.9375rem] text-butter-100/85 lg:order-none lg:text-left">
-            {siteConfig.location.short}
+            {location.locality}, {location.region}
             <span aria-hidden="true"> · </span>
             <br className="sm:hidden" />
-            {dict.hero.fromKL(siteConfig.travel.fromKualaLumpur[locale])}
+            {dict.hero.fromKL(travelTime)}
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <ButtonLink href="#about" locale={locale} variant="light" size="lg">

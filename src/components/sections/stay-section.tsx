@@ -1,9 +1,7 @@
-import { siteConfig } from "@/config/site";
-import { tentRentals } from "@/content/tent-rentals";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getAccommodations, getAddOns } from "@/lib/content";
-import { localizePrice } from "@/lib/localize";
+import { getAccommodations, getAddOns, getSiteSettings, getTentRentals } from "@/lib/content";
+import { formatTime } from "@/lib/format";
 import { localImage } from "@/lib/images";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
@@ -54,9 +52,11 @@ export async function StaySection({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const { stay } = dict;
   const pitchImage = localImage(PITCH_SRC, dict.images.pitch);
-  const [accommodations, addOns] = await Promise.all([
+  const [accommodations, tentRentals, addOns, settings] = await Promise.all([
     getAccommodations(locale),
+    getTentRentals(locale),
     getAddOns(locale),
+    getSiteSettings(locale),
   ]);
   if (accommodations.length === 0) return null;
 
@@ -89,24 +89,24 @@ export async function StaySection({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-20 space-y-14 md:mt-28 md:space-y-20">
-          <SubBlock id="tent-rental-title" title={stay.tentRental} note={stay.tentRentalNote}>
-            <ul className="border-t border-butter-100/20">
-              {tentRentals
-                .map((source) => localizePrice(source, locale))
-                .map((option) => (
+          {tentRentals.length > 0 && (
+            <SubBlock id="tent-rental-title" title={stay.tentRental} note={stay.tentRentalNote}>
+              <ul className="border-t border-butter-100/20">
+                {tentRentals.map((tent) => (
                   <li
-                    key={option.label}
+                    key={tent.id}
                     className="flex items-baseline justify-between gap-4 border-b border-butter-100/20 py-4"
                   >
-                    <span className="font-serif text-h4">{option.label}</span>
+                    <span className="font-serif text-h4">{tent.label}</span>
                     <span className="whitespace-nowrap">
-                      <Price option={option} locale={locale} />
+                      <Price option={tent} locale={locale} />
                       <span className="text-butter-100/70"> {stay.tentRentalUnit}</span>
                     </span>
                   </li>
                 ))}
-            </ul>
-          </SubBlock>
+              </ul>
+            </SubBlock>
+          )}
 
           {addOns.length > 0 && (
             <SubBlock id="add-ons-title" title={stay.addOns} note={stay.addOnsNote}>
@@ -128,8 +128,8 @@ export async function StaySection({ locale }: { locale: Locale }) {
             <div className="max-w-xl space-y-4 text-lead text-butter-100/90">
               <p>
                 {stay.goodToKnowBody(
-                  siteConfig.stay.checkIn[locale],
-                  siteConfig.stay.checkOut[locale],
+                  formatTime(settings.checkInTime, locale),
+                  formatTime(settings.checkOutTime, locale),
                 )}
               </p>
             </div>

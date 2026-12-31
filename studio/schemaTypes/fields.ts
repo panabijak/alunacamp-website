@@ -54,3 +54,43 @@ export const displayOrder = defineField({
   description: "Lower numbers appear first.",
   initialValue: 10,
 });
+
+/** Promo price and usual price, shared by stays and tent rental. */
+export const priceFields = [
+  defineField({
+    name: "price",
+    title: "Price (RM)",
+    type: "number",
+    description: "What guests pay now.",
+    validation: (rule) => rule.required().min(0),
+  }),
+  defineField({
+    name: "originalPrice",
+    title: "Usual price (RM)",
+    type: "number",
+    description: "Only during a promo: shown crossed out. Clear it when the promo ends.",
+    validation: (rule) =>
+      rule.min(0).custom((usual, context) => {
+        const { price } = (context.parent ?? {}) as { price?: number };
+        if (usual === undefined || price === undefined || usual > price) return true;
+        return "The usual price must be higher than the price. Clear it if there is no promo.";
+      }),
+  }),
+];
+
+/** Preview line for a price, e.g. "4 pax: RM80" with "Usual RM100" under it. */
+export const pricePreview = {
+  select: { label: "label", price: "price", originalPrice: "originalPrice" },
+  prepare: ({
+    label,
+    price,
+    originalPrice,
+  }: {
+    label?: string;
+    price?: number;
+    originalPrice?: number;
+  }) => ({
+    title: `${label ? `${label}: ` : ""}RM${price ?? "?"}`,
+    subtitle: originalPrice ? `Usual RM${originalPrice}` : undefined,
+  }),
+};

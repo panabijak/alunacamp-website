@@ -3,7 +3,8 @@ import { getMainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { homePath, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getBookingHref, getDirectionsHref, getWhatsAppHref } from "@/lib/cta";
+import { getSiteSettings } from "@/lib/content";
+import { getBookingHref, getWhatsAppHref } from "@/lib/cta";
 import { HeaderFrame } from "@/components/navigation/header-frame";
 import { MainNav } from "@/components/navigation/main-nav";
 import { MobileMenu } from "@/components/navigation/mobile-menu";
@@ -18,7 +19,7 @@ import { Wordmark } from "@/components/ui/wordmark";
  * page scrolls; elsewhere it is solid. The header itself carries no language
  * selector (it lives in the hero, the footer and the phone menu).
  */
-export function SiteHeader({
+export async function SiteHeader({
   locale,
   variant = "solid",
   languageHrefs = Object.fromEntries(locales.map((l) => [l, homePath(l)])) as Record<
@@ -34,7 +35,7 @@ export function SiteHeader({
   const dict = getDictionary(locale);
   const nav = getMainNav(locale);
   const split = Math.ceil(nav.length / 2);
-  const { location } = siteConfig;
+  const settings = await getSiteSettings(locale);
 
   return (
     <HeaderFrame variant={variant}>
@@ -63,11 +64,11 @@ export function SiteHeader({
             locale={locale}
             items={nav}
             homeHref={homePath(locale)}
-            bookingHref={getBookingHref(locale)}
+            bookingHref={getBookingHref(settings, locale)}
             bookLabel={dict.book}
-            directionsHref={getDirectionsHref()}
-            whatsappHref={getWhatsAppHref(dict.whatsapp.general)}
-            locationLabel={`${location.locality}, ${location.region}, ${location.country}`}
+            directionsHref={settings.mapsUrl}
+            whatsappHref={getWhatsAppHref(settings, dict.whatsapp.general)}
+            locationLabel={`${settings.location.locality}, ${settings.location.region}, ${siteConfig.country}`}
             labels={{
               open: dict.menu.open,
               close: dict.menu.close,

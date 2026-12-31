@@ -6,6 +6,8 @@ import type {
   ActivitySource,
   AddOn,
   AddOnSource,
+  ClubhousePhoto,
+  ClubhousePhotoSource,
   Facility,
   FacilitySource,
   GalleryImage,
@@ -14,6 +16,10 @@ import type {
   LocalizedImage,
   PriceOption,
   PriceOptionSource,
+  SiteSettings,
+  SiteSettingsSource,
+  TentRental,
+  TentRentalSource,
 } from "@/types/content";
 
 /** Turn local, bilingual content into the plain types for one language. */
@@ -55,18 +61,35 @@ export const localizeFacility = (item: FacilitySource, locale: Locale): Facility
   ...item,
   name: item.name[locale],
   description: item.description?.[locale],
-  image: item.image && localizeImage(item.image, locale),
 });
 
 export const localizeActivity = (item: ActivitySource, locale: Locale): Activity => ({
   ...item,
   name: item.name[locale],
   description: item.description?.[locale],
-  image: item.image && localizeImage(item.image, locale),
 });
 
 export const localizeGalleryImage = (item: GalleryImageSource, locale: Locale): GalleryImage => ({
   ...item,
   alt: item.alt[locale],
   caption: item.caption?.[locale],
+});
+
+export const localizeTentRental = (item: TentRentalSource, locale: Locale): TentRental => ({
+  ...item,
+  label: item.label[locale],
+});
+
+export const localizeClubhousePhoto = (
+  item: ClubhousePhotoSource,
+  locale: Locale,
+): ClubhousePhoto => ({
+  ...item,
+  alt: item.alt[locale],
+  caption: item.caption?.[locale],
+});
+
+export const localizeSiteSettings = (item: SiteSettingsSource, locale: Locale): SiteSettings => ({
+  ...item,
+  travelTime: item.travelTime[locale],
 });

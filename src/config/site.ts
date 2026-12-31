@@ -1,15 +1,9 @@
 /**
- * Single source of truth for Aluna's business details and CTA destinations.
- *
- * Everything that would otherwise be repeated across components lives here.
- * When Sanity is connected, the SiteSettings document can override these
- * values (see src/lib/content.ts → getSiteSettings).
- *
- * `null` means "not confirmed yet" — the UI shows a [CONTENT NEEDED] marker
- * (or hides the element when placeholders are switched off).
+ * Fixed facts about the website itself. Business details that Aluna edits
+ * (address, WhatsApp, check-in times, social links…) are in the CMS under Site
+ * settings; read them with getSiteSettings() from src/lib/content.ts. Their
+ * local fallback is src/content/site-settings.ts.
  */
-
-import type { Localized } from "@/i18n/config";
 
 /**
  * Public site URL for canonical links, sitemap, Open Graph and structured data.
@@ -28,66 +22,6 @@ export const siteConfig = {
   name: "Aluna Campsite",
   shortName: "Aluna",
   url: siteUrl(),
-
-  /**
-   * Address as listed on Aluna's official Google Maps place (resolved from the
-   * official share link). Ask the owner to confirm before launch.
-   */
-  location: {
-    streetAddress: "Lot 1100A, Kg Ulu Jelatok",
-    locality: "Lenggeng",
-    postalCode: "71750",
-    region: "Negeri Sembilan",
-    country: "Malaysia",
-    countryCode: "MY",
-    /** Short form for hero / headers. */
-    short: "Lenggeng, Negeri Sembilan",
-  },
-
-  maps: {
-    /** Official Google Maps location supplied by Aluna (tracking params removed). */
-    url: "https://maps.app.goo.gl/65fop6kV58h9Usgt5",
-  },
-
-  contact: {
-    /** International format without "+" or spaces. */
-    whatsappNumber: "601133458593" as string | null,
-    /** How the number is shown on the page. */
-    whatsappDisplay: "+60 11-3345 8593",
-    phone: null as string | null,
-    email: null as string | null,
-  },
-
-  /** Confirmed by Aluna. */
-  stay: {
-    /** As written on the page, per language. */
-    checkIn: { en: "3:00 pm", ms: "3.00 petang" } satisfies Localized,
-    checkOut: { en: "12:00 pm", ms: "12.00 tengah hari" } satisfies Localized,
-    /** schema.org format */
-    checkInTime: "15:00",
-    checkOutTime: "12:00",
-  },
-
-  /** Measured by Aluna (Google Maps, midday, KL → Aluna). Traffic varies. */
-  travel: {
-    /** Approximate drive time; the page adds "about" / "kira-kira". */
-    fromKualaLumpur: { en: "1 hr 10 min", ms: "1 jam 10 minit" } satisfies Localized,
-  },
-
-  booking: {
-    /** External booking system URL, once Aluna has one. Falls back to WhatsApp, then #visit. */
-    url: null as string | null,
-  },
-
-  social: {
-    instagram: "https://www.instagram.com/alunacampsite/" as string | null,
-    tiktok: "https://www.tiktok.com/@aluna.campsite" as string | null,
-    threads: "https://www.threads.com/@alunacampsite" as string | null,
-    facebook: null as string | null,
-    /** Aluna's "First-Time Camping Checklist" post (resolved from the Threads share link). */
-    firstTimeChecklistPost: "https://www.threads.com/@alunacampsite/post/DgHIWuiEyqs" as
-      string | null,
-  },
+  country: "Malaysia",
+  countryCode: "MY",
 } as const;
-
-export type SiteConfig = typeof siteConfig;

@@ -4,7 +4,9 @@ import { getMainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { homePath, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getDirectionsHref, getWhatsAppHref } from "@/lib/cta";
+import { getSiteSettings } from "@/lib/content";
+import { getWhatsAppHref } from "@/lib/cta";
+import { formatPhone, formatTime } from "@/lib/format";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { ContentNeeded } from "@/components/ui/content-needed";
 import { Wordmark } from "@/components/ui/wordmark";
@@ -24,7 +26,7 @@ const headClass = "label text-butter-100/60";
  * the left half, the pages and contacts from the split line, then Aluna's logo
  * set large and the legal row.
  */
-export function SiteFooter({
+export async function SiteFooter({
   locale,
   languageHrefs = Object.fromEntries(locales.map((l) => [l, homePath(l)])) as Record<
     Locale,
@@ -36,13 +38,14 @@ export function SiteFooter({
   languageHrefs?: Record<Locale, string>;
 }) {
   const dict = getDictionary(locale);
-  const { location, contact, social, travel, stay } = siteConfig;
-  const whatsappHref = getWhatsAppHref(dict.whatsapp.general);
+  const settings = await getSiteSettings(locale);
+  const { location, whatsapp, phone, email, social } = settings;
+  const whatsappHref = getWhatsAppHref(settings, dict.whatsapp.general);
   const socials = [
-    { label: "Instagram", href: social.instagram },
-    { label: "TikTok", href: social.tiktok },
-    { label: "Threads", href: social.threads },
-    { label: "Facebook", href: social.facebook },
+    { label: "Instagram", href: social?.instagram },
+    { label: "TikTok", href: social?.tiktok },
+    { label: "Threads", href: social?.threads },
+    { label: "Facebook", href: social?.facebook },
   ].filter((s): s is { label: string; href: string } => Boolean(s.href));
 
   return (
@@ -52,7 +55,7 @@ export function SiteFooter({
           <div className="md:col-span-6">
             <h2 className={headClass}>{dict.footer.findUs}</h2>
             <a
-              href={getDirectionsHref()}
+              href={settings.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-block link-draw font-serif text-[1.875rem] leading-[1.1] italic md:text-[2.5rem]"
@@ -65,9 +68,9 @@ export function SiteFooter({
             </a>
             <p className="mt-5 max-w-lg text-butter-100/70">
               {dict.footer.travelLine(
-                travel.fromKualaLumpur[locale],
-                stay.checkIn[locale],
-                stay.checkOut[locale],
+                settings.travelTime,
+                formatTime(settings.checkInTime, locale),
+                formatTime(settings.checkOutTime, locale),
               )}
             </p>
           </div>
@@ -104,23 +107,23 @@ export function SiteFooter({
                     </a>
                   </li>
                 )}
-                {contact.phone && (
+                {phone && (
                   <li>
                     <a
-                      href={`tel:${contact.phone}`}
+                      href={`tel:${phone}`}
                       className={`${linkClass} relative inline-block py-1.5 after:absolute after:inset-x-0 after:-inset-y-1`}
                     >
-                      {contact.phone}
+                      {phone}
                     </a>
                   </li>
                 )}
-                {contact.email && (
+                {email && (
                   <li>
                     <a
-                      href={`mailto:${contact.email}`}
+                      href={`mailto:${email}`}
                       className={`${linkClass} relative inline-block py-1.5 after:absolute after:inset-x-0 after:-inset-y-1`}
                     >
-                      {contact.email}
+                      {email}
                     </a>
                   </li>
                 )}
@@ -137,7 +140,7 @@ export function SiteFooter({
                   </li>
                 ))}
               </ul>
-              {!whatsappHref && !contact.phone && !contact.email && (
+              {!whatsappHref && !phone && !email && (
                 <ContentNeeded tone="dark">WhatsApp, phone, email & social links</ContentNeeded>
               )}
             </div>
@@ -151,7 +154,8 @@ export function SiteFooter({
 
         <div className="mt-10 flex flex-col gap-x-6 gap-y-2 border-t border-butter-100/20 pt-4 text-sm text-butter-100/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <CurrentYear /> {siteConfig.name}, {location.short}, {location.country}
+            © <CurrentYear /> {siteConfig.name}, {location.locality}, {location.region},{" "}
+            {siteConfig.country}
           </p>
           <LanguageSwitcher
             locale={locale}
@@ -159,7 +163,7 @@ export function SiteFooter({
             label={dict.language.label}
             className="-ml-2 text-butter-100 sm:ml-0"
           />
-          {whatsappHref && <p>WhatsApp {contact.whatsappDisplay}</p>}
+          {whatsapp && <p>WhatsApp {formatPhone(whatsapp)}</p>}
         </div>
       </div>
     </footer>
