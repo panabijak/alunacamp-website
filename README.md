@@ -244,8 +244,9 @@ Newbie" names the first-timer checklist.
 
 ## Sanity CMS
 
-Aluna edits the site's content in the Studio (`studio/`). The site works without
-Sanity too: the data layer (`src/lib/content.ts`) reads from Sanity when
+Aluna edits the site's content in the Studio at
+**<https://aluna-campsite.sanity.studio>** (code in `studio/`; project `ai6uusc6`,
+dataset `production`). The site works without Sanity too: the data layer (`src/lib/content.ts`) reads from Sanity when
 `NEXT_PUBLIC_SANITY_PROJECT_ID` is set, and otherwise uses the local content in
 `src/content/`.
 
@@ -280,28 +281,27 @@ written but not in the Studio, because the site has no section for them yet.
 
 ### Set up
 
-1. Create a project at [sanity.io/manage](https://www.sanity.io/manage) with a
-   **public** dataset named `production`.
-2. Under API → Tokens, create a token that may write. Add it and the project ID to
-   `.env.local`, then copy today's content and photos into Sanity:
+Done in December 2026: the project, its content and photos (`npm run seed`), the
+Studio, and a webhook to `https://alunacamp-website.vercel.app/api/revalidate`.
 
-   ```bash
-   npm run seed
-   ```
+The website uses Sanity once these are set in Vercel, before a deployment:
 
-   It stops if there is content already. Delete the token afterwards.
+- `NEXT_PUBLIC_SANITY_PROJECT_ID`: `ai6uusc6`
+- `SANITY_REVALIDATE_SECRET`: the same secret as the webhook's
 
-3. Put the Studio online (`cp .env.example .env` in `studio/` and add the project ID first):
+**When the domain changes,** update the webhook's URL (sanity.io/manage → API →
+Webhooks), or edits take up to an hour to show.
 
-   ```bash
-   cd studio && npm install && npm run deploy
-   ```
+**After changing a schema,** put the Studio online again. Sign in with `npx sanity
+login` first, or set `SANITY_AUTH_TOKEN`:
 
-4. In Vercel, set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `SANITY_REVALIDATE_SECRET` (a
-   long random text), then redeploy.
-5. In Sanity, under API → Webhooks, add one: URL `https://<domain>/api/revalidate`,
-   dataset `production`, trigger on create, update and delete, method POST, and the
-   same secret. Leave drafts off.
+```bash
+cd studio && npm install && npm run deploy
+```
+
+**To start again in another project,** create it with a **public** `production`
+dataset, put its ID and a token that may write in `.env.local`, and run
+`npm run seed`. It stops if there is content already. Delete the token afterwards.
 
 No CORS origin is needed: the site only reads Sanity on the server.
 
@@ -362,6 +362,6 @@ ends plug in there without rewriting components.
 
 - [x] **Phase 1–3.** Foundation, design system, real Aluna visual direction
 - [x] **Phase 4 (first pass).** Full homepage
-- [ ] **Phase 5.** Sanity: schemas, seed script and publish webhook are ready; connect the project
+- [ ] **Phase 5.** Sanity: project, content, Studio and webhook are live; set the two variables in Vercel
 - [ ] **Phase 6.** Stay, Facilities, Experience, Gallery, FAQ, Contact and Privacy pages (only those with real content)
 - [ ] **Phase 7–9.** SEO and performance pass, QA, Vercel deployment

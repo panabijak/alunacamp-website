@@ -35,7 +35,7 @@ const structure = (S: StructureBuilder) =>
 export default defineConfig({
   name: "aluna",
   title: "Aluna Campsite",
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID ?? "",
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID ?? "ai6uusc6",
   dataset: process.env.SANITY_STUDIO_DATASET ?? "production",
   plugins: [structureTool({ structure })],
   schema: {
